@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 99" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Z5II from behind. Reference Guide p. 46; 134 mm wide. -->
+  <!-- what rises above the top plate: accessory shoe, viewfinder housing, mode dial, main command dial -->
+  <rect class="body" x="37.5" y="0.5" width="23" height="6" rx="1"/>
+  <path class="body" d="M25.5 28L28 13L35 4.5H63L70.5 13L73.5 28Z"/>
+  <rect class="body" x="71" y="15" width="4" height="12" rx="1"/>
+  <rect class="body" x="75.5" y="16.5" width="22.5" height="12" rx="1.5"/>
+  <rect class="body" x="110" y="22.5" width="21" height="8" rx="2.5"/>
+  <!-- the body -->
+  <rect class="body" x="0.5" y="26" width="133" height="72.5" rx="6"/>
+  <!-- rubber eyecup and the viewfinder in it -->
+  <path class="body" d="M33.5 6.5H62Q66 6.5 67.5 10.5L71 30Q71.5 36.5 65 36.5H31.5Q25 36.5 25.5 30L29 10.5Q30 6.5 33.5 6.5Z"/>
+  <rect class="glass" x="41" y="15.5" width="16" height="13" rx="2"/>
+  <rect class="thin" x="47.5" y="10" width="4.5" height="2.6" rx="0.6"/>
+  <!-- tilting monitor -->
+  <rect x="9.5" y="40" width="84" height="57" rx="2.5"/>
+  <rect class="glass" x="17.5" y="46" width="65.5" height="43.5" rx="1"/>
+  <!-- thumb rest of the grip -->
+  <path class="faint" d="M117.5 38C126 42 128.5 52 128.5 62V98"/>
+  <!-- buttons, left of the viewfinder: release mode, delete -->
+  <circle cx="7.6" cy="32.2" r="2.8"/>
+  <circle cx="19.6" cy="32.2" r="2.8"/>
+  <!-- photo/video selector with DISP in it, AF-ON, sub-selector, i -->
+  <circle cx="84" cy="31.2" r="6.4"/>
+  <circle cx="83.5" cy="31" r="3.6"/>
+  <circle data-part="af-on" cx="103.3" cy="29.9" r="4"/>
+  <circle cx="104.3" cy="43" r="4.9"/>
+  <circle class="thin" cx="104.3" cy="43" r="2.6"/>
+  <circle cx="105.5" cy="55.5" r="3.6"/>
+  <!-- multi selector and OK -->
+  <circle cx="106.4" cy="68.9" r="9.8"/>
+  <circle cx="106.4" cy="68.9" r="3.6"/>
+  <!-- zoom in, MENU, zoom out, playback -->
+  <circle cx="101" cy="82" r="3.1"/>
+  <circle cx="111.9" cy="82.4" r="3.1"/>
+  <circle cx="101" cy="91.7" r="3.1"/>
+  <circle cx="111.9" cy="91.7" r="3.1"/>
+  <!-- memory card access lamp, right of the monitor -->
+  <circle class="thin" data-part="lamp" cx="95.8" cy="77.5" r="1.1"/>
+  <!-- not seen from behind: the card slot cover on the grip's side, the battery-chamber cover under the grip, the USB connector on the left side -->
+  <rect class="ghost" data-part="card-door" x="131" y="34" width="2.5" height="50"/>
+  <rect class="ghost" data-part="battery-door" x="99" y="96" width="29" height="2.5"/>
+  <rect class="ghost" data-part="usb" x="0.5" y="54" width="2.5" height="9"/>
+</svg>

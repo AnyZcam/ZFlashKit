@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 91.4" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Z8 from above: back of the camera at the bottom, grip on the right. Reference Guide p. 36. -->
+  <!-- rubber eyecup, behind the body -->
+  <path class="body" d="M31.4 77L32.5 81.5Q34 85.5 37.5 85.6V90.9H75.2V85.8Q78.4 85.5 79 82L79.7 77Z"/>
+  <!-- the body: left shoulder, and the grip reaching forward on the right -->
+  <path class="body" d="M0.5 29.5V70Q0.5 77.9 6 77.9H98C101 77.9 103 75 106 74.5L122 72.5C126 72.5 128 76 133 76C140 76 143.5 70 143.5 62V36C143.5 28 141.5 20 139 14C136 8 130 0.5 121 0.5C112 0.5 106 4.5 103.5 9.3C101 14.5 99.5 21 98.4 27H85.5V25H22.5V26.5L17 27.2L12 21.8H9.6Z"/>
+  <!-- viewfinder housing with the accessory shoe on it -->
+  <path class="body" d="M32 77.9V27Q32 23.3 36 23.3H75.7Q79.7 23.3 79.7 27V77.9Z"/>
+  <rect class="thin" x="44.5" y="52" width="23.6" height="21.5" rx="1.5"/>
+  <circle class="thin" cx="56.2" cy="63" r="2.3"/>
+  <!-- diopter adjustment control, on its right side -->
+  <rect class="thin" x="79.7" y="66.5" width="3.6" height="8.8" rx="1"/>
+  <!-- the round panel of four buttons on the left shoulder: BKT, WB, MODE, release mode -->
+  <circle cx="17.4" cy="51.4" r="13.5"/>
+  <rect x="12.4" y="40.2" width="10" height="5.6" rx="2.5"/>
+  <rect x="23" y="46.4" width="5.4" height="10" rx="2.5"/>
+  <rect x="12.4" y="57" width="10" height="5.6" rx="2.5"/>
+  <rect x="6.4" y="46.4" width="5.4" height="10" rx="2.5"/>
+  <!-- control panel -->
+  <rect class="glass" x="85.7" y="37.9" width="30" height="25.8" rx="2"/>
+  <!-- power switch: the collar around the shutter-release button, with its lever to the front -->
+  <g data-part="power" data-box="111.3 3.4 15.8 17.8">
+    <path fill-rule="evenodd" d="M119.2 5.4A7.9 7.9 0 1 1 119.2 21.2A7.9 7.9 0 1 1 119.2 5.4ZM119.2 8.1A5.2 5.2 0 1 0 119.2 18.5A5.2 5.2 0 1 0 119.2 8.1Z"/>
+    <path data-part="power-lever" data-box="117 3.4 4.4 2.6" d="M117 6L117.7 3.4H120.7L121.4 6Z"/>
+  </g>
+  <circle class="body" data-part="shutter" cx="119.2" cy="13.3" r="5.2"/>
+  <!-- video-record, ISO, exposure compensation -->
+  <circle cx="108.5" cy="24.7" r="4.6"/>
+  <circle class="solid" cx="108.5" cy="24.7" r="1.7"/>
+  <circle data-part="iso" cx="119.7" cy="27.9" r="3.9"/>
+  <circle cx="130" cy="28.4" r="3.9"/>
+</svg>

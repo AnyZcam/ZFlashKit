@@ -1,0 +1,30 @@
+{
+  "id": "Z6III",
+  "name": "Z6III",
+  "support": "verified",
+  "sources": [
+    "Z6III Reference Guide (PDF Edition): p. 26 power switch, p. 47-51 parts of the camera, p. 88-90 battery, p. 93-96 memory cards, p. 105 memory card access lamp, p. 135 AF-ON button, p. 159 ISO sensitivity button, p. 1008 dimensions",
+    "SAPP-ENTRY-MATRIX.md: CFexpress slot; ISO + AF-ON + shutter-release (full press), live verified"
+  ],
+  "card": {
+    "kind": "cfb",
+    "slots": [
+      { "label": "", "kind": "cfb" },
+      { "label": "", "kind": "sd" }
+    ],
+    "use": 0,
+    "door": { "view": "back", "part": "card-door", "from": "right" }
+  },
+  "battery": {
+    "name": "EN-EL15c",
+    "door": { "view": "back", "part": "battery-door", "from": "down" }
+  },
+  "chord": [
+    { "view": "top", "part": "iso", "label": "ISO", "finger": "right", "tag": [54, 26] },
+    { "view": "back", "part": "af-on", "label": "AF-ON", "finger": "right", "tag": [50, -32] },
+    { "view": "top", "part": "shutter", "name": "shutter", "finger": "right" }
+  ],
+  "power": { "view": "top", "part": "power", "lever": "power-lever", "toward": "right" },
+  "lamp": { "view": "back", "part": "lamp", "tag": [8, 0] },
+  "usb": { "view": "back", "part": "usb", "from": "left" }
+}

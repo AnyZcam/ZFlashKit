@@ -1,12 +1,14 @@
 // Setup, in six steps: choose the camera, prepare the memory card on this
 // computer, put the card and a battery in the camera, start the camera in
 // firmware mode, check its lamp, and connect it over USB.
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { Backend } from "./backend";
+import { buttonName, buttonTitle, cameraOf, cardName, powerTitle, prepIntro, prepTitle } from "./cameras";
 import { t } from "./i18n";
-import { BatteryFigure, CardReaderFigure, ChordFigure, LampFigure, SlotFigure, UsbFigure } from "./illustrations";
+import { BatteryFigure, CardReaderFigure, ChordFigure, LampFigure, ModelIcon, PrepSign, SlotFigure, UsbFigure } from "./illustrations";
 import { Log, Setup } from "./mygo";
 import { Bar, Icon, Status, type StatusKind } from "./ui";
+import { sideName } from "./words";
 
 interface Props {
   backend: Backend;
@@ -65,8 +67,21 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
     onStep(n);
   };
 
-  const sd = card.kind === "SD";
-  const slot = sd ? "2" : "1";
+  // The camera being set up: its card, its slot, its buttons and its
+  // drawings are those of its folder in cameras/.
+  const cam = cameraOf(backend.chosenModel) ?? cameraOf(model);
+  // Without it there is nothing to show after the first step: back to it.
+  useEffect(() => {
+    if (step > 0 && !cam) onStep(0);
+  }, [step, cam, onStep]);
+  const sd = cam?.card.kind === "sd";
+  const cardKind = cardName(cam?.card.kind ?? "cfb");
+  const slot = cam?.card.slots[cam.card.use]?.label ?? "";
+  const buttons = (cam?.chord ?? []).map((b) => buttonName(b));
+  const [buttonA = "", buttonB = "", buttonC = ""] = buttons;
+  // What has to be set on the camera before the buttons are held, said first.
+  const prepare = cam?.prepare ?? [];
+  const first = cam ? prepIntro(cam) : "";
 
   // The memory card step, as the Go side reports it.
   const unmounted = card.unmount === "done";
@@ -111,17 +126,23 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
         <div className="page">
           <Heading title={t.s1Title()} body={t.s1Body()} />
           <div role="group" aria-label={t.camera()} className="models">
-            {info.models.map((m) => (
-              <button key={m} type="button" className="model" aria-pressed={backend.chosenModel === m} onClick={() => onModel(m)}>
-                <Icon name="camera" className="cam" size={36} width={1.4} cap={false} stroke="var(--ink2)" />
-                <span>{m}</span>
-                <Icon name="tick" className="tick" size={16} width={2.8} stroke="transparent" />
-              </button>
-            ))}
+            {/* A model is offered once its folder in cameras/ could be read. */}
+            {info.models.map((m) => {
+              const c = cameraOf(m);
+              return (
+                c && (
+                  <button key={m} type="button" className="model" aria-pressed={backend.chosenModel === m} onClick={() => onModel(m)}>
+                    <ModelIcon camera={c} />
+                    <span>{c.name}</span>
+                    <Icon name="tick" className="tick" size={16} width={2.8} stroke="transparent" />
+                  </button>
+                )
+              );
+            })}
           </div>
           <div className="spacer" />
           <div className="actions end">
-            <Continue enabled={!!backend.chosenModel} onClick={() => go(1)} />
+            <Continue enabled={!!cameraOf(backend.chosenModel)} onClick={() => go(1)} />
           </div>
         </div>
       )}
@@ -131,11 +152,18 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
           <div className="card figure" style={{ padding: 20 }}>
             <CardReaderFigure label={cardAlt} sd={sd} waiting={card.card === "wait"} out={cardOut} ejecting={ejecting} />
           </div>
-          <Heading title={t.s2Title()} body={t.s2Body()} gap={10}>
-            <span style={{ display: "flex", alignItems: "flex-start", gap: 8, fontWeight: 600 }}>
-              <Icon name="warn" size={20} stroke="var(--warn)" width={2} style={{ marginTop: 1 }} />
-              <span>{t.s2Card()}</span>
-            </span>
+          {/* Once the card is unmounted, all that is left is to take it out; then it is ready. */}
+          <Heading
+            title={!unmounted ? t.s2Title(cardKind) : card.present ? t.s2TitleOut() : t.s2TitleDone()}
+            body={!unmounted ? t.s2Body(cardKind, cam?.name ?? model) : card.present ? t.s2BodyOut() : t.s2BodyDone()}
+            gap={10}
+          >
+            {!unmounted && (
+              <span style={{ display: "flex", alignItems: "flex-start", gap: 8, fontWeight: 600 }}>
+                <Icon name="warn" size={20} stroke="var(--warn)" width={2} style={{ marginTop: 1 }} />
+                <span>{t.s2Card()}</span>
+              </span>
+            )}
           </Heading>
           <div className="group">
             <CheckRow kind={card.card === "wait" ? "spin" : "ok"} text={card.card === "wait" ? t.rcWait() : t.rcOk(card.kind)} basis={card.name ? 200 : undefined}>
@@ -198,15 +226,15 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
         </div>
       )}
 
-      {step === 2 && (
+      {step === 2 && cam && (
         <div className="page">
           <div className="figures">
             <figure className="card">
-              <SlotFigure label={t.slotAlt(slot)} sd={sd} />
-              <figcaption>{t.slotText(sd ? "SD" : "CFB", slot)}</figcaption>
+              <SlotFigure label={slot ? t.slotAlt(cardKind, slot) : t.slotAltOne(cardKind)} camera={cam} />
+              <figcaption>{slot ? t.slotText(cardKind, slot) : t.slotTextOne(cardKind)}</figcaption>
             </figure>
             <figure className="card">
-              <BatteryFigure label={t.battAlt()} full={t.full()} />
+              <BatteryFigure label={t.battAlt()} full={t.full()} camera={cam} />
               <figcaption>{t.battCap()}</figcaption>
             </figure>
           </div>
@@ -219,12 +247,43 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
         </div>
       )}
 
-      {step === 3 && (
+      {step === 3 && cam && (
         <div className="page">
-          <div className="card figure">
-            <ChordFigure label={t.chordAlt()} lamp={t.lamp()} />
+          <div className="card figure stack">
+            <ChordFigure
+              label={buttons.length === 3 ? first + t.chordAlt(cam.name, buttonA, buttonB, buttonC) : t.chordAltNone(cam.name)}
+              camera={cam}
+              lamp={t.lamp()}
+              side={sideName}
+            />
+            {/* Which sign is which control, and which number is which button. */}
+            {buttons.length > 0 && (
+              <ol className="legend">
+                {prepare.map((p, i) => (
+                  <li key={"first" + i}>
+                    <PrepSign toward={p.toward} />
+                    {prepTitle(p)}
+                  </li>
+                ))}
+                {cam.chord.map((b, i) => (
+                  <li key={i}>
+                    <span aria-hidden="true" className="num">
+                      {i + 1}
+                    </span>
+                    {buttonTitle(b)}
+                  </li>
+                ))}
+                {/* The switch the last finger works, marked as in the drawing. */}
+                <li>
+                  <span aria-hidden="true" className="on">
+                    ON
+                  </span>
+                  {powerTitle()}
+                </li>
+              </ol>
+            )}
           </div>
-          <Heading title={t.s4Title()} body={t.s4Body()} />
+          <Heading title={t.s4Title()} body={buttons.length === 3 ? first + t.s4Body(buttonA, buttonB, buttonC) : t.s4NoChord(cam.name)} />
           <div className="grow" />
           <div className="actions">
             <Back onClick={() => go(2)} />
@@ -233,10 +292,10 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
         </div>
       )}
 
-      {step === 4 && (
+      {step === 4 && cam && (
         <div className="page">
           <div className="card figure">
-            <LampFigure label={t.lampAlt()} lamp={t.lamp()} />
+            <LampFigure label={t.lampAlt()} camera={cam} lamp={t.lamp()} />
           </div>
           <Heading title={t.s5Title()} body={t.s5Body()} />
           {lampNo && (
@@ -269,16 +328,16 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
         </div>
       )}
 
-      {step === 5 && (
+      {step === 5 && cam && (
         <div className="page">
           <div className="card figure" style={{ padding: "16px 20px" }}>
-            <UsbFigure label={t.usbAlt()} found={found} />
+            <UsbFigure label={t.usbAlt()} camera={cam} found={found} />
           </div>
           <Heading title={t.s6Title()} body={t.s6Body()} />
           <div className="col" style={{ gap: 12 }}>
             <div className="card row tall">
               <Status kind={found ? "ok" : "spin"} />
-              <span aria-live="polite">{found ? t.usbFound(model) : t.usbWait()}</span>
+              <span aria-live="polite">{found ? t.usbFound(cameraOf(model)?.name ?? model) : t.usbWait()}</span>
             </div>
             {found && (
               <p className="small dim" style={{ margin: 0, padding: "0 4px", animation: "mIn 200ms ease-out" }}>

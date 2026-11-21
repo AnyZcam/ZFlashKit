@@ -267,24 +267,64 @@ func (msgs Messages) S1Body() string {
 	return Catalog.Format(msgs.locale, "s1Body", nil)
 }
 
-// S2Title says "Connect the Card to This Computer"
+// S2Title says "Connect the {c} Card to This Computer"
 // in the language the app shows.
-func S2Title() string { return In(i18n.Locale()).S2Title() }
+func S2Title(c string) string { return In(i18n.Locale()).S2Title(c) }
 
-// S2Title says "Connect the Card to This Computer"
+// S2Title says "Connect the {c} Card to This Computer"
 // in the language of msgs.
-func (msgs Messages) S2Title() string {
-	return Catalog.Format(msgs.locale, "s2Title", nil)
+func (msgs Messages) S2Title(c string) string {
+	return Catalog.Format(msgs.locale, "s2Title", map[string]any{"c": c})
 }
 
-// S2Body says "Connect a card reader to this computer, then insert the camera's memory card (CFexpress Type B or SD). The app checks…"
+// S2Body says "Connect a card reader to this computer, then insert the {c} card you will use in the {m}. The app checks that the cam…"
 // in the language the app shows.
-func S2Body() string { return In(i18n.Locale()).S2Body() }
+func S2Body(c string, m string) string { return In(i18n.Locale()).S2Body(c, m) }
 
-// S2Body says "Connect a card reader to this computer, then insert the camera's memory card (CFexpress Type B or SD). The app checks…"
+// S2Body says "Connect a card reader to this computer, then insert the {c} card you will use in the {m}. The app checks that the cam…"
 // in the language of msgs.
-func (msgs Messages) S2Body() string {
-	return Catalog.Format(msgs.locale, "s2Body", nil)
+func (msgs Messages) S2Body(c string, m string) string {
+	return Catalog.Format(msgs.locale, "s2Body", map[string]any{"c": c, "m": m})
+}
+
+// S2TitleOut says "Remove the Card from the Card Reader"
+// in the language the app shows.
+func S2TitleOut() string { return In(i18n.Locale()).S2TitleOut() }
+
+// S2TitleOut says "Remove the Card from the Card Reader"
+// in the language of msgs.
+func (msgs Messages) S2TitleOut() string {
+	return Catalog.Format(msgs.locale, "s2TitleOut", nil)
+}
+
+// S2BodyOut says "ZpatcherOS is on the card and the card is safely unmounted. Take it out of the card reader: it goes into the camera n…"
+// in the language the app shows.
+func S2BodyOut() string { return In(i18n.Locale()).S2BodyOut() }
+
+// S2BodyOut says "ZpatcherOS is on the card and the card is safely unmounted. Take it out of the card reader: it goes into the camera n…"
+// in the language of msgs.
+func (msgs Messages) S2BodyOut() string {
+	return Catalog.Format(msgs.locale, "s2BodyOut", nil)
+}
+
+// S2TitleDone says "The Card Is Ready"
+// in the language the app shows.
+func S2TitleDone() string { return In(i18n.Locale()).S2TitleDone() }
+
+// S2TitleDone says "The Card Is Ready"
+// in the language of msgs.
+func (msgs Messages) S2TitleDone() string {
+	return Catalog.Format(msgs.locale, "s2TitleDone", nil)
+}
+
+// S2BodyDone says "ZpatcherOS is on the card. Next, the card goes into the camera."
+// in the language the app shows.
+func S2BodyDone() string { return In(i18n.Locale()).S2BodyDone() }
+
+// S2BodyDone says "ZpatcherOS is on the card. Next, the card goes into the camera."
+// in the language of msgs.
+func (msgs Messages) S2BodyDone() string {
+	return Catalog.Format(msgs.locale, "s2BodyDone", nil)
 }
 
 // RcWait says "Looking for a card…"
@@ -547,14 +587,24 @@ func (msgs Messages) ErrBody() string {
 	return Catalog.Format(msgs.locale, "errBody", nil)
 }
 
-// SlotAlt says "The card going into slot {n} behind the card door on the side of the camera"
+// SlotAlt says "The {c} card going into slot {n} of the camera"
 // in the language the app shows.
-func SlotAlt(n string) string { return In(i18n.Locale()).SlotAlt(n) }
+func SlotAlt(c string, n string) string { return In(i18n.Locale()).SlotAlt(c, n) }
 
-// SlotAlt says "The card going into slot {n} behind the card door on the side of the camera"
+// SlotAlt says "The {c} card going into slot {n} of the camera"
 // in the language of msgs.
-func (msgs Messages) SlotAlt(n string) string {
-	return Catalog.Format(msgs.locale, "slotAlt", map[string]any{"n": n})
+func (msgs Messages) SlotAlt(c string, n string) string {
+	return Catalog.Format(msgs.locale, "slotAlt", map[string]any{"c": c, "n": n})
+}
+
+// SlotAltOne says "The {c} card going into its slot in the camera"
+// in the language the app shows.
+func SlotAltOne(c string) string { return In(i18n.Locale()).SlotAltOne(c) }
+
+// SlotAltOne says "The {c} card going into its slot in the camera"
+// in the language of msgs.
+func (msgs Messages) SlotAltOne(c string) string {
+	return Catalog.Format(msgs.locale, "slotAltOne", map[string]any{"c": c})
 }
 
 // SlotText says "Insert the {c} card into slot {n}."
@@ -567,11 +617,21 @@ func (msgs Messages) SlotText(c string, n string) string {
 	return Catalog.Format(msgs.locale, "slotText", map[string]any{"c": c, "n": n})
 }
 
-// BattAlt says "A fully charged battery going into the bottom of the camera"
+// SlotTextOne says "Insert the {c} card into its slot."
+// in the language the app shows.
+func SlotTextOne(c string) string { return In(i18n.Locale()).SlotTextOne(c) }
+
+// SlotTextOne says "Insert the {c} card into its slot."
+// in the language of msgs.
+func (msgs Messages) SlotTextOne(c string) string {
+	return Catalog.Format(msgs.locale, "slotTextOne", map[string]any{"c": c})
+}
+
+// BattAlt says "A fully charged battery going into the camera"
 // in the language the app shows.
 func BattAlt() string { return In(i18n.Locale()).BattAlt() }
 
-// BattAlt says "A fully charged battery going into the bottom of the camera"
+// BattAlt says "A fully charged battery going into the camera"
 // in the language of msgs.
 func (msgs Messages) BattAlt() string {
 	return Catalog.Format(msgs.locale, "battAlt", nil)
@@ -617,14 +677,26 @@ func (msgs Messages) S3Body() string {
 	return Catalog.Format(msgs.locale, "s3Body", nil)
 }
 
-// ChordAlt says "The back of the camera. Three fingers arrive one by one to hold buttons A, B and C, then a fourth finger presses the …"
+// ChordAlt says "The {m} with three buttons marked: {a}, {b} and {c}. Fingers arrive one by one to hold them, then the power switch is…"
 // in the language the app shows.
-func ChordAlt() string { return In(i18n.Locale()).ChordAlt() }
+func ChordAlt(m string, a string, b string, c string) string {
+	return In(i18n.Locale()).ChordAlt(m, a, b, c)
+}
 
-// ChordAlt says "The back of the camera. Three fingers arrive one by one to hold buttons A, B and C, then a fourth finger presses the …"
+// ChordAlt says "The {m} with three buttons marked: {a}, {b} and {c}. Fingers arrive one by one to hold them, then the power switch is…"
 // in the language of msgs.
-func (msgs Messages) ChordAlt() string {
-	return Catalog.Format(msgs.locale, "chordAlt", nil)
+func (msgs Messages) ChordAlt(m string, a string, b string, c string) string {
+	return Catalog.Format(msgs.locale, "chordAlt", map[string]any{"m": m, "a": a, "b": b, "c": c})
+}
+
+// ChordAltNone says "The {m} with its power switch and its status lamp marked"
+// in the language the app shows.
+func ChordAltNone(m string) string { return In(i18n.Locale()).ChordAltNone(m) }
+
+// ChordAltNone says "The {m} with its power switch and its status lamp marked"
+// in the language of msgs.
+func (msgs Messages) ChordAltNone(m string) string {
+	return Catalog.Format(msgs.locale, "chordAltNone", map[string]any{"m": m})
 }
 
 // Lamp says "Status lamp"
@@ -647,21 +719,171 @@ func (msgs Messages) S4Title() string {
 	return Catalog.Format(msgs.locale, "s4Title", nil)
 }
 
-// S4Body says "With the camera switched off, press and hold [BUTTON A], [BUTTON B] and [BUTTON C] together. While holding all three,…"
+// S4Body says "With the camera switched off, press and hold these three buttons together: {a}, {b} and {c}. While holding all three,…"
 // in the language the app shows.
-func S4Body() string { return In(i18n.Locale()).S4Body() }
+func S4Body(a string, b string, c string) string { return In(i18n.Locale()).S4Body(a, b, c) }
 
-// S4Body says "With the camera switched off, press and hold [BUTTON A], [BUTTON B] and [BUTTON C] together. While holding all three,…"
+// S4Body says "With the camera switched off, press and hold these three buttons together: {a}, {b} and {c}. While holding all three,…"
 // in the language of msgs.
-func (msgs Messages) S4Body() string {
-	return Catalog.Format(msgs.locale, "s4Body", nil)
+func (msgs Messages) S4Body(a string, b string, c string) string {
+	return Catalog.Format(msgs.locale, "s4Body", map[string]any{"a": a, "b": b, "c": c})
 }
 
-// LampAlt says "The back of the camera with the status lamp beside the screen blinking green three times, then pausing"
+// S4NoChord says "The button combination that starts the {m} in firmware mode isn't known yet."
+// in the language the app shows.
+func S4NoChord(m string) string { return In(i18n.Locale()).S4NoChord(m) }
+
+// S4NoChord says "The button combination that starts the {m} in firmware mode isn't known yet."
+// in the language of msgs.
+func (msgs Messages) S4NoChord(m string) string {
+	return Catalog.Format(msgs.locale, "s4NoChord", map[string]any{"m": m})
+}
+
+// PartNamed says "{l} button"
+// in the language the app shows.
+func PartNamed(l string) string { return In(i18n.Locale()).PartNamed(l) }
+
+// PartNamed says "{l} button"
+// in the language of msgs.
+func (msgs Messages) PartNamed(l string) string {
+	return Catalog.Format(msgs.locale, "partNamed", map[string]any{"l": l})
+}
+
+// PartShutter says "shutter-release button"
+// in the language the app shows.
+func PartShutter() string { return In(i18n.Locale()).PartShutter() }
+
+// PartShutter says "shutter-release button"
+// in the language of msgs.
+func (msgs Messages) PartShutter() string {
+	return Catalog.Format(msgs.locale, "partShutter", nil)
+}
+
+// PartPlayback says "playback button"
+// in the language the app shows.
+func PartPlayback() string { return In(i18n.Locale()).PartPlayback() }
+
+// PartPlayback says "playback button"
+// in the language of msgs.
+func (msgs Messages) PartPlayback() string {
+	return Catalog.Format(msgs.locale, "partPlayback", nil)
+}
+
+// PartDelete says "delete button"
+// in the language the app shows.
+func PartDelete() string { return In(i18n.Locale()).PartDelete() }
+
+// PartDelete says "delete button"
+// in the language of msgs.
+func (msgs Messages) PartDelete() string {
+	return Catalog.Format(msgs.locale, "partDelete", nil)
+}
+
+// PartRecFront says "REC button on the front"
+// in the language the app shows.
+func PartRecFront() string { return In(i18n.Locale()).PartRecFront() }
+
+// PartRecFront says "REC button on the front"
+// in the language of msgs.
+func (msgs Messages) PartRecFront() string {
+	return Catalog.Format(msgs.locale, "partRecFront", nil)
+}
+
+// PartPictureControl says "Picture Control button"
+// in the language the app shows.
+func PartPictureControl() string { return In(i18n.Locale()).PartPictureControl() }
+
+// PartPictureControl says "Picture Control button"
+// in the language of msgs.
+func (msgs Messages) PartPictureControl() string {
+	return Catalog.Format(msgs.locale, "partPictureControl", nil)
+}
+
+// PartMonitorMode says "monitor mode button"
+// in the language the app shows.
+func PartMonitorMode() string { return In(i18n.Locale()).PartMonitorMode() }
+
+// PartMonitorMode says "monitor mode button"
+// in the language of msgs.
+func (msgs Messages) PartMonitorMode() string {
+	return Catalog.Format(msgs.locale, "partMonitorMode", nil)
+}
+
+// PartAfOnVertical says "AF‑ON button for vertical shooting"
+// in the language the app shows.
+func PartAfOnVertical() string { return In(i18n.Locale()).PartAfOnVertical() }
+
+// PartAfOnVertical says "AF‑ON button for vertical shooting"
+// in the language of msgs.
+func (msgs Messages) PartAfOnVertical() string {
+	return Catalog.Format(msgs.locale, "partAfOnVertical", nil)
+}
+
+// PartVerticalLock says "shutter-release button lock for vertical shooting"
+// in the language the app shows.
+func PartVerticalLock() string { return In(i18n.Locale()).PartVerticalLock() }
+
+// PartVerticalLock says "shutter-release button lock for vertical shooting"
+// in the language of msgs.
+func (msgs Messages) PartVerticalLock() string {
+	return Catalog.Format(msgs.locale, "partVerticalLock", nil)
+}
+
+// PartPower says "power switch"
+// in the language the app shows.
+func PartPower() string { return In(i18n.Locale()).PartPower() }
+
+// PartPower says "power switch"
+// in the language of msgs.
+func (msgs Messages) PartPower() string {
+	return Catalog.Format(msgs.locale, "partPower", nil)
+}
+
+// PrepVerticalLock says "First unlock the controls for vertical shooting: turn the ring around the lower shutter-release button from L to the …"
+// in the language the app shows.
+func PrepVerticalLock() string { return In(i18n.Locale()).PrepVerticalLock() }
+
+// PrepVerticalLock says "First unlock the controls for vertical shooting: turn the ring around the lower shutter-release button from L to the …"
+// in the language of msgs.
+func (msgs Messages) PrepVerticalLock() string {
+	return Catalog.Format(msgs.locale, "prepVerticalLock", nil)
+}
+
+// SideFront says "Front"
+// in the language the app shows.
+func SideFront() string { return In(i18n.Locale()).SideFront() }
+
+// SideFront says "Front"
+// in the language of msgs.
+func (msgs Messages) SideFront() string {
+	return Catalog.Format(msgs.locale, "sideFront", nil)
+}
+
+// SideTop says "Top"
+// in the language the app shows.
+func SideTop() string { return In(i18n.Locale()).SideTop() }
+
+// SideTop says "Top"
+// in the language of msgs.
+func (msgs Messages) SideTop() string {
+	return Catalog.Format(msgs.locale, "sideTop", nil)
+}
+
+// SideBack says "Back"
+// in the language the app shows.
+func SideBack() string { return In(i18n.Locale()).SideBack() }
+
+// SideBack says "Back"
+// in the language of msgs.
+func (msgs Messages) SideBack() string {
+	return Catalog.Format(msgs.locale, "sideBack", nil)
+}
+
+// LampAlt says "The camera with its status lamp blinking green three times, then pausing"
 // in the language the app shows.
 func LampAlt() string { return In(i18n.Locale()).LampAlt() }
 
-// LampAlt says "The back of the camera with the status lamp beside the screen blinking green three times, then pausing"
+// LampAlt says "The camera with its status lamp blinking green three times, then pausing"
 // in the language of msgs.
 func (msgs Messages) LampAlt() string {
 	return Catalog.Format(msgs.locale, "lampAlt", nil)
@@ -677,11 +899,11 @@ func (msgs Messages) S5Title() string {
 	return Catalog.Format(msgs.locale, "s5Title", nil)
 }
 
-// S5Body says "The status lamp beside the screen should blink green three times, pause, and then keep repeating that pattern."
+// S5Body says "The status lamp marked in the picture should blink green three times, pause, and then keep repeating that pattern."
 // in the language the app shows.
 func S5Body() string { return In(i18n.Locale()).S5Body() }
 
-// S5Body says "The status lamp beside the screen should blink green three times, pause, and then keep repeating that pattern."
+// S5Body says "The status lamp marked in the picture should blink green three times, pause, and then keep repeating that pattern."
 // in the language of msgs.
 func (msgs Messages) S5Body() string {
 	return Catalog.Format(msgs.locale, "s5Body", nil)

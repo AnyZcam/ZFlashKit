@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127 98" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Z50II from behind. Reference Guide p. 52; 127 mm wide. -->
+  <!-- what rises above the top plate: accessory shoe, viewfinder housing, diopter adjustment control, mode dial -->
+  <rect class="body" x="36.5" y="0.5" width="23.5" height="6" rx="1"/>
+  <path class="body" d="M24.5 28L26.5 18.5L30.5 8L33 5.3H62L64.5 8.5L67.5 17L68.5 28Z"/>
+  <rect class="body" x="68" y="19" width="3.8" height="9.5" rx="1"/>
+  <rect class="body" x="74.2" y="17.5" width="21" height="9" rx="1"/>
+  <!-- the body: the shoulder over the grip is the higher one -->
+  <path class="body" d="M0.5 29.5Q0.5 24.7 5 24.7H60V26.5H96.5L98 21H122.5Q124 21 124.5 23L126.5 32V93Q126.5 97.5 122 97.5H5Q0.5 97.5 0.5 93Z"/>
+  <!-- main command dial, its edge at the back of the top plate -->
+  <rect class="thin" x="107.5" y="25.3" width="16.5" height="2.6" rx="1"/>
+  <!-- rubber eyecup, the viewfinder in it and the eye sensor under that -->
+  <path class="body" d="M34 6.8H60.5Q63.5 6.8 64.5 9.8L66.8 19Q67.4 26 67 31Q66.5 37.5 61 37.5H33.5Q27.8 37.5 27.4 31Q27 26 27.6 19L30 9.8Q31 6.8 34 6.8Z"/>
+  <rect class="glass" x="40" y="16.5" width="15" height="10" rx="2"/>
+  <rect class="thin" x="44.5" y="28" width="6" height="3.2" rx="0.6"/>
+  <!-- vari-angle monitor, hinged on the left -->
+  <path class="faint" d="M8 38V97.5"/>
+  <path class="faint" d="M0.5 47H8M0.5 85H8"/>
+  <rect x="12.2" y="37.8" width="82.4" height="57.8" rx="2.5"/>
+  <rect class="glass" x="19.5" y="45.5" width="66" height="42.8" rx="1"/>
+  <!-- thumb rest of the grip -->
+  <path class="faint" d="M108.8 37V50C109.5 56 119 55 119 66V89Q119 92.3 122.5 92.3H126"/>
+  <!-- buttons, left of the viewfinder: release mode, delete -->
+  <circle cx="10.5" cy="30.7" r="3.4"/>
+  <circle cx="20.7" cy="30.7" r="3.4"/>
+  <!-- right of it: monitor mode, DISP -->
+  <circle cx="79.2" cy="31" r="3.6"/>
+  <circle cx="88.8" cy="31" r="3.6"/>
+  <!-- AE-L/AF-L, i -->
+  <circle data-part="ae-l" cx="101.6" cy="35.2" r="3.6"/>
+  <circle cx="101.8" cy="50.3" r="3.6"/>
+  <!-- multi selector and OK -->
+  <circle cx="107.3" cy="64.4" r="9.3"/>
+  <circle cx="107.3" cy="64.4" r="3.1"/>
+  <!-- zoom in, MENU, zoom out, playback -->
+  <circle cx="102.1" cy="76.6" r="3.4"/>
+  <circle cx="113" cy="77.6" r="3.6"/>
+  <circle cx="102.1" cy="86.6" r="3.4"/>
+  <circle cx="112.7" cy="86.6" r="3.6"/>
+  <!-- memory card access lamp, between AE-L/AF-L and i -->
+  <circle class="thin" data-part="lamp" cx="106.8" cy="42.9" r="1.1"/>
+  <!-- not seen from behind: the cover of the battery chamber, which holds the card slot too, under the grip; the USB connector on the left side -->
+  <rect class="ghost" data-part="card-door" x="85" y="95" width="38" height="2.5"/>
+  <rect class="ghost" data-part="battery-door" x="85" y="95" width="38" height="2.5"/>
+  <rect class="ghost" data-part="usb" x="0.5" y="80.5" width="2.5" height="8.5"/>
+</svg>

@@ -96,13 +96,29 @@ export interface Messages {
    */
   s1Body(): string;
   /**
-   * `Connect the Card to This Computer`
+   * `Connect the {c} Card to This Computer`
    */
-  s2Title(): string;
+  s2Title(c: string): string;
   /**
-   * `Connect a card reader to this computer, then insert the camera's memory card (CFexpress Type B or SD). The app checks that the camera will be able to read it.`
+   * `Connect a card reader to this computer, then insert the {c} card you will use in the {m}. The app checks that the camera will be able to read it.`
    */
-  s2Body(): string;
+  s2Body(c: string, m: string): string;
+  /**
+   * `Remove the Card from the Card Reader`
+   */
+  s2TitleOut(): string;
+  /**
+   * `ZpatcherOS is on the card and the card is safely unmounted. Take it out of the card reader: it goes into the camera next.`
+   */
+  s2BodyOut(): string;
+  /**
+   * `The Card Is Ready`
+   */
+  s2TitleDone(): string;
+  /**
+   * `ZpatcherOS is on the card. Next, the card goes into the camera.`
+   */
+  s2BodyDone(): string;
   /**
    * `Looking for a card…`
    */
@@ -208,15 +224,23 @@ export interface Messages {
    */
   errBody(): string;
   /**
-   * `The card going into slot {n} behind the card door on the side of the camera`
+   * `The {c} card going into slot {n} of the camera`
    */
-  slotAlt(n: string): string;
+  slotAlt(c: string, n: string): string;
+  /**
+   * `The {c} card going into its slot in the camera`
+   */
+  slotAltOne(c: string): string;
   /**
    * `Insert the {c} card into slot {n}.`
    */
   slotText(c: string, n: string): string;
   /**
-   * `A fully charged battery going into the bottom of the camera`
+   * `Insert the {c} card into its slot.`
+   */
+  slotTextOne(c: string): string;
+  /**
+   * `A fully charged battery going into the camera`
    */
   battAlt(): string;
   /**
@@ -236,9 +260,13 @@ export interface Messages {
    */
   s3Body(): string;
   /**
-   * `The back of the camera. Three fingers arrive one by one to hold buttons A, B and C, then a fourth finger presses the power switch on, and the status lamp blinks green three times.`
+   * `The {m} with three buttons marked: {a}, {b} and {c}. Fingers arrive one by one to hold them, then the power switch is turned on and the status lamp blinks green three times.`
    */
-  chordAlt(): string;
+  chordAlt(m: string, a: string, b: string, c: string): string;
+  /**
+   * `The {m} with its power switch and its status lamp marked`
+   */
+  chordAltNone(m: string): string;
   /**
    * `Status lamp`
    */
@@ -248,11 +276,71 @@ export interface Messages {
    */
   s4Title(): string;
   /**
-   * `With the camera switched off, press and hold [BUTTON A], [BUTTON B] and [BUTTON C] together. While holding all three, switch the camera on. The status lamp then blinks green three times.`
+   * `With the camera switched off, press and hold these three buttons together: {a}, {b} and {c}. While holding all three, switch the camera on. The status lamp then blinks green three times.`
    */
-  s4Body(): string;
+  s4Body(a: string, b: string, c: string): string;
   /**
-   * `The back of the camera with the status lamp beside the screen blinking green three times, then pausing`
+   * `The button combination that starts the {m} in firmware mode isn't known yet.`
+   */
+  s4NoChord(m: string): string;
+  /**
+   * `{l} button`
+   */
+  partNamed(l: string): string;
+  /**
+   * `shutter-release button`
+   */
+  partShutter(): string;
+  /**
+   * `playback button`
+   */
+  partPlayback(): string;
+  /**
+   * `delete button`
+   */
+  partDelete(): string;
+  /**
+   * `REC button on the front`
+   */
+  partRecFront(): string;
+  /**
+   * `Picture Control button`
+   */
+  partPictureControl(): string;
+  /**
+   * `monitor mode button`
+   */
+  partMonitorMode(): string;
+  /**
+   * `AF‑ON button for vertical shooting`
+   */
+  partAfOnVertical(): string;
+  /**
+   * `shutter-release button lock for vertical shooting`
+   */
+  partVerticalLock(): string;
+  /**
+   * `power switch`
+   */
+  partPower(): string;
+  /**
+   * `First unlock the controls for vertical shooting: turn the ring around the lower shutter-release button from L to the dot. While it is at L, the AF‑ON button for vertical shooting does not work.`
+   */
+  prepVerticalLock(): string;
+  /**
+   * `Front`
+   */
+  sideFront(): string;
+  /**
+   * `Top`
+   */
+  sideTop(): string;
+  /**
+   * `Back`
+   */
+  sideBack(): string;
+  /**
+   * `The camera with its status lamp blinking green three times, then pausing`
    */
   lampAlt(): string;
   /**
@@ -260,7 +348,7 @@ export interface Messages {
    */
   s5Title(): string;
   /**
-   * `The status lamp beside the screen should blink green three times, pause, and then keep repeating that pattern.`
+   * `The status lamp marked in the picture should blink green three times, pause, and then keep repeating that pattern.`
    */
   s5Body(): string;
   /**
@@ -646,8 +734,12 @@ const catalog = createCatalog<Messages>({
     "obHead": ["n"],
     "s1Title": [],
     "s1Body": [],
-    "s2Title": [],
-    "s2Body": [],
+    "s2Title": ["c"],
+    "s2Body": ["c", "m"],
+    "s2TitleOut": [],
+    "s2BodyOut": [],
+    "s2TitleDone": [],
+    "s2BodyDone": [],
     "rcWait": [],
     "rcOk": ["c"],
     "rtWait": [],
@@ -674,17 +766,35 @@ const catalog = createCatalog<Messages>({
     "cardAltOut": [],
     "errTitle": [],
     "errBody": [],
-    "slotAlt": ["n"],
+    "slotAlt": ["c", "n"],
+    "slotAltOne": ["c"],
     "slotText": ["c", "n"],
+    "slotTextOne": ["c"],
     "battAlt": [],
     "full": [],
     "battCap": [],
     "s3Title": [],
     "s3Body": [],
-    "chordAlt": [],
+    "chordAlt": ["m", "a", "b", "c"],
+    "chordAltNone": ["m"],
     "lamp": [],
     "s4Title": [],
-    "s4Body": [],
+    "s4Body": ["a", "b", "c"],
+    "s4NoChord": ["m"],
+    "partNamed": ["l"],
+    "partShutter": [],
+    "partPlayback": [],
+    "partDelete": [],
+    "partRecFront": [],
+    "partPictureControl": [],
+    "partMonitorMode": [],
+    "partAfOnVertical": [],
+    "partVerticalLock": [],
+    "partPower": [],
+    "prepVerticalLock": [],
+    "sideFront": [],
+    "sideTop": [],
+    "sideBack": [],
     "lampAlt": [],
     "s5Title": [],
     "s5Body": [],
@@ -799,8 +909,12 @@ const catalog = createCatalog<Messages>({
       "obHead": "Set Up Camera · Step {n} of 6",
       "s1Title": "Choose Your Camera",
       "s1Body": "Pick the camera you want to set up. The steps and firmware files that follow are matched to this model.",
-      "s2Title": "Connect the Card to This Computer",
-      "s2Body": "Connect a card reader to this computer, then insert the camera's memory card (CFexpress Type B or SD). The app checks that the camera will be able to read it.",
+      "s2Title": "Connect the {c} Card to This Computer",
+      "s2Body": "Connect a card reader to this computer, then insert the {c} card you will use in the {m}. The app checks that the camera will be able to read it.",
+      "s2TitleOut": "Remove the Card from the Card Reader",
+      "s2BodyOut": "ZpatcherOS is on the card and the card is safely unmounted. Take it out of the card reader: it goes into the camera next.",
+      "s2TitleDone": "The Card Is Ready",
+      "s2BodyDone": "ZpatcherOS is on the card. Next, the card goes into the camera.",
       "rcWait": "Looking for a card…",
       "rcOk": "{c} card connected",
       "rtWait": "Partition table: waiting for a card",
@@ -827,20 +941,38 @@ const catalog = createCatalog<Messages>({
       "cardAltOut": "The memory card has been taken out of the card reader",
       "errTitle": "Couldn't Read the Card",
       "errBody": "The app could not read this card's file system. Take the card out, connect it again, and try once more. If it still fails, try a different card or card reader.",
-      "slotAlt": "The card going into slot {n} behind the card door on the side of the camera",
+      "slotAlt": "The {c} card going into slot {n} of the camera",
+      "slotAltOne": "The {c} card going into its slot in the camera",
       "slotText": "Insert the {c} card into slot {n}.",
-      "battAlt": "A fully charged battery going into the bottom of the camera",
+      "slotTextOne": "Insert the {c} card into its slot.",
+      "battAlt": "A fully charged battery going into the camera",
       "full": "Full",
       "battCap": "Insert a fully charged battery.",
       "s3Title": "Put the Card and a Full Battery in the Camera",
       "s3Body": "The battery should be fully charged: if the camera loses power while firmware is being written, it might brick your camera, and you might need to do this all over again to unbrick it.",
-      "chordAlt": "The back of the camera. Three fingers arrive one by one to hold buttons A, B and C, then a fourth finger presses the power switch on, and the status lamp blinks green three times.",
+      "chordAlt": "The {m} with three buttons marked: {a}, {b} and {c}. Fingers arrive one by one to hold them, then the power switch is turned on and the status lamp blinks green three times.",
+      "chordAltNone": "The {m} with its power switch and its status lamp marked",
       "lamp": "Status lamp",
       "s4Title": "Start the Camera in Firmware Mode",
-      "s4Body": "With the camera switched off, press and hold [BUTTON A], [BUTTON B] and [BUTTON C] together. While holding all three, switch the camera on. The status lamp then blinks green three times.",
-      "lampAlt": "The back of the camera with the status lamp beside the screen blinking green three times, then pausing",
+      "s4Body": "With the camera switched off, press and hold these three buttons together: {a}, {b} and {c}. While holding all three, switch the camera on. The status lamp then blinks green three times.",
+      "s4NoChord": "The button combination that starts the {m} in firmware mode isn't known yet.",
+      "partNamed": "{l} button",
+      "partShutter": "shutter-release button",
+      "partPlayback": "playback button",
+      "partDelete": "delete button",
+      "partRecFront": "REC button on the front",
+      "partPictureControl": "Picture Control button",
+      "partMonitorMode": "monitor mode button",
+      "partAfOnVertical": "AF‑ON button for vertical shooting",
+      "partVerticalLock": "shutter-release button lock for vertical shooting",
+      "partPower": "power switch",
+      "prepVerticalLock": "First unlock the controls for vertical shooting: turn the ring around the lower shutter-release button from L to the dot. While it is at L, the AF‑ON button for vertical shooting does not work.",
+      "sideFront": "Front",
+      "sideTop": "Top",
+      "sideBack": "Back",
+      "lampAlt": "The camera with its status lamp blinking green three times, then pausing",
       "s5Title": "Is the Lamp Blinking Like This?",
-      "s5Body": "The status lamp beside the screen should blink green three times, pause, and then keep repeating that pattern.",
+      "s5Body": "The status lamp marked in the picture should blink green three times, pause, and then keep repeating that pattern.",
       "lampNoNote": "Switch the camera off, check that the card and battery are in, and try the button combination again.",
       "no": "No",
       "yes": "Yes, It's Blinking",
@@ -951,8 +1083,12 @@ const catalog = createCatalog<Messages>({
       "obHead": "إعداد الكاميرا · الخطوة {n} من 6",
       "s1Title": "اختر كاميرتك",
       "s1Body": "اختر الكاميرا التي تريد إعدادها. الخطوات وملفات البرنامج الثابت التالية مخصّصة لهذا الطراز.",
-      "s2Title": "وصّل البطاقة بهذا الكمبيوتر",
-      "s2Body": "وصّل قارئ بطاقات بهذا الكمبيوتر، ثم أدخل بطاقة ذاكرة الكاميرا (CFexpress Type B أو SD). يتحقق التطبيق من أن الكاميرا ستتمكن من قراءتها.",
+      "s2Title": "وصّل بطاقة {c} بهذا الكمبيوتر",
+      "s2Body": "وصّل قارئ بطاقات بهذا الكمبيوتر، ثم أدخل بطاقة {c} التي ستستخدمها في {m}. يتحقق التطبيق من أن الكاميرا ستتمكن من قراءتها.",
+      "s2TitleOut": "أخرج البطاقة من قارئ البطاقات",
+      "s2BodyOut": "تم نسخ ZpatcherOS إلى البطاقة وإلغاء تحميلها بأمان. أخرجها من قارئ البطاقات؛ ستوضع بعد ذلك في الكاميرا.",
+      "s2TitleDone": "البطاقة جاهزة",
+      "s2BodyDone": "تم نسخ ZpatcherOS إلى البطاقة. بعد ذلك توضع البطاقة في الكاميرا.",
       "rcWait": "جارٍ البحث عن بطاقة…",
       "rcOk": "تم توصيل بطاقة {c}",
       "rtWait": "جدول الأقسام: بانتظار بطاقة",
@@ -979,20 +1115,38 @@ const catalog = createCatalog<Messages>({
       "cardAltOut": "أُخرجت بطاقة الذاكرة من القارئ",
       "errTitle": "تعذّرت قراءة البطاقة",
       "errBody": "لم يتمكن التطبيق من قراءة نظام ملفات هذه البطاقة. أخرج البطاقة، ثم وصّلها مجددًا وحاول مرة أخرى. إذا استمر الفشل، جرّب بطاقة أخرى أو قارئ بطاقات آخر.",
-      "slotAlt": "البطاقة تدخل في الفتحة {n} خلف غطاء البطاقات على جانب الكاميرا",
+      "slotAlt": "بطاقة {c} تدخل في الفتحة {n} في الكاميرا",
+      "slotAltOne": "بطاقة {c} تدخل في فتحتها في الكاميرا",
       "slotText": "أدخل بطاقة {c} في الفتحة {n}.",
-      "battAlt": "بطارية مشحونة بالكامل تدخل من أسفل الكاميرا",
+      "slotTextOne": "أدخل بطاقة {c} في فتحتها.",
+      "battAlt": "بطارية مشحونة بالكامل تدخل في الكاميرا",
       "full": "ممتلئة",
       "battCap": "أدخل بطارية مشحونة بالكامل.",
       "s3Title": "ضع البطاقة وبطارية ممتلئة في الكاميرا",
       "s3Body": "يجب أن تكون البطارية مشحونة بالكامل: إذا انقطعت الطاقة عن الكاميرا أثناء كتابة البرنامج الثابت فقد تتعطل تمامًا، وقد تضطر إلى إعادة العملية كلها من البداية لإصلاحها.",
-      "chordAlt": "الجهة الخلفية للكاميرا. ثلاثة أصابع تضغط تباعًا على الأزرار A و B و C، ثم يشغّل إصبع رابع الكاميرا فيومض مصباح الحالة بالأخضر ثلاث مرات.",
+      "chordAlt": "كاميرا {m} وعليها ثلاثة أزرار مميَّزة: {a} و{b} و{c}. تضغط الأصابع عليها تباعًا، ثم تُشغَّل الكاميرا فيومض مصباح الحالة بالأخضر ثلاث مرات.",
+      "chordAltNone": "كاميرا {m} وقد مُيِّز عليها مفتاح الطاقة ومصباح الحالة",
       "lamp": "مصباح الحالة",
       "s4Title": "شغّل الكاميرا في وضع البرنامج الثابت",
-      "s4Body": "والكاميرا مطفأة، اضغط مطولًا على [BUTTON A] و [BUTTON B] و [BUTTON C] معًا. مع استمرار الضغط على الأزرار الثلاثة، شغّل الكاميرا. عندها يومض مصباح الحالة بالأخضر ثلاث مرات.",
-      "lampAlt": "الجهة الخلفية للكاميرا، ومصباح الحالة بجانب الشاشة يومض بالأخضر ثلاث مرات ثم يتوقف قليلًا",
+      "s4Body": "والكاميرا مطفأة، اضغط مطولًا على هذه الأزرار الثلاثة معًا: {a} و{b} و{c}. مع استمرار الضغط على الأزرار الثلاثة، شغّل الكاميرا. عندها يومض مصباح الحالة بالأخضر ثلاث مرات.",
+      "s4NoChord": "تركيبة الأزرار التي تشغّل {m} في وضع البرنامج الثابت غير معروفة بعد.",
+      "partNamed": "زر {l}",
+      "partShutter": "زر تحرير الغالق",
+      "partPlayback": "زر العرض",
+      "partDelete": "زر الحذف",
+      "partRecFront": "زر REC الأمامي",
+      "partPictureControl": "زر Picture Control",
+      "partMonitorMode": "زر وضع الشاشة",
+      "partAfOnVertical": "زر AF‑ON للتصوير العمودي",
+      "partVerticalLock": "قفل زر تحرير الغالق للتصوير العمودي",
+      "partPower": "مفتاح الطاقة",
+      "prepVerticalLock": "أولًا افتح قفل أزرار التصوير العمودي: أدِر الحلقة المحيطة بزر تحرير الغالق السفلي من L إلى النقطة. ما دامت على L، لا يعمل زر AF‑ON للتصوير العمودي.",
+      "sideFront": "الأمام",
+      "sideTop": "الأعلى",
+      "sideBack": "الخلف",
+      "lampAlt": "الكاميرا ومصباح الحالة فيها يومض بالأخضر ثلاث مرات ثم يتوقف قليلًا",
       "s5Title": "هل يومض المصباح هكذا؟",
-      "s5Body": "يجب أن يومض مصباح الحالة بجانب الشاشة بالأخضر ثلاث مرات، ثم يتوقف قليلًا، ثم يكرر هذا النمط باستمرار.",
+      "s5Body": "يجب أن يومض مصباح الحالة المميَّز في الصورة بالأخضر ثلاث مرات، ثم يتوقف قليلًا، ثم يكرر هذا النمط باستمرار.",
       "lampNoNote": "أطفئ الكاميرا، وتأكد من وجود البطاقة والبطارية، ثم جرّب تركيبة الأزرار مرة أخرى.",
       "no": "لا",
       "yes": "نعم، إنه يومض",
@@ -1103,8 +1257,12 @@ const catalog = createCatalog<Messages>({
       "obHead": "Kamera einrichten · Schritt {n} von 6",
       "s1Title": "Kamera auswählen",
       "s1Body": "Wähle die Kamera aus, die du einrichten möchtest. Die folgenden Schritte und Firmware-Dateien sind auf dieses Modell abgestimmt.",
-      "s2Title": "Karte mit diesem Computer verbinden",
-      "s2Body": "Schließe ein Kartenlesegerät an diesen Computer an und setze die Speicherkarte der Kamera ein (CFexpress Typ B oder SD). Die App prüft, ob die Kamera sie lesen kann.",
+      "s2Title": "{c}-Karte mit diesem Computer verbinden",
+      "s2Body": "Schließe ein Kartenlesegerät an diesen Computer an und setze die {c}-Karte ein, die du in der {m} verwenden wirst. Die App prüft, ob die Kamera sie lesen kann.",
+      "s2TitleOut": "Karte aus dem Kartenlesegerät nehmen",
+      "s2BodyOut": "ZpatcherOS ist auf der Karte, und die Karte wurde sicher ausgeworfen. Nimm sie aus dem Kartenlesegerät: Als Nächstes kommt sie in die Kamera.",
+      "s2TitleDone": "Die Karte ist bereit",
+      "s2BodyDone": "ZpatcherOS ist auf der Karte. Als Nächstes kommt die Karte in die Kamera.",
       "rcWait": "Suche nach einer Karte …",
       "rcOk": "{c}-Karte verbunden",
       "rtWait": "Partitionstabelle: Warten auf eine Karte",
@@ -1131,20 +1289,38 @@ const catalog = createCatalog<Messages>({
       "cardAltOut": "Die Speicherkarte wurde aus dem Kartenlesegerät entnommen",
       "errTitle": "Karte konnte nicht gelesen werden",
       "errBody": "Die App konnte das Dateisystem dieser Karte nicht lesen. Nimm die Karte heraus, verbinde sie erneut und versuche es noch einmal. Wenn es weiterhin fehlschlägt, probiere eine andere Karte oder ein anderes Kartenlesegerät.",
-      "slotAlt": "Die Karte wird in Fach {n} hinter der Kartenfachabdeckung an der Seite der Kamera geschoben",
+      "slotAlt": "Die {c}-Karte wird in Fach {n} der Kamera geschoben",
+      "slotAltOne": "Die {c}-Karte wird in ihr Fach in der Kamera geschoben",
       "slotText": "Setze die {c}-Karte in Fach {n} ein.",
-      "battAlt": "Ein voll geladener Akku wird in die Unterseite der Kamera eingesetzt",
+      "slotTextOne": "Setze die {c}-Karte in ihr Fach ein.",
+      "battAlt": "Ein voll geladener Akku wird in die Kamera eingesetzt",
       "full": "Voll",
       "battCap": "Setze einen voll geladenen Akku ein.",
       "s3Title": "Karte und vollen Akku in die Kamera einsetzen",
       "s3Body": "Der Akku sollte voll geladen sein: Verliert die Kamera beim Schreiben der Firmware den Strom, kann sie unbrauchbar werden (ein „Brick“), und du musst den ganzen Vorgang womöglich wiederholen, um sie wiederzubeleben.",
-      "chordAlt": "Die Rückseite der Kamera. Drei Finger halten nacheinander die Tasten A, B und C, dann schaltet ein vierter Finger die Kamera ein und die Statusleuchte blinkt dreimal grün.",
+      "chordAlt": "Die {m} mit drei markierten Tasten: {a}, {b} und {c}. Nacheinander legen sich Finger auf die Tasten und halten sie gedrückt, dann wird die Kamera eingeschaltet und die Statusleuchte blinkt dreimal grün.",
+      "chordAltNone": "Die {m} mit markiertem Ein-/Ausschalter und markierter Statusleuchte",
       "lamp": "Statusleuchte",
       "s4Title": "Kamera im Firmware-Modus starten",
-      "s4Body": "Halte bei ausgeschalteter Kamera [BUTTON A], [BUTTON B] und [BUTTON C] gleichzeitig gedrückt. Schalte die Kamera ein, während du alle drei gedrückt hältst. Die Statusleuchte blinkt dann dreimal grün.",
-      "lampAlt": "Die Rückseite der Kamera; die Statusleuchte neben dem Bildschirm blinkt dreimal grün und pausiert dann",
+      "s4Body": "Halte bei ausgeschalteter Kamera diese drei Tasten gleichzeitig gedrückt: {a}, {b} und {c}. Schalte die Kamera ein, während du alle drei gedrückt hältst. Die Statusleuchte blinkt dann dreimal grün.",
+      "s4NoChord": "Die Tastenkombination, mit der die {m} im Firmware-Modus startet, ist noch nicht bekannt.",
+      "partNamed": "{l}-Taste",
+      "partShutter": "Auslöser",
+      "partPlayback": "Wiedergabetaste",
+      "partDelete": "Löschtaste",
+      "partRecFront": "REC-Taste an der Vorderseite",
+      "partPictureControl": "Picture-Control-Taste",
+      "partMonitorMode": "Monitormodustaste",
+      "partAfOnVertical": "AF‑ON-Taste für Hochformataufnahmen",
+      "partVerticalLock": "Entriegelung des Auslösers für Hochformataufnahmen",
+      "partPower": "Ein-/Ausschalter",
+      "prepVerticalLock": "Entsperre zuerst die Bedienelemente für Hochformataufnahmen: Drehe den Ring um den unteren Auslöser von L auf den Punkt. Solange er auf L steht, reagiert die AF‑ON-Taste für Hochformataufnahmen nicht.",
+      "sideFront": "Vorderseite",
+      "sideTop": "Oberseite",
+      "sideBack": "Rückseite",
+      "lampAlt": "Die Kamera; ihre Statusleuchte blinkt dreimal grün und pausiert dann",
       "s5Title": "Blinkt die Leuchte so?",
-      "s5Body": "Die Statusleuchte neben dem Bildschirm sollte dreimal grün blinken, kurz pausieren und dieses Muster dann ständig wiederholen.",
+      "s5Body": "Die im Bild markierte Statusleuchte sollte dreimal grün blinken, kurz pausieren und dieses Muster dann ständig wiederholen.",
       "lampNoNote": "Schalte die Kamera aus, prüfe, ob Karte und Akku eingesetzt sind, und versuche die Tastenkombination erneut.",
       "no": "Nein",
       "yes": "Ja, sie blinkt",
@@ -1255,8 +1431,12 @@ const catalog = createCatalog<Messages>({
       "obHead": "Configurar la cámara · Paso {n} de 6",
       "s1Title": "Elige tu cámara",
       "s1Body": "Selecciona la cámara que quieres configurar. Los pasos y los archivos de firmware siguientes se adaptan a este modelo.",
-      "s2Title": "Conecta la tarjeta a este ordenador",
-      "s2Body": "Conecta un lector de tarjetas a este ordenador e inserta la tarjeta de memoria de la cámara (CFexpress Type B o SD). La app comprueba que la cámara podrá leerla.",
+      "s2Title": "Conecta la tarjeta {c} a este ordenador",
+      "s2Body": "Conecta un lector de tarjetas a este ordenador e inserta la tarjeta {c} que vas a usar en la {m}. La app comprueba que la cámara podrá leerla.",
+      "s2TitleOut": "Saca la tarjeta del lector de tarjetas",
+      "s2BodyOut": "ZpatcherOS ya está en la tarjeta y la tarjeta se ha expulsado de forma segura. Sácala del lector de tarjetas: a continuación va en la cámara.",
+      "s2TitleDone": "La tarjeta está lista",
+      "s2BodyDone": "ZpatcherOS ya está en la tarjeta. A continuación, la tarjeta va en la cámara.",
       "rcWait": "Buscando una tarjeta…",
       "rcOk": "Tarjeta {c} conectada",
       "rtWait": "Tabla de particiones: esperando una tarjeta",
@@ -1283,20 +1463,38 @@ const catalog = createCatalog<Messages>({
       "cardAltOut": "La tarjeta de memoria se ha retirado del lector",
       "errTitle": "No se pudo leer la tarjeta",
       "errBody": "La app no pudo leer el sistema de archivos de esta tarjeta. Saca la tarjeta, vuelve a conectarla e inténtalo otra vez. Si sigue fallando, prueba con otra tarjeta u otro lector.",
-      "slotAlt": "La tarjeta entrando en la ranura {n}, tras la tapa de tarjetas del lateral de la cámara",
+      "slotAlt": "La tarjeta {c} entrando en la ranura {n} de la cámara",
+      "slotAltOne": "La tarjeta {c} entrando en su ranura de la cámara",
       "slotText": "Inserta la tarjeta {c} en la ranura {n}.",
-      "battAlt": "Una batería totalmente cargada entrando por la base de la cámara",
+      "slotTextOne": "Inserta la tarjeta {c} en su ranura.",
+      "battAlt": "Una batería totalmente cargada entrando en la cámara",
       "full": "Llena",
       "battCap": "Inserta una batería totalmente cargada.",
       "s3Title": "Pon la tarjeta y una batería llena en la cámara",
       "s3Body": "La batería debe estar totalmente cargada: si la cámara se queda sin energía mientras se escribe el firmware, podría quedar inutilizada («brick») y quizá tengas que repetir todo el proceso para recuperarla.",
-      "chordAlt": "La parte trasera de la cámara. Tres dedos llegan uno a uno para mantener pulsados los botones A, B y C, luego un cuarto dedo enciende la cámara y la luz de estado parpadea en verde tres veces.",
+      "chordAlt": "La {m} con tres botones marcados: {a}, {b} y {c}. Los dedos llegan uno a uno para mantenerlos pulsados, luego se enciende la cámara y la luz de estado parpadea en verde tres veces.",
+      "chordAltNone": "La {m}, con el interruptor principal y la luz de estado marcados",
       "lamp": "Luz de estado",
       "s4Title": "Inicia la cámara en modo firmware",
-      "s4Body": "Con la cámara apagada, mantén pulsados a la vez [BUTTON A], [BUTTON B] y [BUTTON C]. Sin soltarlos, enciende la cámara. La luz de estado parpadeará en verde tres veces.",
-      "lampAlt": "La parte trasera de la cámara, con la luz de estado junto a la pantalla parpadeando en verde tres veces y luego haciendo una pausa",
+      "s4Body": "Con la cámara apagada, mantén pulsados a la vez estos tres botones: {a}, {b} y {c}. Sin soltarlos, enciende la cámara. La luz de estado parpadeará en verde tres veces.",
+      "s4NoChord": "Todavía no se conoce la combinación de botones que inicia la {m} en modo firmware.",
+      "partNamed": "botón {l}",
+      "partShutter": "disparador",
+      "partPlayback": "botón de reproducción",
+      "partDelete": "botón borrar",
+      "partRecFront": "botón REC frontal",
+      "partPictureControl": "botón Picture Control",
+      "partMonitorMode": "botón de modo de pantalla",
+      "partAfOnVertical": "botón AF‑ON para el disparo en vertical",
+      "partVerticalLock": "bloqueo del disparador para el disparo vertical",
+      "partPower": "interruptor principal",
+      "prepVerticalLock": "Primero desbloquea los controles de disparo vertical: gira el anillo que rodea el disparador inferior de L al punto. Mientras esté en L, el botón AF‑ON para el disparo en vertical no funciona.",
+      "sideFront": "Frontal",
+      "sideTop": "Superior",
+      "sideBack": "Trasera",
+      "lampAlt": "La cámara, con la luz de estado parpadeando en verde tres veces y luego haciendo una pausa",
       "s5Title": "¿La luz parpadea así?",
-      "s5Body": "La luz de estado junto a la pantalla debe parpadear en verde tres veces, hacer una pausa y repetir ese patrón continuamente.",
+      "s5Body": "La luz de estado marcada en la imagen debe parpadear en verde tres veces, hacer una pausa y repetir ese patrón continuamente.",
       "lampNoNote": "Apaga la cámara, comprueba que la tarjeta y la batería están puestas y vuelve a probar la combinación de botones.",
       "no": "No",
       "yes": "Sí, parpadea",
@@ -1407,8 +1605,12 @@ const catalog = createCatalog<Messages>({
       "obHead": "Configurer l'appareil · Étape {n} sur 6",
       "s1Title": "Choisissez votre appareil",
       "s1Body": "Sélectionnez l'appareil photo à configurer. Les étapes et les fichiers de firmware qui suivent sont adaptés à ce modèle.",
-      "s2Title": "Connectez la carte à cet ordinateur",
-      "s2Body": "Branchez un lecteur de cartes sur cet ordinateur, puis insérez la carte mémoire de l'appareil (CFexpress Type B ou SD). L'app vérifie que l'appareil pourra la lire.",
+      "s2Title": "Connectez la carte {c} à cet ordinateur",
+      "s2Body": "Branchez un lecteur de cartes sur cet ordinateur, puis insérez la carte {c} que vous utiliserez dans le {m}. L'app vérifie que l'appareil pourra la lire.",
+      "s2TitleOut": "Retirez la carte du lecteur de cartes",
+      "s2BodyOut": "ZpatcherOS est sur la carte et la carte a été éjectée en toute sécurité. Retirez-la du lecteur de cartes : elle va ensuite dans l'appareil.",
+      "s2TitleDone": "La carte est prête",
+      "s2BodyDone": "ZpatcherOS est sur la carte. La carte va ensuite dans l'appareil.",
       "rcWait": "Recherche d'une carte…",
       "rcOk": "Carte {c} connectée",
       "rtWait": "Table de partition : en attente d'une carte",
@@ -1435,20 +1637,38 @@ const catalog = createCatalog<Messages>({
       "cardAltOut": "La carte mémoire a été retirée du lecteur",
       "errTitle": "Impossible de lire la carte",
       "errBody": "L'app n'a pas pu lire le système de fichiers de cette carte. Retirez la carte, reconnectez-la et réessayez. Si l'échec persiste, essayez une autre carte ou un autre lecteur.",
-      "slotAlt": "La carte entre dans le logement {n}, derrière le volet de carte sur le côté de l'appareil",
+      "slotAlt": "La carte {c} entre dans le logement {n} de l'appareil",
+      "slotAltOne": "La carte {c} entre dans son logement dans l'appareil",
       "slotText": "Insérez la carte {c} dans le logement {n}.",
-      "battAlt": "Une batterie entièrement chargée entre par le dessous de l'appareil",
+      "slotTextOne": "Insérez la carte {c} dans son logement.",
+      "battAlt": "Une batterie entièrement chargée entre dans l'appareil",
       "full": "Pleine",
       "battCap": "Insérez une batterie entièrement chargée.",
       "s3Title": "Mettez la carte et une batterie pleine dans l'appareil",
       "s3Body": "La batterie doit être entièrement chargée : si l'appareil perd l'alimentation pendant l'écriture du firmware, il risque d'être « briqué », et vous devrez peut-être tout recommencer pour le récupérer.",
-      "chordAlt": "Le dos de l'appareil. Trois doigts viennent tour à tour maintenir les boutons A, B et C, puis un quatrième met l'appareil sous tension et le voyant d'état clignote trois fois en vert.",
+      "chordAlt": "Le {m} avec trois boutons repérés : {a}, {b} et {c}. Des doigts viennent l'un après l'autre les maintenir enfoncés, puis l'appareil est mis sous tension et le voyant d'état clignote trois fois en vert.",
+      "chordAltNone": "Le {m}, avec son commutateur marche-arrêt et son voyant d'état repérés",
       "lamp": "Voyant d'état",
       "s4Title": "Démarrez l'appareil en mode firmware",
-      "s4Body": "Appareil éteint, maintenez enfoncés [BUTTON A], [BUTTON B] et [BUTTON C] en même temps. Tout en les maintenant, allumez l'appareil. Le voyant d'état clignote alors trois fois en vert.",
-      "lampAlt": "Le dos de l'appareil, avec le voyant d'état à côté de l'écran qui clignote trois fois en vert puis marque une pause",
+      "s4Body": "Appareil éteint, maintenez enfoncés ces trois boutons en même temps : {a}, {b} et {c}. Tout en les maintenant, allumez l'appareil. Le voyant d'état clignote alors trois fois en vert.",
+      "s4NoChord": "La combinaison de boutons qui démarre le {m} en mode firmware n'est pas encore connue.",
+      "partNamed": "bouton {l}",
+      "partShutter": "déclencheur",
+      "partPlayback": "bouton de visualisation",
+      "partDelete": "bouton de suppression",
+      "partRecFront": "bouton REC à l'avant",
+      "partPictureControl": "bouton Picture Control",
+      "partMonitorMode": "bouton du mode moniteur",
+      "partAfOnVertical": "bouton AF‑ON pour prise de vue verticale",
+      "partVerticalLock": "verrouillage du déclencheur pour prise de vue verticale",
+      "partPower": "commutateur marche-arrêt",
+      "prepVerticalLock": "Déverrouillez d'abord les commandes de prise de vue verticale : tournez la bague qui entoure le déclencheur du bas de L vers le point. Tant qu'elle est sur L, le bouton AF‑ON pour prise de vue verticale ne réagit pas.",
+      "sideFront": "Avant",
+      "sideTop": "Dessus",
+      "sideBack": "Arrière",
+      "lampAlt": "L'appareil, dont le voyant d'état clignote trois fois en vert puis marque une pause",
       "s5Title": "Le voyant clignote-t-il ainsi ?",
-      "s5Body": "Le voyant d'état à côté de l'écran doit clignoter trois fois en vert, marquer une pause, puis répéter ce motif en boucle.",
+      "s5Body": "Le voyant d'état repéré sur l'image doit clignoter trois fois en vert, marquer une pause, puis répéter ce motif en boucle.",
       "lampNoNote": "Éteignez l'appareil, vérifiez que la carte et la batterie sont en place, puis réessayez la combinaison de boutons.",
       "no": "Non",
       "yes": "Oui, il clignote",
@@ -1559,8 +1779,12 @@ const catalog = createCatalog<Messages>({
       "obHead": "कैमरा सेटअप · चरण {n} / 6",
       "s1Title": "अपना कैमरा चुनें",
       "s1Body": "वह कैमरा चुनें जिसे आप सेट अप करना चाहते हैं। आगे के चरण और फ़र्मवेयर फ़ाइलें इसी मॉडल के अनुसार होंगी।",
-      "s2Title": "कार्ड को इस कंप्यूटर से जोड़ें",
-      "s2Body": "इस कंप्यूटर में कार्ड रीडर लगाएँ, फिर कैमरे का मेमोरी कार्ड (CFexpress Type B या SD) डालें। ऐप जाँचता है कि कैमरा उसे पढ़ पाएगा या नहीं।",
+      "s2Title": "{c} कार्ड को इस कंप्यूटर से जोड़ें",
+      "s2Body": "इस कंप्यूटर में कार्ड रीडर लगाएँ, फिर वह {c} कार्ड डालें जिसे आप {m} में इस्तेमाल करेंगे। ऐप जाँचता है कि कैमरा उसे पढ़ पाएगा या नहीं।",
+      "s2TitleOut": "कार्ड को कार्ड रीडर से निकालें",
+      "s2BodyOut": "ZpatcherOS कार्ड पर कॉपी हो गया है और कार्ड सुरक्षित रूप से अनमाउंट हो गया है। इसे कार्ड रीडर से निकाल लें: अब यह कैमरे में लगेगा।",
+      "s2TitleDone": "कार्ड तैयार है",
+      "s2BodyDone": "ZpatcherOS कार्ड पर कॉपी हो गया है। अब कार्ड कैमरे में लगेगा।",
       "rcWait": "कार्ड खोजा जा रहा है…",
       "rcOk": "{c} कार्ड कनेक्ट है",
       "rtWait": "पार्टिशन टेबल: कार्ड की प्रतीक्षा",
@@ -1587,20 +1811,38 @@ const catalog = createCatalog<Messages>({
       "cardAltOut": "मेमोरी कार्ड रीडर से निकाल लिया गया है",
       "errTitle": "कार्ड पढ़ा नहीं जा सका",
       "errBody": "ऐप इस कार्ड का फ़ाइल सिस्टम नहीं पढ़ सका। कार्ड निकालें, दोबारा जोड़ें और फिर से कोशिश करें। अगर फिर भी न हो, तो दूसरा कार्ड या दूसरा कार्ड रीडर आज़माएँ।",
-      "slotAlt": "कैमरे के किनारे कार्ड कवर के पीछे स्लॉट {n} में जाता हुआ कार्ड",
+      "slotAlt": "कैमरे के स्लॉट {n} में जाता हुआ {c} कार्ड",
+      "slotAltOne": "कैमरे में अपने स्लॉट में जाता हुआ {c} कार्ड",
       "slotText": "{c} कार्ड को स्लॉट {n} में डालें।",
-      "battAlt": "पूरी तरह चार्ज बैटरी कैमरे के नीचे से अंदर जा रही है",
+      "slotTextOne": "{c} कार्ड को उसके स्लॉट में डालें।",
+      "battAlt": "पूरी तरह चार्ज बैटरी कैमरे के अंदर जा रही है",
       "full": "फ़ुल",
       "battCap": "पूरी तरह चार्ज बैटरी डालें।",
       "s3Title": "कार्ड और फ़ुल बैटरी कैमरे में लगाएँ",
       "s3Body": "बैटरी पूरी तरह चार्ज होनी चाहिए: अगर फ़र्मवेयर लिखे जाने के दौरान कैमरे की पावर चली गई, तो कैमरा ब्रिक हो सकता है और उसे ठीक करने के लिए आपको यह सब दोबारा करना पड़ सकता है।",
-      "chordAlt": "कैमरे का पिछला हिस्सा। तीन उँगलियाँ एक-एक करके बटन A, B और C दबाए रखती हैं, फिर चौथी उँगली कैमरा चालू करती है और स्टेटस लैंप तीन बार हरा झपकता है।",
+      "chordAlt": "{m}, जिस पर तीन बटन चिह्नित हैं: {a}, {b} और {c}। उँगलियाँ एक-एक करके उन्हें दबाए रखती हैं, फिर कैमरा चालू किया जाता है और स्टेटस लैंप तीन बार हरा झपकता है।",
+      "chordAltNone": "{m}, जिस पर पावर स्विच और स्टेटस लैंप चिह्नित हैं",
       "lamp": "स्टेटस लैंप",
       "s4Title": "कैमरे को फ़र्मवेयर मोड में शुरू करें",
-      "s4Body": "कैमरा बंद रखकर [BUTTON A], [BUTTON B] और [BUTTON C] को एक साथ दबाए रखें। तीनों को दबाए हुए कैमरा चालू करें। इसके बाद स्टेटस लैंप तीन बार हरा झपकेगा।",
-      "lampAlt": "कैमरे का पिछला हिस्सा, जहाँ स्क्रीन के पास का स्टेटस लैंप तीन बार हरा झपककर रुकता है",
+      "s4Body": "कैमरा बंद रखकर इन तीन बटनों को एक साथ दबाए रखें: {a}, {b} और {c}। तीनों को दबाए हुए कैमरा चालू करें। इसके बाद स्टेटस लैंप तीन बार हरा झपकेगा।",
+      "s4NoChord": "{m} को फ़र्मवेयर मोड में शुरू करने वाला बटन संयोजन अभी ज्ञात नहीं है।",
+      "partNamed": "{l} बटन",
+      "partShutter": "शटर-रिलीज़ बटन",
+      "partPlayback": "प्लेबैक बटन",
+      "partDelete": "डिलीट बटन",
+      "partRecFront": "सामने का REC बटन",
+      "partPictureControl": "Picture Control बटन",
+      "partMonitorMode": "मॉनिटर मोड बटन",
+      "partAfOnVertical": "वर्टिकल शूटिंग के लिए AF‑ON बटन",
+      "partVerticalLock": "वर्टिकल शूटिंग के लिए शटर-रिलीज़ बटन लॉक",
+      "partPower": "पावर स्विच",
+      "prepVerticalLock": "पहले वर्टिकल शूटिंग के कंट्रोल अनलॉक करें: निचले शटर-रिलीज़ बटन के चारों ओर की रिंग को L से घुमाकर बिंदु पर ले आएँ। जब तक रिंग L पर रहेगी, वर्टिकल शूटिंग के लिए AF‑ON बटन काम नहीं करेगा।",
+      "sideFront": "सामने",
+      "sideTop": "ऊपर",
+      "sideBack": "पीछे",
+      "lampAlt": "कैमरा, जिसका स्टेटस लैंप तीन बार हरा झपककर रुकता है",
       "s5Title": "क्या लैंप इसी तरह झपक रहा है?",
-      "s5Body": "स्क्रीन के पास का स्टेटस लैंप तीन बार हरा झपकना चाहिए, थोड़ा रुकना चाहिए, और फिर यही क्रम दोहराते रहना चाहिए।",
+      "s5Body": "चित्र में चिह्नित स्टेटस लैंप तीन बार हरा झपकना चाहिए, थोड़ा रुकना चाहिए, और फिर यही क्रम दोहराते रहना चाहिए।",
       "lampNoNote": "कैमरा बंद करें, जाँचें कि कार्ड और बैटरी लगे हैं, और बटन संयोजन फिर से आज़माएँ।",
       "no": "नहीं",
       "yes": "हाँ, झपक रहा है",
@@ -1711,8 +1953,12 @@ const catalog = createCatalog<Messages>({
       "obHead": "カメラの設定 · ステップ {n}/6",
       "s1Title": "カメラを選択",
       "s1Body": "設定するカメラを選んでください。以降の手順とファームウェアファイルは、この機種に合わせて表示されます。",
-      "s2Title": "カードをこのコンピュータに接続",
-      "s2Body": "カードリーダーをこのコンピュータに接続し、カメラのメモリーカード（CFexpress Type B または SD）を挿入します。カメラがカードを読み取れるかどうかをアプリが確認します。",
+      "s2Title": "{c} カードをこのコンピュータに接続",
+      "s2Body": "カードリーダーをこのコンピュータに接続し、{m} で使う {c} カードを挿入します。カメラがカードを読み取れるかどうかをアプリが確認します。",
+      "s2TitleOut": "カードをカードリーダーから取り出す",
+      "s2BodyOut": "ZpatcherOS をカードにコピーし、カードを安全にマウント解除しました。カードリーダーから取り出してください。次にカメラに入れます。",
+      "s2TitleDone": "カードの準備ができました",
+      "s2BodyDone": "ZpatcherOS をカードにコピーしました。次に、カードをカメラに入れます。",
       "rcWait": "カードを探しています…",
       "rcOk": "{c} カードが接続されました",
       "rtWait": "パーティションテーブル：カードを待機中",
@@ -1739,20 +1985,38 @@ const catalog = createCatalog<Messages>({
       "cardAltOut": "メモリーカードがカードリーダーから取り外されている",
       "errTitle": "カードを読み取れませんでした",
       "errBody": "このカードのファイルシステムを読み取れませんでした。カードを取り出して接続し直し、もう一度お試しください。それでも失敗する場合は、別のカードまたはカードリーダーをお試しください。",
-      "slotAlt": "カメラ側面のカードカバー内にあるスロット {n} にカードを入れる様子",
+      "slotAlt": "{c} カードをカメラのスロット {n} に入れる様子",
+      "slotAltOne": "{c} カードをカメラの対応するスロットに入れる様子",
       "slotText": "{c} カードをスロット {n} に挿入します。",
-      "battAlt": "フル充電のバッテリーをカメラの底面に入れる様子",
+      "slotTextOne": "{c} カードを対応するスロットに挿入します。",
+      "battAlt": "フル充電のバッテリーをカメラに入れる様子",
       "full": "満充電",
       "battCap": "フル充電したバッテリーを入れます。",
       "s3Title": "カードとフル充電のバッテリーをカメラに入れる",
       "s3Body": "バッテリーはフル充電しておいてください。ファームウェアの書き込み中に電源が切れると、カメラが起動しなくなる（文鎮化する）おそれがあり、復旧のためにこの手順を最初からやり直すことになる場合があります。",
-      "chordAlt": "カメラの背面。3 本の指が順にボタン A・B・C を押さえ、4 本目の指が電源スイッチを入れると、ステータスランプが緑色に 3 回点滅する。",
+      "chordAlt": "3 つのボタン（{a}、{b}、{c}）に印を付けた {m}。指が順にボタンを押さえ、電源スイッチを入れると、ステータスランプが緑色に 3 回点滅する。",
+      "chordAltNone": "電源スイッチとステータスランプに印を付けた {m}",
       "lamp": "ステータスランプ",
       "s4Title": "カメラをファームウェアモードで起動",
-      "s4Body": "カメラの電源を切った状態で、[BUTTON A]、[BUTTON B]、[BUTTON C] を同時に押し続けます。3 つとも押したまま、カメラの電源を入れます。するとステータスランプが緑色に 3 回点滅します。",
-      "lampAlt": "カメラの背面。画面横のステータスランプが緑色に 3 回点滅し、その後一時停止する",
+      "s4Body": "カメラの電源を切った状態で、次の 3 つのボタンを同時に押し続けます：{a}、{b}、{c}。3 つとも押したまま、カメラの電源を入れます。するとステータスランプが緑色に 3 回点滅します。",
+      "s4NoChord": "{m} をファームウェアモードで起動するボタンの組み合わせは、まだわかっていません。",
+      "partNamed": "{l} ボタン",
+      "partShutter": "シャッターボタン",
+      "partPlayback": "再生ボタン",
+      "partDelete": "削除ボタン",
+      "partRecFront": "前面の REC ボタン",
+      "partPictureControl": "ピクチャーコントロールボタン",
+      "partMonitorMode": "モニターモード切り換えボタン",
+      "partAfOnVertical": "縦位置 AF‑ON ボタン",
+      "partVerticalLock": "縦位置シャッターボタンロック",
+      "partPower": "電源スイッチ",
+      "prepVerticalLock": "まず縦位置用の操作部のロックを解除します。下側のシャッターボタンのまわりにあるリングを L から ● の位置に回します。L の位置では縦位置 AF‑ON ボタンが働きません。",
+      "sideFront": "前面",
+      "sideTop": "上面",
+      "sideBack": "背面",
+      "lampAlt": "カメラのステータスランプが緑色に 3 回点滅し、少し間を置く様子",
       "s5Title": "ランプはこのように点滅していますか？",
-      "s5Body": "画面横のステータスランプが緑色に 3 回点滅し、少し間を置いて、同じパターンを繰り返します。",
+      "s5Body": "図に示したステータスランプが緑色に 3 回点滅し、少し間を置いて、同じパターンを繰り返します。",
       "lampNoNote": "カメラの電源を切り、カードとバッテリーが入っていることを確認してから、もう一度ボタンの組み合わせをお試しください。",
       "no": "いいえ",
       "yes": "はい、点滅しています",
@@ -1863,8 +2127,12 @@ const catalog = createCatalog<Messages>({
       "obHead": "카메라 설정 · 6단계 중 {n}단계",
       "s1Title": "카메라 선택",
       "s1Body": "설정할 카메라를 선택하세요. 이후 단계와 펌웨어 파일이 이 모델에 맞춰집니다.",
-      "s2Title": "카드를 이 컴퓨터에 연결",
-      "s2Body": "카드 리더기를 이 컴퓨터에 연결한 다음 카메라의 메모리 카드(CFexpress Type B 또는 SD)를 넣으세요. 카메라가 카드를 읽을 수 있는지 앱이 확인합니다.",
+      "s2Title": "{c} 카드를 이 컴퓨터에 연결",
+      "s2Body": "카드 리더기를 이 컴퓨터에 연결한 다음 {m}에 사용할 {c} 카드를 넣으세요. 카메라가 카드를 읽을 수 있는지 앱이 확인합니다.",
+      "s2TitleOut": "카드 리더기에서 카드 꺼내기",
+      "s2BodyOut": "ZpatcherOS가 카드에 복사되었고 카드가 안전하게 마운트 해제되었습니다. 카드 리더기에서 카드를 꺼내세요. 다음 단계에서 카메라에 넣습니다.",
+      "s2TitleDone": "카드 준비 완료",
+      "s2BodyDone": "ZpatcherOS가 카드에 복사되었습니다. 다음 단계에서 카드를 카메라에 넣습니다.",
       "rcWait": "카드를 찾는 중…",
       "rcOk": "{c} 카드 연결됨",
       "rtWait": "파티션 테이블: 카드 대기 중",
@@ -1891,20 +2159,38 @@ const catalog = createCatalog<Messages>({
       "cardAltOut": "메모리 카드를 카드 리더기에서 꺼낸 상태",
       "errTitle": "카드를 읽을 수 없습니다",
       "errBody": "앱이 이 카드의 파일 시스템을 읽지 못했습니다. 카드를 꺼냈다가 다시 연결한 뒤 한 번 더 시도하세요. 그래도 실패하면 다른 카드나 카드 리더기를 사용해 보세요.",
-      "slotAlt": "카메라 측면 카드 덮개 안쪽의 슬롯 {n}에 카드가 들어가는 모습",
+      "slotAlt": "{c} 카드가 카메라의 슬롯 {n}에 들어가는 모습",
+      "slotAltOne": "{c} 카드가 카메라의 해당 슬롯에 들어가는 모습",
       "slotText": "{c} 카드를 슬롯 {n}에 넣으세요.",
-      "battAlt": "완전히 충전된 배터리가 카메라 바닥에 들어가는 모습",
+      "slotTextOne": "{c} 카드를 해당 슬롯에 넣으세요.",
+      "battAlt": "완전히 충전된 배터리가 카메라에 들어가는 모습",
       "full": "완충",
       "battCap": "완전히 충전된 배터리를 넣으세요.",
       "s3Title": "카드와 완충된 배터리를 카메라에 넣기",
       "s3Body": "배터리는 완전히 충전되어 있어야 합니다. 펌웨어를 쓰는 도중 전원이 꺼지면 카메라가 벽돌이 될 수 있고, 복구하려면 이 과정을 처음부터 다시 해야 할 수도 있습니다.",
-      "chordAlt": "카메라 뒷면. 손가락 세 개가 차례로 버튼 A, B, C를 누르고 있고, 네 번째 손가락이 전원 스위치를 켜면 상태 표시등이 녹색으로 세 번 깜박임.",
+      "chordAlt": "버튼 세 개({a}, {b}, {c})가 표시된 {m}. 손가락이 차례로 버튼을 누르고 있고, 전원 스위치를 켜면 상태 표시등이 녹색으로 세 번 깜박임.",
+      "chordAltNone": "전원 스위치와 상태 표시등이 표시된 {m}",
       "lamp": "상태 표시등",
       "s4Title": "카메라를 펌웨어 모드로 시작",
-      "s4Body": "카메라가 꺼진 상태에서 [BUTTON A], [BUTTON B], [BUTTON C]를 동시에 길게 누르세요. 세 버튼을 모두 누른 채로 카메라 전원을 켭니다. 그러면 상태 표시등이 녹색으로 세 번 깜박입니다.",
-      "lampAlt": "카메라 뒷면. 화면 옆 상태 표시등이 녹색으로 세 번 깜박인 뒤 잠시 멈춤",
+      "s4Body": "카메라가 꺼진 상태에서 다음 세 버튼을 동시에 길게 누르세요: {a}, {b}, {c}. 세 버튼을 모두 누른 채로 카메라 전원을 켜세요. 그러면 상태 표시등이 녹색으로 세 번 깜박입니다.",
+      "s4NoChord": "{m} 카메라를 펌웨어 모드로 시작하는 버튼 조합은 아직 알려지지 않았습니다.",
+      "partNamed": "{l} 버튼",
+      "partShutter": "셔터 버튼",
+      "partPlayback": "재생 버튼",
+      "partDelete": "삭제 버튼",
+      "partRecFront": "전면의 REC 버튼",
+      "partPictureControl": "Picture Control 버튼",
+      "partMonitorMode": "모니터 모드 버튼",
+      "partAfOnVertical": "세로 촬영용 AF‑ON 버튼",
+      "partVerticalLock": "세로 촬영용 셔터 버튼 잠금",
+      "partPower": "전원 스위치",
+      "prepVerticalLock": "먼저 세로 촬영용 조작부의 잠금을 푸세요. 아래쪽 셔터 버튼 둘레의 링을 L에서 점(•) 위치로 돌리세요. L 위치에서는 세로 촬영용 AF‑ON 버튼이 작동하지 않습니다.",
+      "sideFront": "전면",
+      "sideTop": "윗면",
+      "sideBack": "후면",
+      "lampAlt": "카메라의 상태 표시등이 녹색으로 세 번 깜박인 뒤 잠시 멈춤",
       "s5Title": "표시등이 이렇게 깜박이나요?",
-      "s5Body": "화면 옆 상태 표시등이 녹색으로 세 번 깜박이고 잠시 멈춘 뒤, 같은 패턴을 계속 반복해야 합니다.",
+      "s5Body": "그림에 표시된 상태 표시등이 녹색으로 세 번 깜박이고 잠시 멈춘 뒤, 같은 패턴을 계속 반복해야 합니다.",
       "lampNoNote": "카메라를 끄고 카드와 배터리가 들어 있는지 확인한 다음 버튼 조합을 다시 시도하세요.",
       "no": "아니요",
       "yes": "네, 깜박입니다",
@@ -2015,8 +2301,12 @@ const catalog = createCatalog<Messages>({
       "obHead": "Configurar a câmera · Etapa {n} de 6",
       "s1Title": "Escolha sua câmera",
       "s1Body": "Selecione a câmera que você quer configurar. As etapas e os arquivos de firmware a seguir são ajustados a este modelo.",
-      "s2Title": "Conecte o cartão a este computador",
-      "s2Body": "Conecte um leitor de cartões a este computador e insira o cartão de memória da câmera (CFexpress Type B ou SD). O app verifica se a câmera conseguirá lê-lo.",
+      "s2Title": "Conecte o cartão {c} a este computador",
+      "s2Body": "Conecte um leitor de cartões a este computador e insira o cartão {c} que você vai usar na {m}. O app verifica se a câmera conseguirá lê-lo.",
+      "s2TitleOut": "Retire o cartão do leitor de cartões",
+      "s2BodyOut": "O ZpatcherOS está no cartão e o cartão foi ejetado com segurança. Retire-o do leitor de cartões: em seguida ele vai para a câmera.",
+      "s2TitleDone": "O cartão está pronto",
+      "s2BodyDone": "O ZpatcherOS está no cartão. Em seguida, o cartão vai para a câmera.",
       "rcWait": "Procurando um cartão…",
       "rcOk": "Cartão {c} conectado",
       "rtWait": "Tabela de partição: aguardando um cartão",
@@ -2043,20 +2333,38 @@ const catalog = createCatalog<Messages>({
       "cardAltOut": "O cartão de memória foi retirado do leitor",
       "errTitle": "Não foi possível ler o cartão",
       "errBody": "O app não conseguiu ler o sistema de arquivos deste cartão. Retire o cartão, conecte-o de novo e tente mais uma vez. Se continuar falhando, tente outro cartão ou outro leitor.",
-      "slotAlt": "O cartão entrando no slot {n}, atrás da tampa de cartões na lateral da câmera",
+      "slotAlt": "O cartão {c} entrando no slot {n} da câmera",
+      "slotAltOne": "O cartão {c} entrando no seu slot na câmera",
       "slotText": "Insira o cartão {c} no slot {n}.",
-      "battAlt": "Uma bateria totalmente carregada entrando pela base da câmera",
+      "slotTextOne": "Insira o cartão {c} no slot dele.",
+      "battAlt": "Uma bateria totalmente carregada entrando na câmera",
       "full": "Cheia",
       "battCap": "Insira uma bateria totalmente carregada.",
       "s3Title": "Coloque o cartão e uma bateria cheia na câmera",
       "s3Body": "A bateria deve estar totalmente carregada: se a câmera ficar sem energia enquanto o firmware é gravado, ela pode ficar inutilizada (virar um “brick”), e talvez você precise refazer todo o processo para recuperá-la.",
-      "chordAlt": "A parte de trás da câmera. Três dedos chegam um a um para segurar os botões A, B e C, depois um quarto dedo liga a câmera e a luz de status pisca em verde três vezes.",
+      "chordAlt": "A {m} com três botões marcados: {a}, {b} e {c}. Os dedos chegam um a um para segurá-los, depois a câmera é ligada e a luz de status pisca em verde três vezes.",
+      "chordAltNone": "A {m}, com a chave liga/desliga e a luz de status marcadas",
       "lamp": "Luz de status",
       "s4Title": "Inicie a câmera no modo firmware",
-      "s4Body": "Com a câmera desligada, mantenha pressionados [BUTTON A], [BUTTON B] e [BUTTON C] ao mesmo tempo. Sem soltar os três, ligue a câmera. A luz de status piscará em verde três vezes.",
-      "lampAlt": "A parte de trás da câmera, com a luz de status ao lado da tela piscando em verde três vezes e depois pausando",
+      "s4Body": "Com a câmera desligada, mantenha pressionados ao mesmo tempo estes três botões: {a}, {b} e {c}. Sem soltar os três, ligue a câmera. A luz de status piscará em verde três vezes.",
+      "s4NoChord": "Ainda não se conhece a combinação de botões que inicia a {m} no modo firmware.",
+      "partNamed": "botão {l}",
+      "partShutter": "botão de liberação do obturador",
+      "partPlayback": "botão de reprodução",
+      "partDelete": "botão excluir",
+      "partRecFront": "botão REC frontal",
+      "partPictureControl": "botão Picture Control",
+      "partMonitorMode": "botão do modo de monitor",
+      "partAfOnVertical": "botão AF‑ON para disparo vertical",
+      "partVerticalLock": "bloqueio do botão de liberação do obturador para disparo vertical",
+      "partPower": "chave liga/desliga",
+      "prepVerticalLock": "Primeiro destrave os controles de disparo vertical: gire o anel em volta do botão inferior de liberação do obturador, de L para o ponto. Enquanto ele estiver em L, o botão AF‑ON para disparo vertical não funciona.",
+      "sideFront": "Frente",
+      "sideTop": "Topo",
+      "sideBack": "Traseira",
+      "lampAlt": "A câmera, com a luz de status piscando em verde três vezes e depois pausando",
       "s5Title": "A luz está piscando assim?",
-      "s5Body": "A luz de status ao lado da tela deve piscar em verde três vezes, fazer uma pausa e continuar repetindo esse padrão.",
+      "s5Body": "A luz de status marcada na imagem deve piscar em verde três vezes, fazer uma pausa e continuar repetindo esse padrão.",
       "lampNoNote": "Desligue a câmera, verifique se o cartão e a bateria estão no lugar e tente a combinação de botões de novo.",
       "no": "Não",
       "yes": "Sim, está piscando",
@@ -2167,8 +2475,12 @@ const catalog = createCatalog<Messages>({
       "obHead": "Настройка камеры · Шаг {n} из 6",
       "s1Title": "Выберите камеру",
       "s1Body": "Выберите камеру, которую хотите настроить. Дальнейшие шаги и файлы прошивки подбираются под эту модель.",
-      "s2Title": "Подключите карту к этому компьютеру",
-      "s2Body": "Подключите кардридер к этому компьютеру и вставьте карту памяти камеры (CFexpress Type B или SD). Приложение проверит, сможет ли камера её прочитать.",
+      "s2Title": "Подключите карту {c} к этому компьютеру",
+      "s2Body": "Подключите кардридер к этому компьютеру и вставьте карту {c}, которую будете использовать в {m}. Приложение проверит, сможет ли камера её прочитать.",
+      "s2TitleOut": "Извлеките карту из кардридера",
+      "s2BodyOut": "ZpatcherOS записана на карту, и карта безопасно отключена. Извлеките её из кардридера: дальше она вставляется в камеру.",
+      "s2TitleDone": "Карта готова",
+      "s2BodyDone": "ZpatcherOS записана на карту. Дальше карта вставляется в камеру.",
       "rcWait": "Поиск карты…",
       "rcOk": "Карта {c} подключена",
       "rtWait": "Таблица разделов: ожидание карты",
@@ -2195,20 +2507,38 @@ const catalog = createCatalog<Messages>({
       "cardAltOut": "Карта памяти извлечена из кардридера",
       "errTitle": "Не удалось прочитать карту",
       "errBody": "Приложению не удалось прочитать файловую систему этой карты. Извлеките карту, подключите её снова и повторите попытку. Если ошибка повторяется, попробуйте другую карту или другой кардридер.",
-      "slotAlt": "Карта вставляется в слот {n} за крышкой отсека карт на боковой стороне камеры",
+      "slotAlt": "Карта {c} вставляется в слот {n} камеры",
+      "slotAltOne": "Карта {c} вставляется в свой слот в камере",
       "slotText": "Вставьте карту {c} в слот {n}.",
-      "battAlt": "Полностью заряженный аккумулятор вставляется в камеру снизу",
+      "slotTextOne": "Вставьте карту {c} в её слот.",
+      "battAlt": "Полностью заряженный аккумулятор вставляется в камеру",
       "full": "Полный",
       "battCap": "Вставьте полностью заряженный аккумулятор.",
       "s3Title": "Вставьте карту и заряженный аккумулятор в камеру",
       "s3Body": "Аккумулятор должен быть полностью заряжен: если камера потеряет питание во время записи прошивки, она может превратиться в «кирпич», и для восстановления, возможно, придётся проделать всё заново.",
-      "chordAlt": "Задняя сторона камеры. Три пальца по очереди зажимают кнопки A, B и C, затем четвёртый палец включает питание, и индикатор состояния трижды мигает зелёным.",
+      "chordAlt": "Камера {m}, на которой отмечены три кнопки: {a}, {b} и {c}. Пальцы по очереди зажимают их, затем включается питание, и индикатор состояния трижды мигает зелёным.",
+      "chordAltNone": "Камера {m} с отмеченными выключателем питания и индикатором состояния",
       "lamp": "Индикатор состояния",
       "s4Title": "Запустите камеру в режиме прошивки",
-      "s4Body": "На выключенной камере одновременно нажмите и удерживайте [BUTTON A], [BUTTON B] и [BUTTON C]. Не отпуская их, включите камеру. Индикатор состояния трижды мигнёт зелёным.",
-      "lampAlt": "Задняя сторона камеры; индикатор состояния рядом с экраном трижды мигает зелёным, затем пауза",
+      "s4Body": "Вам понадобятся три кнопки: {a}, {b} и {c}. На выключенной камере нажмите их одновременно и удерживайте. Не отпуская кнопки, включите камеру. Индикатор состояния трижды мигнёт зелёным.",
+      "s4NoChord": "Комбинация кнопок, которая запускает {m} в режиме прошивки, пока неизвестна.",
+      "partNamed": "кнопка {l}",
+      "partShutter": "кнопка спуска затвора",
+      "partPlayback": "кнопка воспроизведения",
+      "partDelete": "кнопка удаления",
+      "partRecFront": "кнопка REC на передней панели",
+      "partPictureControl": "кнопка Picture Control",
+      "partMonitorMode": "кнопка режима монитора",
+      "partAfOnVertical": "кнопка AF‑ON для вертикальной съёмки",
+      "partVerticalLock": "блокировка кнопки спуска затвора для вертикальной съёмки",
+      "partPower": "выключатель питания",
+      "prepVerticalLock": "Сначала разблокируйте органы управления для вертикальной съёмки: поверните кольцо вокруг нижней кнопки спуска затвора с отметки L на точку. Пока оно стоит на L, кнопка AF‑ON для вертикальной съёмки не работает.",
+      "sideFront": "Спереди",
+      "sideTop": "Сверху",
+      "sideBack": "Сзади",
+      "lampAlt": "Камера; её индикатор состояния трижды мигает зелёным, затем пауза",
       "s5Title": "Индикатор мигает так же?",
-      "s5Body": "Индикатор состояния рядом с экраном должен трижды мигнуть зелёным, сделать паузу и затем повторять этот цикл.",
+      "s5Body": "Отмеченный на рисунке индикатор состояния должен трижды мигнуть зелёным, сделать паузу и затем повторять этот цикл.",
       "lampNoNote": "Выключите камеру, проверьте, что карта и аккумулятор установлены, и повторите комбинацию кнопок.",
       "no": "Нет",
       "yes": "Да, мигает",
@@ -2319,8 +2649,12 @@ const catalog = createCatalog<Messages>({
       "obHead": "设置相机 · 第 {n} 步，共 6 步",
       "s1Title": "选择你的相机",
       "s1Body": "选择要设置的相机。后续步骤和固件文件都会与该机型匹配。",
-      "s2Title": "将存储卡连接到这台电脑",
-      "s2Body": "把读卡器连接到这台电脑，然后插入相机的存储卡（CFexpress Type B 或 SD）。应用会检查相机能否读取这张卡。",
+      "s2Title": "将 {c} 卡连接到这台电脑",
+      "s2Body": "把读卡器连接到这台电脑，然后插入要用在 {m} 上的 {c} 卡。应用会检查相机能否读取这张卡。",
+      "s2TitleOut": "从读卡器中取出存储卡",
+      "s2BodyOut": "ZpatcherOS 已复制到存储卡，卡也已安全卸载。请把它从读卡器中取出，接下来要装进相机。",
+      "s2TitleDone": "存储卡已准备好",
+      "s2BodyDone": "ZpatcherOS 已复制到存储卡。接下来把存储卡装进相机。",
       "rcWait": "正在查找存储卡…",
       "rcOk": "已连接 {c} 卡",
       "rtWait": "分区表：等待存储卡",
@@ -2347,20 +2681,38 @@ const catalog = createCatalog<Messages>({
       "cardAltOut": "存储卡已从读卡器中取出",
       "errTitle": "无法读取存储卡",
       "errBody": "应用无法读取这张卡的文件系统。请取出存储卡，重新连接后再试一次。如果仍然失败，请换一张卡或换一个读卡器。",
-      "slotAlt": "存储卡正在插入相机侧面卡仓盖内的卡槽 {n}",
+      "slotAlt": "{c} 卡正在插入相机的卡槽 {n}",
+      "slotAltOne": "{c} 卡正在插入相机上对应的卡槽",
       "slotText": "将 {c} 卡插入卡槽 {n}。",
-      "battAlt": "一块充满电的电池正在装入相机底部",
+      "slotTextOne": "将 {c} 卡插入对应的卡槽。",
+      "battAlt": "一块充满电的电池正在装入相机",
       "full": "满电",
       "battCap": "装入一块充满电的电池。",
       "s3Title": "把存储卡和满电电池装入相机",
       "s3Body": "电池应当充满电：如果相机在写入固件时断电，可能会变砖，你可能需要把整个流程重做一遍才能救回来。",
-      "chordAlt": "相机背面。三根手指依次按住按钮 A、B、C，第四根手指打开电源开关，状态指示灯闪烁三次绿光。",
+      "chordAlt": "{m} 上标出了三个按钮：{a}、{b}、{c}。手指依次按住它们，然后打开电源开关，状态指示灯闪烁三次绿光。",
+      "chordAltNone": "{m}，标出了电源开关和状态指示灯",
       "lamp": "状态指示灯",
       "s4Title": "以固件模式启动相机",
-      "s4Body": "在相机关机状态下，同时按住 [BUTTON A]、[BUTTON B] 和 [BUTTON C]。按住这三个按钮的同时打开相机电源。随后状态指示灯会闪烁三次绿光。",
-      "lampAlt": "相机背面，屏幕旁的状态指示灯闪烁三次绿光后暂停",
+      "s4Body": "在相机关机状态下，同时按住这三个按钮：{a}、{b}、{c}。按住这三个按钮的同时打开相机电源。随后状态指示灯会闪烁三次绿光。",
+      "s4NoChord": "目前还不知道让 {m} 以固件模式启动的按键组合。",
+      "partNamed": "{l} 按钮",
+      "partShutter": "快门释放按钮",
+      "partPlayback": "播放按钮",
+      "partDelete": "删除按钮",
+      "partRecFront": "机身正面的 REC 按钮",
+      "partPictureControl": "优化校准按钮",
+      "partMonitorMode": "显示屏模式按钮",
+      "partAfOnVertical": "竖拍 AF‑ON 按钮",
+      "partVerticalLock": "竖拍快门释放按钮锁定",
+      "partPower": "电源开关",
+      "prepVerticalLock": "先解除竖拍控制的锁定：把下方快门释放按钮周围的锁定环从 L 转到圆点位置。锁定环在 L 位置时，竖拍 AF‑ON 按钮不起作用。",
+      "sideFront": "正面",
+      "sideTop": "顶部",
+      "sideBack": "背面",
+      "lampAlt": "相机的状态指示灯闪烁三次绿光后暂停",
       "s5Title": "指示灯是这样闪烁的吗？",
-      "s5Body": "屏幕旁的状态指示灯应当闪烁三次绿光，暂停一下，然后不断重复这个节奏。",
+      "s5Body": "图中标出的状态指示灯应当闪烁三次绿光，暂停一下，然后不断重复这个节奏。",
       "lampNoNote": "请关闭相机，确认存储卡和电池都已装好，然后再试一次按键组合。",
       "no": "不是",
       "yes": "是的，在闪烁",
@@ -2471,8 +2823,12 @@ const catalog = createCatalog<Messages>({
       "obHead": "設定相機 · 第 {n} 步，共 6 步",
       "s1Title": "選擇你的相機",
       "s1Body": "選擇要設定的相機。後續步驟和韌體檔案都會對應這個機型。",
-      "s2Title": "將記憶卡連接到這台電腦",
-      "s2Body": "把讀卡機連接到這台電腦，然後插入相機的記憶卡（CFexpress Type B 或 SD）。App 會檢查相機能否讀取這張卡。",
+      "s2Title": "將 {c} 卡連接到這台電腦",
+      "s2Body": "把讀卡機連接到這台電腦，然後插入要用在 {m} 上的 {c} 卡。App 會檢查相機能否讀取這張卡。",
+      "s2TitleOut": "從讀卡機取出記憶卡",
+      "s2BodyOut": "ZpatcherOS 已拷貝到記憶卡，卡也已安全退出。請把它從讀卡機取出，接下來要裝進相機。",
+      "s2TitleDone": "記憶卡已準備好",
+      "s2BodyDone": "ZpatcherOS 已拷貝到記憶卡。接下來把記憶卡裝進相機。",
       "rcWait": "正在尋找記憶卡…",
       "rcOk": "已連接 {c} 卡",
       "rtWait": "分割表：等待記憶卡",
@@ -2499,20 +2855,38 @@ const catalog = createCatalog<Messages>({
       "cardAltOut": "記憶卡已從讀卡機取出",
       "errTitle": "無法讀取記憶卡",
       "errBody": "App 無法讀取這張卡的檔案系統。請取出記憶卡，重新連接後再試一次。如果仍然失敗，請換一張卡或換一台讀卡機。",
-      "slotAlt": "記憶卡正在插入相機側面卡槽蓋內的卡槽 {n}",
+      "slotAlt": "{c} 卡正在插入相機的卡槽 {n}",
+      "slotAltOne": "{c} 卡正在插入相機上對應的卡槽",
       "slotText": "將 {c} 卡插入卡槽 {n}。",
-      "battAlt": "一顆充飽電的電池正在裝入相機底部",
+      "slotTextOne": "將 {c} 卡插入對應的卡槽。",
+      "battAlt": "一顆充飽電的電池正在裝入相機",
       "full": "滿電",
       "battCap": "裝入一顆充飽電的電池。",
       "s3Title": "把記憶卡和充飽的電池裝入相機",
       "s3Body": "電池應該充飽電：如果相機在寫入韌體時斷電，可能會變磚，你可能得把整個流程重做一遍才能救回來。",
-      "chordAlt": "相機背面。三根手指依序按住按鈕 A、B、C，第四根手指打開電源開關，狀態指示燈閃爍三次綠光。",
+      "chordAlt": "{m} 上標出了三個按鈕：{a}、{b}、{c}。手指依序按住它們，然後打開電源開關，狀態指示燈閃爍三次綠光。",
+      "chordAltNone": "{m}，標出了電源開關和狀態指示燈",
       "lamp": "狀態指示燈",
       "s4Title": "以韌體模式啟動相機",
-      "s4Body": "在相機關機的狀態下，同時按住 [BUTTON A]、[BUTTON B] 和 [BUTTON C]。按住這三個按鈕的同時打開相機電源。接著狀態指示燈會閃爍三次綠光。",
-      "lampAlt": "相機背面，螢幕旁的狀態指示燈閃爍三次綠光後暫停",
+      "s4Body": "在相機關機的狀態下，同時按住這三個按鈕：{a}、{b}、{c}。按住這三個按鈕的同時打開相機電源。接著狀態指示燈會閃爍三次綠光。",
+      "s4NoChord": "目前還不知道讓 {m} 以韌體模式啟動的按鍵組合。",
+      "partNamed": "{l} 按鈕",
+      "partShutter": "快門釋放按鈕",
+      "partPlayback": "重播按鈕",
+      "partDelete": "刪除按鈕",
+      "partRecFront": "機身正面的 REC 按鈕",
+      "partPictureControl": "Picture Control 按鈕",
+      "partMonitorMode": "螢幕模式按鈕",
+      "partAfOnVertical": "豎拍用 AF‑ON 按鈕",
+      "partVerticalLock": "豎拍用快門釋放按鈕鎖定",
+      "partPower": "電源開關",
+      "prepVerticalLock": "先解除豎拍控制的鎖定：把下方快門釋放按鈕周圍的鎖定環從 L 轉到圓點位置。鎖定環在 L 位置時，豎拍用 AF‑ON 按鈕無法使用。",
+      "sideFront": "正面",
+      "sideTop": "頂部",
+      "sideBack": "背面",
+      "lampAlt": "相機的狀態指示燈閃爍三次綠光後暫停",
       "s5Title": "指示燈是這樣閃爍的嗎？",
-      "s5Body": "螢幕旁的狀態指示燈應該閃爍三次綠光，暫停一下，然後不斷重複這個節奏。",
+      "s5Body": "圖中標出的狀態指示燈應該閃爍三次綠光，暫停一下，然後不斷重複這個節奏。",
       "lampNoNote": "請關閉相機，確認記憶卡和電池都已裝好，然後再試一次按鍵組合。",
       "no": "不是",
       "yes": "是的，正在閃爍",

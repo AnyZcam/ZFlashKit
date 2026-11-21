@@ -148,22 +148,6 @@ select:focus-visible {
   50% { opacity: 0.1 }
   100% { opacity: 0.1 }
 }
-@keyframes mLamp3 {
-  0% { opacity: 0 }
-  68% { opacity: 0 }
-  69% { opacity: 1 }
-  72% { opacity: 1 }
-  73% { opacity: 0 }
-  75.5% { opacity: 0 }
-  76.5% { opacity: 1 }
-  79.5% { opacity: 1 }
-  80.5% { opacity: 0 }
-  83% { opacity: 0 }
-  84% { opacity: 1 }
-  87% { opacity: 1 }
-  88% { opacity: 0 }
-  100% { opacity: 0 }
-}
 @keyframes mDash {
   0% { stroke-dashoffset: 0 }
   100% { stroke-dashoffset: -24 }
@@ -188,49 +172,54 @@ select:focus-visible {
   50% { opacity: 0.34 }
   100% { opacity: 0.1 }
 }
-@keyframes mF1 {
-  0% { opacity: 0; transform: translateX(-28px) }
-  6% { opacity: 0; transform: translateX(-28px) }
-  14% { opacity: 1; transform: translateX(0) }
-  90% { opacity: 1; transform: translateX(0) }
-  97% { opacity: 0; transform: translateX(0) }
-  100% { opacity: 0; transform: translateX(-28px) }
 }
-@keyframes mF2 {
-  0% { opacity: 0; transform: translateX(28px) }
-  20% { opacity: 0; transform: translateX(28px) }
-  28% { opacity: 1; transform: translateX(0) }
-  90% { opacity: 1; transform: translateX(0) }
-  97% { opacity: 0; transform: translateX(0) }
-  100% { opacity: 0; transform: translateX(28px) }
+/* Step 3: the cover of the card slots, which opens, and the card going
+   to its slot. */
+@keyframes mCover {
+  0% { opacity: 0 }
+  10% { opacity: 1 }
+  88% { opacity: 1 }
+  100% { opacity: 0 }
 }
-@keyframes mF3 {
-  0% { opacity: 0; transform: translateX(28px) }
-  34% { opacity: 0; transform: translateX(28px) }
-  42% { opacity: 1; transform: translateX(0) }
-  90% { opacity: 1; transform: translateX(0) }
-  97% { opacity: 0; transform: translateX(0) }
-  100% { opacity: 0; transform: translateX(28px) }
+@keyframes mBay {
+  0% { transform: translate(0, 0); opacity: 0 }
+  14% { transform: translate(0, 0); opacity: 1 }
+  62% { transform: translate(var(--sx), var(--sy)); opacity: 1 }
+  86% { transform: translate(var(--sx), var(--sy)); opacity: 1 }
+  100% { transform: translate(var(--sx), var(--sy)); opacity: 0 }
 }
-@keyframes mF4 {
-  0% { opacity: 0; transform: translateY(-28px) }
-  50% { opacity: 0; transform: translateY(-28px) }
-  57% { opacity: 1; transform: translateY(-10px) }
-  61% { opacity: 1; transform: translateY(-10px) }
-  64% { opacity: 1; transform: translateY(0) }
-  67% { opacity: 1; transform: translateY(0) }
-  71% { opacity: 1; transform: translateY(-10px) }
-  78% { opacity: 0; transform: translateY(-28px) }
-  100% { opacity: 0; transform: translateY(-28px) }
+@keyframes mPush {
+  0% { transform: scale(1.5); opacity: 0 }
+  16% { transform: scale(1.5); opacity: 1 }
+  60% { transform: scale(1); opacity: 1 }
+  84% { transform: scale(1); opacity: 1 }
+  100% { transform: scale(1); opacity: 0 }
 }
-@keyframes mOn {
-  0% { fill: var(--tint) }
-  63% { fill: var(--tint) }
-  65% { fill: var(--acc) }
-  90% { fill: var(--acc) }
-  97% { fill: var(--tint) }
-  100% { fill: var(--tint) }
+@keyframes mSlot {
+  0% { transform: translateX(6px); opacity: 0 }
+  14% { transform: translateX(6px); opacity: 1 }
+  62% { transform: translateX(-26px); opacity: 1 }
+  86% { transform: translateX(-26px); opacity: 1 }
+  100% { transform: translateX(-26px); opacity: 0 }
 }
+/* Step 3: the battery going into its chamber. It is drawn standing, so
+   upwards is into the camera, whichever side that is. */
+@keyframes mBattery {
+  0% { transform: translateY(10px); opacity: 0 }
+  14% { transform: translateY(10px); opacity: 1 }
+  62% { transform: translateY(-40px); opacity: 1 }
+  86% { transform: translateY(-40px); opacity: 1 }
+  100% { transform: translateY(-40px); opacity: 0 }
+}
+/* Step 6: the plug going into the connector, from --dx away. */
+@keyframes mPlug {
+  0% { transform: translateX(var(--dx)) }
+  40% { transform: translateX(0) }
+  88% { transform: translateX(0) }
+  100% { transform: translateX(var(--dx)) }
+}
+/* The story of the buttons (step 4) has its animations written for each
+   camera, from the times of its own story: see ChordFigure. */
 
 /* ---- The window: a sidebar and the page beside it ---- */
 
@@ -523,6 +512,141 @@ select:focus-visible {
   height: auto;
   direction: ltr;
 }
+.figure.stack {
+  padding: 22px 20px;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+/* The views of the cameras are drawn in millimetres and scaled to fit:
+   their lines keep their weight however large they are shown. */
+.illus .view *,
+.cam * {
+  vector-effect: non-scaling-stroke;
+}
+/* What the drawings of cameras/ are made of: a class says what a shape
+   is, and the colour follows the appearance. */
+.illus .view .body {
+  fill: var(--il);
+}
+.illus .view .glass {
+  fill: var(--il2);
+}
+.illus .view {
+  stroke-width: 1.6px;
+}
+.illus .view .thin {
+  stroke-width: 1.1px;
+}
+.illus .view .faint {
+  stroke: var(--grey);
+}
+.illus .view .solid {
+  fill: var(--ink);
+  stroke: none;
+}
+/* A place the app needs that this side of the camera does not show. */
+.illus .view .ghost {
+  fill: none;
+  stroke: none;
+}
+/* A part the figure points out: a button to hold, */
+.illus .view .hot,
+.illus .view .hot * {
+  fill: var(--acc);
+  stroke: var(--acc);
+}
+/* and the power switch, which lights as it is turned on. */
+.illus .view .pwr,
+.illus .view .pwr * {
+  fill: var(--tint);
+  stroke: var(--acc);
+  stroke-width: 2.5px;
+}
+/* The drawing of the card slots: the card of it, on its way into a slot
+   by --sx and --sy. */
+.illus .view.bay [data-part="card"],
+.illus .view.bay [data-part="card"] * {
+  fill: var(--tint);
+  stroke: var(--acc);
+}
+.illus .view.bay [data-part="card"] {
+  animation: mBay 2600ms ease-in-out infinite;
+}
+/* Seen from the side the card goes in from, the card comes from the viewer
+   and goes straight in: it is drawn end on in its slot, and arrives there
+   from larger. */
+.illus .view.bay.push [data-part="card"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: mPush;
+}
+/* A switch that is only pointed out, on a camera whose buttons are not
+   known, does not light. */
+.illus .view .pwr.rest,
+.illus .view .pwr.rest * {
+  animation: none;
+}
+/* The drawings held still, each at the end of its story: the page that
+   shows every camera (gallery.html) takes pictures of them this way. */
+.still .illus,
+.still .illus * {
+  animation: none !important;
+}
+.still .illus .view .pwr:not(.rest),
+.still .illus .view .pwr:not(.rest) * {
+  fill: var(--acc);
+}
+/* Held still at the end of the card's way into its slot (gallery.html?end). */
+.still.end .illus .view.bay:not(.push) [data-part="card"] {
+  transform: translate(var(--sx), var(--sy));
+}
+
+/* Which button is which, under the drawing of them. */
+.legend {
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  color: var(--ink2);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* The sign of a control that is set first, at its own size: the drawings
+   above it fill the width they are given. */
+.figure .legend .sign {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+/* The power switch in that list: marked as in the drawing, with "ON". */
+.legend .on {
+  flex: none;
+  color: var(--acc);
+  font-size: 13px;
+  font-weight: 700;
+}
+.legend .num {
+  /* A width, not a flex basis: the list measures its names with it. */
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--acc);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
 
 .status {
   width: 21px;
@@ -678,6 +802,28 @@ select:focus-visible {
 }
 .model .cam {
   stroke: var(--ink2);
+}
+/* The icon of a model is its icon.svg: shapes of the same classes as the
+   views, in the colours of the button. */
+.model .cam .body {
+  fill: var(--group);
+}
+.model .cam .solid {
+  fill: var(--ink2);
+  stroke: none;
+}
+.model .cam .thin {
+  stroke-width: 1.1px;
+}
+.model .cam .ghost {
+  fill: none;
+  stroke: none;
+}
+.model[aria-pressed="true"] .cam .body {
+  fill: var(--tint);
+}
+.model[aria-pressed="true"] .cam .solid {
+  fill: var(--acc);
 }
 .model .tick {
   position: absolute;

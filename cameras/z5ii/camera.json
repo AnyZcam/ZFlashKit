@@ -1,0 +1,30 @@
+{
+  "id": "Z5II",
+  "name": "Z5II",
+  "support": "verified",
+  "sources": [
+    "Z5II Reference Guide (PDF Edition): p. 44-47 parts of the camera, p. 63 monitor mode button, p. 87 inserting the battery, p. 90 and 901 the EN-EL15c, p. 92-95 memory cards, p. 104 memory card access lamp, p. 901 dimensions",
+    "SAPP-ENTRY-MATRIX.md: SD slot 2 only; monitor mode + AF-ON + shutter-release, verified 2026-11-03"
+  ],
+  "card": {
+    "kind": "sd",
+    "slots": [
+      { "label": "1", "kind": "sd" },
+      { "label": "2", "kind": "sd" }
+    ],
+    "use": 1,
+    "door": { "view": "back", "part": "card-door", "from": "right" }
+  },
+  "battery": {
+    "name": "EN-EL15c",
+    "door": { "view": "back", "part": "battery-door", "from": "down" }
+  },
+  "chord": [
+    { "view": "top", "part": "monitor-mode", "name": "monitorMode", "finger": "left", "tag": [-34, 38] },
+    { "view": "back", "part": "af-on", "label": "AF-ON", "finger": "right" },
+    { "view": "top", "part": "shutter", "name": "shutter", "finger": "right" }
+  ],
+  "power": { "view": "top", "part": "power", "lever": "power-lever", "toward": "right" },
+  "lamp": { "view": "back", "part": "lamp" },
+  "usb": { "view": "back", "part": "usb", "from": "left" }
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127 73.5" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Z50II from above: back of the camera at the bottom, grip on the right. Reference Guide p. 50. -->
+  <!-- rubber eyecup, behind the body -->
+  <rect class="body" x="27" y="58" width="40" height="15" rx="2.5"/>
+  <!-- the body: left shoulder, and the grip reaching forward on the right -->
+  <path class="body" d="M5.5 25H79L88.6 28.2C89.8 22 91 14 93.5 8.5C96 3 100.5 0.5 106.5 0.5C113 0.5 119 3 121.8 9C124.5 15.5 125 26 125.3 35L126.5 46V57C126.5 62.5 124.5 66 120 66H4.5C2 66 0.5 64.5 0.5 62V35C0.5 29.5 2.5 25 5.5 25Z"/>
+  <!-- viewfinder housing, its front ahead of the body, with the accessory shoe on it -->
+  <path class="body" d="M26.5 66V25L31 20.5H63.2L67.6 25V66Z"/>
+  <rect class="thin" x="34.5" y="38" width="25" height="27" rx="2"/>
+  <circle class="thin" cx="46.8" cy="51.5" r="1.9"/>
+  <!-- diopter adjustment control, on its right side -->
+  <rect class="thin" x="67.6" y="54.8" width="3.6" height="9.5" rx="1"/>
+  <!-- mode dial, with the photo/video selector under it -->
+  <circle cx="83.7" cy="45.6" r="10.8"/>
+  <circle class="thin" cx="83.7" cy="45.6" r="4.8"/>
+  <rect class="thin" x="95.3" y="43.6" width="5.3" height="4" rx="2"/>
+  <!-- main command dial -->
+  <circle cx="112.9" cy="50.5" r="8.9"/>
+  <!-- power switch: the collar around the shutter-release button, with its lever to the front -->
+  <g data-part="power" data-box="95.7 2.9 15.8 16.2">
+    <path fill-rule="evenodd" d="M103.6 3.3A7.9 7.9 0 1 1 103.6 19.1A7.9 7.9 0 1 1 103.6 3.3ZM103.6 6.2A5 5 0 1 0 103.6 16.2A5 5 0 1 0 103.6 6.2Z"/>
+    <path data-part="power-lever" data-box="99.9 2.9 7.3 3.5" d="M99.9 6.4L100.9 2.9H106.1L107.2 6.4Z"/>
+  </g>
+  <circle class="body" data-part="shutter" cx="103.6" cy="11.2" r="5"/>
+  <!-- video-record, ISO, exposure compensation -->
+  <circle cx="96.1" cy="25" r="3"/>
+  <circle class="solid" cx="96.1" cy="25" r="1.2"/>
+  <circle cx="105.3" cy="25" r="3"/>
+  <circle cx="114.5" cy="25" r="3"/>
+  <!-- Picture Control button, behind them -->
+  <circle data-part="picture-control" cx="106.1" cy="37.3" r="3.6"/>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 149 152" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Z9 from behind. Reference Guide p. 38-39; 149 mm wide (strap eyelets left out). -->
+  <!-- what rises above the top plate: accessory shoe, release mode dial, diopter adjustment control -->
+  <rect class="body" x="44.4" y="0.5" width="21.8" height="4" rx="0.8"/>
+  <rect class="body" x="4.5" y="13.6" width="27.5" height="13.5" rx="1.5"/>
+  <rect class="body" x="79.2" y="15" width="4.8" height="12" rx="1"/>
+  <!-- the body, with the grip for vertical shooting built in -->
+  <path class="body" d="M4 25.8H145Q148.5 25.8 148.5 29.5V110C148.2 122 146.8 132 145.1 140C143.8 144 138 151.4 131 151.4H10.5C7.3 151.4 5.2 150.3 4.4 148C3.5 145.5 2.6 143 2.2 140L0.6 119V30.5Q0.6 25.8 4 25.8Z"/>
+  <!-- viewfinder housing, the rubber eyecup on it, the eyepiece and the eye sensor above it -->
+  <path class="body" d="M30.9 43L31.2 26L31.7 20C32.6 15 34.3 10.5 36.9 6C38.5 3.8 41 2.4 44 2.2H66.6C69.6 2.4 72 3.8 73.6 6C76 10.5 77.6 15 78.3 18L78.6 30V43C78.6 47.5 76.5 51.3 72 51.3H37.6C33 51.3 30.9 47.5 30.9 43Z"/>
+  <path class="thin" d="M40 6.9H71Q73.4 6.9 73.9 9.2L76 28V43.5Q76 47.9 71.6 47.9H39.4Q34.6 47.9 34.6 43.5V28L37 9.2Q37.6 6.9 40 6.9Z"/>
+  <circle cx="55.5" cy="25" r="17"/>
+  <rect class="glass" x="45.6" y="16" width="20" height="18.8" rx="3.5"/>
+  <rect class="thin" x="51.4" y="11.6" width="8" height="4" rx="1"/>
+  <!-- eyepiece release -->
+  <circle class="thin" cx="40" cy="38.9" r="3.4"/>
+  <!-- tilting monitor -->
+  <rect x="2.1" y="53.4" width="95.5" height="67.4" rx="2.5"/>
+  <rect class="glass" x="12.1" y="61.9" width="70.4" height="47.3" rx="1"/>
+  <!-- thumb rest of the grip -->
+  <path class="faint" d="M115.9 57V44.9Q115.9 42.4 118.4 42.4H128.5C134 42.6 138.4 48 138.4 56V64C138.4 70 135.4 73 135.4 80V106Q135.4 108.6 132.8 108.6H130.5Q127.9 108.6 127.9 106V78C127.9 68 115.9 66 115.9 57Z"/>
+  <!-- buttons, left of the viewfinder: protect/Fn4, delete -->
+  <circle data-part="fn4" cx="11.4" cy="36.5" r="4.1"/>
+  <circle data-part="delete" cx="23.9" cy="36.5" r="4.1"/>
+  <!-- photo/video selector with DISP in it, AF-ON, main command dial -->
+  <circle cx="91.6" cy="38.4" r="6.5"/>
+  <circle data-part="disp" cx="91.6" cy="38.4" r="4.7"/>
+  <circle data-part="af-on" cx="111.4" cy="34.1" r="4.3"/>
+  <rect x="122.1" y="30.6" width="17.8" height="5.3" rx="1.2"/>
+  <!-- sub-selector, i -->
+  <circle data-part="sub-selector" cx="107.5" cy="49.1" r="6.3"/>
+  <circle class="thin" cx="107.5" cy="49.1" r="3.6"/>
+  <circle data-part="i" cx="109.1" cy="62.7" r="4.1"/>
+  <!-- multi selector and OK -->
+  <circle cx="115.3" cy="77.3" r="9.1"/>
+  <circle data-part="ok" cx="115.3" cy="77.3" r="3.7"/>
+  <!-- zoom in, MENU, zoom out, playback -->
+  <circle data-part="zoom-in" cx="109.1" cy="91.3" r="4.1"/>
+  <circle data-part="menu" cx="121.5" cy="91.3" r="4.1"/>
+  <circle data-part="zoom-out" cx="109.1" cy="102.4" r="4.1"/>
+  <circle data-part="playback" cx="121.5" cy="102" r="4.1"/>
+  <!-- memory card access lamp, between the monitor and the multi selector -->
+  <circle class="thin" data-part="lamp" cx="102.8" cy="83.5" r="1.1"/>
+  <!-- for vertical shooting: multi selector, AF-ON, main command dial, i -->
+  <circle data-part="multi-selector-vertical" cx="111" cy="116.6" r="6.3"/>
+  <circle class="thin" cx="111" cy="116.6" r="3.6"/>
+  <circle data-part="af-on-vertical" cx="128.1" cy="117.3" r="4.1"/>
+  <rect x="125" y="129.8" width="5.1" height="17.6" rx="1.2"/>
+  <circle data-part="i-vertical" cx="90.5" cy="134.8" r="4.1"/>
+  <!-- under the monitor: voice memo, QUAL, WB -->
+  <circle data-part="voice-memo" cx="36.5" cy="134.8" r="4.2"/>
+  <circle data-part="qual" cx="50.8" cy="134.8" r="4.2"/>
+  <circle data-part="wb" cx="65.1" cy="134.8" r="4.2"/>
+  <!-- memory card slot cover: it is on the grip's side; its rear edge is seen from behind -->
+  <path class="faint" data-part="card-door" data-box="138.5 46.2 10 61.3" d="M148.5 46.2H143.2Q141.7 46.2 141.7 47.7V63C141.7 70 138.5 72 138.5 78V106Q138.5 107.5 140 107.5H148.5"/>
+  <!-- not seen from behind: the power switch and shutter-release button on top of the grip (top-switch.svg draws them); the lock of the vertical-shooting controls, round the corner on the grip side (lock.svg draws it); the opening of the battery chamber, which is the left end of the base, and the USB connector under its cover on the left side -->
+  <rect class="ghost" data-part="vertical-lock-place" x="146" y="124" width="2.5" height="10"/>
+  <rect class="ghost" data-part="switch-place" x="119" y="23.5" width="10" height="2.5"/>
+  <rect class="ghost" data-part="battery-door" x="0.6" y="120.5" width="2.5" height="29.5"/>
+  <rect class="ghost" data-part="usb" x="0.6" y="96" width="2.5" height="8"/>
+</svg>

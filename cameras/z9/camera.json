@@ -1,0 +1,43 @@
+{
+  "id": "Z9",
+  "name": "Z9",
+  "support": "verified",
+  "sources": [
+    "Z9 Reference Guide (PDF Edition): p. 24, 36 and 42 the power switch (OFF and ON on the collar, the dash on the body, clockwise to ON), p. 36-40 parts of the camera (p. 37 USB connector, p. 39 memory card access lamp and both AF-ON buttons, p. 40 memory card slot cover and the shutter-release button lock for vertical shooting), p. 93 that lock at L also locks the AF-ON button for vertical shooting, p. 42 power switch, p. 80-81 battery, p. 83-84 memory cards (Slot 1 above Slot 2), p. 92 memory card access lamp, p. 962 battery, p. 963 dimensions",
+    "The project's owner, 2026-11-21: the card goes in Slot 1; hold both AF-ON buttons and the shutter-release button and switch on; the AF-ON button for vertical shooting only works once the vertical-shooting lock is released",
+    "SAPP-ENTRY-MATRIX.md: a CFexpress card is expected (the Z9 is not analyzed there)"
+  ],
+  "card": {
+    "kind": "cfb",
+    "slots": [
+      { "label": "1", "kind": "cfb", "part": "slot-1", "tag": [10, 4] },
+      { "label": "2", "kind": "cfb", "part": "slot-2", "tag": [10, 4] }
+    ],
+    "use": 0,
+    "door": { "view": "back", "part": "card-door", "from": "right" },
+    "bay": { "view": "slots" }
+  },
+  "battery": {
+    "name": "EN-EL18d",
+    "door": { "view": "back", "part": "battery-door", "from": "left" }
+  },
+  "prepare": [
+    {
+      "view": "lock", "part": "vertical-lock", "name": "verticalLock", "toward": "up", "finger": "right",
+      "moves": "vertical-lock-ring", "turn": -38,
+      "at": { "view": "back", "part": "vertical-lock-place" }, "tag": [-4, 52]
+    }
+  ],
+  "chord": [
+    { "view": "back", "part": "af-on", "label": "AF-ON", "finger": "right" },
+    { "view": "back", "part": "af-on-vertical", "name": "afOnVertical", "finger": "down" },
+    { "view": "top-switch", "part": "shutter", "name": "shutter", "finger": "down", "tag": [-34, 38] }
+  ],
+  "power": {
+    "view": "top-switch", "part": "power", "lever": "power-lever", "toward": "right", "finger": "up",
+    "moves": "power", "turn": 41,
+    "at": { "view": "back", "part": "switch-place" }, "tag": [-56, -52]
+  },
+  "lamp": { "view": "back", "part": "lamp", "tag": [12, 0] },
+  "usb": { "view": "back", "part": "usb", "from": "left" }
+}

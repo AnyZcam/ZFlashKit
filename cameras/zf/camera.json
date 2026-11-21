@@ -1,0 +1,30 @@
+{
+  "id": "ZF",
+  "name": "Zf",
+  "support": "verified",
+  "sources": [
+    "Zf Reference Guide (PDF Edition): p. 22 power switch, p. 34-38 parts of the camera, p. 82-83 battery and memory cards, p. 98 memory card access lamp, p. 380 names of the card slots, p. 851 USB connector, p. 853 battery, p. 854 dimensions",
+    "SAPP-ENTRY-MATRIX.md: SD card, in the SD slot and not the microSD slot; i + Delete + OK, live verified"
+  ],
+  "card": {
+    "kind": "sd",
+    "slots": [
+      { "label": "", "kind": "sd" },
+      { "label": "", "kind": "microsd" }
+    ],
+    "use": 0,
+    "door": { "view": "back", "part": "card-door", "from": "down" }
+  },
+  "battery": {
+    "name": "EN-EL15c",
+    "door": { "view": "back", "part": "battery-door", "from": "down" }
+  },
+  "chord": [
+    { "view": "back", "part": "i", "label": "i", "finger": "right", "tag": [76, -22] },
+    { "view": "back", "part": "delete", "name": "delete", "finger": "left", "tag": [-62, 22] },
+    { "view": "back", "part": "ok", "label": "OK", "finger": "right", "tag": [68, 22] }
+  ],
+  "power": { "view": "top", "part": "power", "lever": "power-lever", "toward": "right" },
+  "lamp": { "view": "back", "part": "lamp" },
+  "usb": { "view": "back", "part": "usb", "from": "left" }
+}

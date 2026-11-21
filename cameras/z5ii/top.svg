@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 83" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Z5II from above: back of the camera at the bottom, grip on the right. Reference Guide p. 44. -->
+  <!-- rubber eyecup, behind the body -->
+  <rect class="body" x="28.5" y="68" width="42.5" height="14.5" rx="4"/>
+  <!-- the body: left shoulder, and the grip reaching forward on the right -->
+  <path class="body" d="M5 24.5H93C93.5 14 96 5.5 104 2C110 0.5 119 0.5 124.5 3C131 7.5 133.5 20 133.5 36V64C133.5 69 131 71.5 127 71.5H5C2 71.5 0.5 69.5 0.5 66V30C0.5 26.5 2 24.5 5 24.5Z"/>
+  <!-- viewfinder housing with the accessory shoe on it -->
+  <path d="M28.5 71.5V24.5M72.5 24.5V71.5"/>
+  <rect class="thin" x="37.5" y="44.8" width="24.5" height="22.7" rx="1.5"/>
+  <circle class="thin" cx="49.7" cy="56" r="2.6"/>
+  <!-- monitor mode button, on the left side of the viewfinder housing -->
+  <rect data-part="monitor-mode" x="25.4" y="55.6" width="3.4" height="7" rx="1.6"/>
+  <!-- diopter adjustment control, on its right side -->
+  <rect class="thin" x="72.5" y="55.5" width="3.2" height="8" rx="1"/>
+  <!-- mode dial -->
+  <circle cx="84.7" cy="43.9" r="12.9"/>
+  <circle class="thin" cx="84.7" cy="43.9" r="6"/>
+  <!-- main command dial -->
+  <circle cx="119.5" cy="55.7" r="11"/>
+  <!-- power switch: the collar around the shutter-release button, with its lever to the front -->
+  <g data-part="power" data-box="100.9 0.4 17.6 19.1">
+    <path fill-rule="evenodd" d="M109.7 1.9A8.8 8.8 0 1 1 109.7 19.5A8.8 8.8 0 1 1 109.7 1.9ZM109.7 5.2A5.5 5.5 0 1 0 109.7 16.2A5.5 5.5 0 1 0 109.7 5.2Z"/>
+    <path data-part="power-lever" data-box="111.1 0.4 3.8 2.7" d="M111.1 1.9L111.7 0.4L114.9 1.4L114.3 3.1Z"/>
+  </g>
+  <circle class="body" data-part="shutter" cx="109.7" cy="10.7" r="5.5"/>
+  <!-- video-record, ISO, exposure compensation -->
+  <circle cx="100.3" cy="22" r="2.8"/>
+  <circle class="solid" cx="100.3" cy="22" r="1.1"/>
+  <circle cx="108.9" cy="26.4" r="3"/>
+  <circle cx="123.3" cy="19.2" r="2.8"/>
+  <!-- Picture Control button -->
+  <circle cx="103.2" cy="42.3" r="2.8"/>
+</svg>

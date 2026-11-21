@@ -5,6 +5,7 @@
 import { isMyGo, runtime } from "mygo-runtime";
 import { useEffect, useRef, useState } from "react";
 import { setChosenModel, type Backend, type Op } from "./backend";
+import { modelName } from "./cameras";
 import { t, useLocale } from "./i18n";
 import { App as AppService, Camera, Log, Setup, type Image } from "./mygo";
 import { Operation, type Selection } from "./Operation";
@@ -45,6 +46,8 @@ export function App({ backend }: { backend: Backend }) {
   // the user chose.
   const model = (inSetup && !connected ? backend.chosenModel : camera.model) || camera.model || backend.chosenModel || info.models[0] || "";
   const hasModel = !!(camera.model || backend.chosenModel);
+  // The model as Nikon writes it, for whatever shows it.
+  const modelShown = modelName(model);
 
   const gone = camera.link === "disconnected" && ever;
   const onOp = page === "op" && !!op;
@@ -159,9 +162,9 @@ export function App({ backend }: { backend: Backend }) {
 
   const firmware = t.fwVer(camera.firmware);
   const words = op ? opWords(op) : null;
-  const title = page === "log" ? t.log() : page === "set" ? t.settings() : onOp && words ? words.label : hasModel ? model : t.camera();
+  const title = page === "log" ? t.log() : page === "set" ? t.settings() : onOp && words ? words.label : hasModel ? modelShown : t.camera();
   const subtitle =
-    page === "set" ? "" : connected ? (onOv ? firmware : model + " · " + firmware) : restarting ? t.restarting() : gone ? t.goneTitle() : "";
+    page === "set" ? "" : connected ? (onOv ? firmware : modelShown + " · " + firmware) : restarting ? t.restarting() : gone ? t.goneTitle() : "";
 
   const nav = (o: Op) => ({ "aria-pressed": onOp && op === o, disabled: opOff(o), onClick: () => pickOp(o) });
 
@@ -220,7 +223,7 @@ export function App({ backend }: { backend: Backend }) {
               animation: restarting ? "mPulse 900ms ease-in-out infinite" : "none",
             }}
           />
-          {connected ? t.connected(model) : restarting ? t.restarting() : t.noCamera()}
+          {connected ? t.connected(modelShown) : restarting ? t.restarting() : t.noCamera()}
         </div>
       </nav>
 
@@ -248,14 +251,14 @@ export function App({ backend }: { backend: Backend }) {
             )}
             {onOv && gone && <Gone onSetup={runSetupAgain} />}
             {onOv && !inSetup && !gone && (
-              <Overview camera={camera} model={model} nav={(o) => ({ disabled: opOff(o), onClick: () => pickOp(o) })} />
+              <Overview camera={camera} model={modelShown} nav={(o) => ({ disabled: opOff(o), onClick: () => pickOp(o) })} />
             )}
             {onOp && op && (
               <Operation
                 op={op}
                 job={job}
                 camera={camera}
-                model={model}
+                model={modelShown}
                 images={images}
                 selection={selection}
                 onSelection={setSelection}

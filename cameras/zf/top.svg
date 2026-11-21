@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 60" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Zf from above: back of the camera at the bottom, grip on the right. Reference Guide p. 34. -->
+  <!-- behind the body: the eyepiece; in front of it: the lens mount, under the viewfinder housing -->
+  <rect class="body" x="46.5" y="50" width="35.6" height="9.4" rx="2"/>
+  <rect class="body" x="31" y="2.8" width="67" height="6" rx="1"/>
+  <!-- the body: flat top plate, the small grip reaching forward on the right, the monitor behind on the left -->
+  <path class="body" d="M0.6 15.5C0.6 10 4.5 7.3 13 7.3H125.5L129.5 4.2H135.5Q142.5 4.6 143.4 15V42.5C143.4 45.8 141.3 47.4 137.5 47.4H94.6V50.4H8.5C3.6 50.4 0.6 48.2 0.6 44Z"/>
+  <!-- viewfinder housing, from the front of the camera to the eyepiece, with the accessory shoe on it -->
+  <path class="body" d="M42 53.9V4.5Q42 1.5 45 1.5H83.6Q86.6 1.5 86.6 4.5V53.9Z"/>
+  <path class="thin" d="M42 5.6H86.6M48.1 5.6L59.8 19.7H68.6L80.8 5.6"/>
+  <rect class="thin" x="51.4" y="27" width="25.9" height="20.4" rx="1"/>
+  <circle class="thin" cx="64.4" cy="37.5" r="2"/>
+  <!-- ISO dial with its lock release, and the mode selector lever under it -->
+  <rect class="thin" x="31.8" y="36.8" width="3.2" height="3.8" rx="0.6"/>
+  <circle class="body" cx="29.5" cy="25.5" r="11.8"/>
+  <circle class="thin" cx="29.5" cy="25.5" r="2.8"/>
+  <!-- shutter-speed dial with its lock release, and the photo/video selector lever under it -->
+  <path class="thin" d="M101.8 34.4L104.2 32.9L106 35.7L103.6 37.2Z"/>
+  <circle class="body" cx="94.3" cy="25.5" r="12.1"/>
+  <circle class="thin" cx="94.5" cy="25.3" r="2.7"/>
+  <!-- power switch: the collar around the shutter-release button, with its lever to the front -->
+  <g data-part="power" data-box="106.3 8.5 15 16.5">
+    <path fill-rule="evenodd" d="M113.8 10A7.5 7.5 0 1 1 113.8 25A7.5 7.5 0 1 1 113.8 10ZM113.8 12.2A5.3 5.3 0 1 0 113.8 22.8A5.3 5.3 0 1 0 113.8 12.2Z"/>
+    <path data-part="power-lever" data-box="114.4 8.5 3.5 2.5" d="M114.4 10.1L114.9 8.5L117.9 9.5L117.5 11Z"/>
+  </g>
+  <circle class="body" cx="113.8" cy="17.5" r="5.3"/>
+  <circle class="thin" cx="113.8" cy="17.5" r="2.2"/>
+  <!-- video-record button -->
+  <circle cx="130.1" cy="14.6" r="3.2"/>
+  <circle class="solid" cx="130.1" cy="14.6" r="1.3"/>
+  <!-- control panel, exposure compensation dial, and the main command dial showing behind it -->
+  <rect class="glass" x="109.6" y="29.2" width="10.8" height="8.9" rx="1"/>
+  <circle cx="130" cy="31.2" r="8.6"/>
+  <path class="thin" d="M121.3 40.6A9.3 9.3 0 0 0 138.7 40.6"/>
+</svg>

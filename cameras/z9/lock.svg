@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Z9: the shutter-release button lock for vertical shooting, enlarged about three times: the ring round the
+       shutter-release button for vertical shooting, at the lower corner on the grip side. Seen from the grip side
+       with the camera upright: the top of the camera is up, its front to the right. Drawn locked, as the user
+       finds it: L at the index mark, the finger tab down and to the front. Pushing the tab up turns the ring
+       until the dot is at the index mark, which releases it. The ring is drawn wider than it is, so that L and
+       the dot can be read. Reference Guide p. 40 (callout 8, drawn released) and p. 93 (drawn locked). -->
+  <circle class="body" cx="60" cy="60" r="58"/>
+  <!-- index mark on the body: what L or the dot stands at -->
+  <path class="solid" d="M52.5 9.5H55.5V18.5H52.5Z"/>
+  <!-- which way the ring turns to release: an arrow on the far side from the finger tab -->
+  <path d="M16.8 34.5A43 43 0 0 0 16.8 77.5M16.8 70V77.5L10.5 74"/>
+  <!-- the ring with its marks and its finger tab: this is what turns -->
+  <g data-part="vertical-lock-ring" data-box="20 22 68 68">
+    <path class="body" data-part="vertical-lock" data-box="74.1 76.1 13.9 13.9" d="M81.9 76.1L88 83.6Q87.9 89.7 81.6 90L74.1 83.9Z"/>
+    <path class="body" fill-rule="evenodd" d="M54 22A34 34 0 1 1 54 90A34 34 0 1 1 54 22ZM54 36A20 20 0 1 0 54 76A20 20 0 1 0 54 36Z"/>
+    <path d="M50.8 24V34H57.6"/>
+    <circle class="solid" cx="70.6" cy="34.7" r="3.2"/>
+  </g>
+  <!-- the shutter-release button for vertical shooting, in the ring -->
+  <circle class="glass" cx="54" cy="56" r="16"/>
+</svg>

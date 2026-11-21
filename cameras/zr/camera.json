@@ -1,0 +1,30 @@
+{
+  "id": "ZR",
+  "name": "ZR",
+  "support": "verified",
+  "sources": [
+    "ZR Reference Guide (PDF Edition): p. 50-52 parts of the camera, p. 73 Fn1 button, p. 88-89 battery and memory cards, p. 100 power switch, p. 108 REC button on the front, p. 110 and 118 memory card access lamp, p. 120 playback button, p. 519 names of the card slots, p. 955 USB connector, p. 957 battery and dimensions",
+    "SAPP-ENTRY-MATRIX.md: CFexpress slot only, never the microSD slot; Fn1 + REC (front) + playback, live verified"
+  ],
+  "card": {
+    "kind": "cfb",
+    "slots": [
+      { "label": "", "kind": "cfb" },
+      { "label": "", "kind": "microsd" }
+    ],
+    "use": 0,
+    "door": { "view": "back", "part": "card-door", "from": "down" }
+  },
+  "battery": {
+    "name": "EN-EL15c",
+    "door": { "view": "back", "part": "battery-door", "from": "down" }
+  },
+  "chord": [
+    { "view": "top", "part": "fn1", "label": "Fn1", "finger": "right" },
+    { "view": "front", "part": "rec-front", "name": "recFront", "finger": "right", "tag": [40, 32] },
+    { "view": "back", "part": "playback", "name": "playback", "finger": "right" }
+  ],
+  "power": { "view": "top", "part": "power", "tag": [-31, 4.5] },
+  "lamp": { "view": "back", "part": "lamp" },
+  "usb": { "view": "back", "part": "usb", "from": "left" }
+}

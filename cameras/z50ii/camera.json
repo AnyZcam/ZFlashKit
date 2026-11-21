@@ -1,0 +1,29 @@
+{
+  "id": "Z50II",
+  "name": "Z50II",
+  "support": "unverified",
+  "sources": [
+    "Z50II Reference Guide (PDF Edition): p. 50-52 parts of the camera, p. 33 power switch, p. 78 Picture Control button, p. 93-94 battery and memory card, p. 113 memory card access lamp, p. 169 AE-L/AF-L button, p. 867 dimensions and battery",
+    "SAPP-ENTRY-MATRIX.md: the single SD slot; Picture Control + AE-L/AF-L + shutter-release, read from the firmware, not tried on a camera"
+  ],
+  "card": {
+    "kind": "sd",
+    "slots": [
+      { "label": "", "kind": "sd" }
+    ],
+    "use": 0,
+    "door": { "view": "back", "part": "card-door", "from": "down" }
+  },
+  "battery": {
+    "name": "EN-EL25a",
+    "door": { "view": "back", "part": "battery-door", "from": "down" }
+  },
+  "chord": [
+    { "view": "top", "part": "picture-control", "name": "pictureControl", "finger": "right", "tag": [54, 18] },
+    { "view": "back", "part": "ae-l", "label": "AE-L/AF-L", "finger": "right", "tag": [50, -40] },
+    { "view": "top", "part": "shutter", "name": "shutter", "finger": "right" }
+  ],
+  "power": { "view": "top", "part": "power", "lever": "power-lever", "toward": "right" },
+  "lamp": { "view": "back", "part": "lamp", "tag": [12, 0] },
+  "usb": { "view": "back", "part": "usb", "from": "left" }
+}

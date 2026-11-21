@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 85" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- ZR from the lens side: grip on the left. The outline is the back view (Reference Guide p. 52) mirrored; the parts are placed from the 3/4 drawing of p. 51 and the top view of p. 50. -->
+  <!-- what rises above the top plate: accessory shoe, Fn3, Fn2 with the photo/video selector, the shutter-release button in its zoom control -->
+  <rect class="body" x="75.8" y="3.4" width="20.7" height="4" rx="1"/>
+  <rect class="body" x="48.4" y="3.3" width="7.9" height="3" rx="0.8"/>
+  <rect class="body" x="36.9" y="2.9" width="10.6" height="3.4" rx="0.8"/>
+  <rect class="body" x="19.8" y="0.4" width="10.4" height="3" rx="0.9"/>
+  <rect class="body" x="9.4" y="1.3" width="24.1" height="5" rx="1"/>
+  <!-- the body, and the line where its slanted top edge ends -->
+  <rect class="body" x="0.5" y="4.6" width="133" height="79.9" rx="2.5"/>
+  <path class="faint" d="M0.5 16H133.5"/>
+  <!-- sub-command dial, and the grip under it -->
+  <rect x="17.5" y="9.4" width="15.6" height="3.9" rx="1"/>
+  <rect class="faint" x="13" y="22" width="35" height="50" rx="5"/>
+  <!-- lens mount, and the image sensor in it -->
+  <circle class="body" cx="86.2" cy="42.6" r="35"/>
+  <circle cx="86.2" cy="42.6" r="32.5"/>
+  <circle class="thin" cx="86.2" cy="42.6" r="27.5"/>
+  <rect class="glass" x="68.2" y="30.6" width="36" height="24" rx="1"/>
+  <!-- REC lamp on the top edge, lens release button beside the mount -->
+  <rect class="thin" x="116.8" y="5.8" width="2" height="5.4" rx="1"/>
+  <rect x="121" y="36.5" width="5" height="11" rx="2.5"/>
+  <!-- REC button of the front, under the lens release button -->
+  <circle data-part="rec-front" cx="118" cy="68" r="3.6"/>
+</svg>

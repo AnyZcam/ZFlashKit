@@ -9,10 +9,13 @@ package backend
 import (
 	"context"
 	"errors"
+
+	"zpatcher/cameras"
 )
 
-// Models are the cameras Zpatcher supports, in the order setup offers them.
-var Models = []string{"Z9", "Z8", "Z6III", "ZR", "ZF", "Z5II", "Z50II"}
+// Models are the cameras Zpatcher supports, in the order setup offers them:
+// the folders of package cameras.
+var Models = cameras.IDs()
 
 // Op is a firmware operation.
 type Op string
@@ -122,11 +125,10 @@ const (
 	CardUnknown CardKind = ""
 )
 
-// DefaultCard is the card a camera model takes in its first slot: what a
-// card of unknown kind is taken for.
+// DefaultCard is the card a camera model boots ZpatcherOS from, as package
+// cameras knows it: what a card of unknown kind is taken for.
 func DefaultCard(model string) CardKind {
-	switch model {
-	case "ZF", "Z5II", "Z50II":
+	if c, ok := cameras.Find(model); ok && c.Card.Kind == cameras.KindSD {
 		return CardSD
 	}
 	return CardCFexpressB

@@ -62,6 +62,9 @@ func main() {
 	setup := newSetup(reader, server, logs, func(model string) {
 		if world != nil {
 			world.SetModel(model)
+			// The simulated card is the one this camera takes; the
+			// Simulator window can still swap it for the other.
+			world.SetCardKind(backend.DefaultCard(model))
 		}
 	})
 	cam := newCamera(camera, server, logs, setup.Model)
