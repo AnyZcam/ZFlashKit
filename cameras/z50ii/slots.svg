@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 121 148" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Z50II: the battery chamber with its cover open, seen straight from below, so that the card slot lies
+       flat: the back of the camera (the monitor) is up, its front (the lens) down, the grip end to the right.
+       The one SD slot is the slit across the back end of the chamber, with a shallow finger recess on its
+       battery side. In front of it is the end of the battery, with the battery latch at its front corner.
+       Beside the battery is a ledge, on which the camera marks an arrow towards the slot and a card. The cover
+       is hinged on the left, towards the tripod socket, and stands open there. After Reference Guide p. 52
+       (the bottom of the camera, and the open chamber), p. 93 and p. 94. -->
+  <!-- the opening: wide at the back, where the slot and the ledge are, and narrower where the battery goes -->
+  <path class="glass" d="M11 9.5Q11 5 15.5 5L90.5 5Q95 5 95 9.5L95 125Q95 143 77 143L44 143Q39.5 143 39.5 138.5L39.5 75.5Q39.5 71 35 71L15.5 71Q11 71 11 66.5Z"/>
+  <!-- the cover, standing open on the tripod side, seen on edge -->
+  <rect class="body" x="2" y="2" width="9" height="144" rx="3"/>
+  <!-- the end of the battery, and the battery latch at its front corner -->
+  <path class="body" d="M40.4 38Q40.4 35 43.4 35L88.4 35Q94.4 35 94.4 41L94.4 120.5Q94.4 137 77.9 137L43.4 137Q40.4 137 40.4 134Z"/>
+  <rect class="body" x="40.4" y="129.5" width="22.5" height="13.5" rx="1.8"/>
+  <!-- on the ledge: the mark of a card with an arrow towards the slot beside it, and a small plate -->
+  <path class="thin" d="M21.5 38L21.5 30.8"/>
+  <path class="thin" d="M19.4 32.9L21.5 30.8L23.6 32.9"/>
+  <path class="thin" d="M25.4 30.8L29.3 30.8L31.1 32.6L31.1 37.7L25.4 37.7Z"/>
+  <rect class="thin" x="21.5" y="56" width="13.5" height="9.6" rx="1.2"/>
+  <!-- the finger recess of the slot, on its battery side -->
+  <path class="body" d="M27.2 17.3A22.8 6.6 0 0 0 72.8 17.3Z"/>
+  <!-- the SD slot. It is drawn hollow, as an empty slot: the app fills it where the card goes in. -->
+  <rect data-part="slot" x="17" y="11" width="72" height="6.3" rx="3.2"/>
+  <!-- the card, seen end on, in the slot -->
+  <rect data-part="card" x="15.5" y="9.5" width="75" height="9.3" rx="1.8"/>
+</svg>

@@ -96,12 +96,21 @@ func (w *World) OnChange(fn func(State)) {
 	w.onChange = append(w.onChange, fn)
 }
 
-// SetModel sets the model the camera reports when it is plugged in next:
-// the one chosen in setup.
+// SetModel makes the simulated camera the model chosen in setup: what it
+// reports when it is plugged in next, and, if it is plugged in already,
+// what it reports from now on.
 func (w *World) SetModel(model string) {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	w.model = model
+	w.update(func() func() {
+		if w.model == model {
+			return nil
+		}
+		w.model = model
+		if !w.state.Plugged {
+			return nil
+		}
+		w.info.Model = model
+		return w.cameraChanged()
+	})
 }
 
 // update changes the controls under the lock, then tells the listeners.

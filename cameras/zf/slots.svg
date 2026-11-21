@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156.7 98.2" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Zf: the battery chamber with its cover open and no battery in it, seen straight from below, so that the
+       card slots lie flat: the back of the camera (the monitor) is up, its front (the lens) down, the grip end
+       to the right. The SD slot is the long slit along the back, with a round recess across it. The microSD
+       slot is the short, thin slit in a small box just in front of its grip-end half. Beside them, in the back
+       corner at the grip end, is the battery latch. The battery goes in front of the slots, where the well is
+       drawn. The cover is hinged on the left, towards the tripod socket, and stands open there. After
+       Reference Guide p. 82 (the open chamber, the slots called 1 and 2 there) and p. 83. -->
+  <!-- the opening -->
+  <path class="glass" d="M11.6 11Q11.6 2 20.6 2L145.7 2Q154.7 2 154.7 11L154.7 72.8Q154.7 96.2 131.3 96.2L20.6 96.2Q11.6 96.2 11.6 87.2Z"/>
+  <!-- the cover, standing open on the tripod side, seen on edge -->
+  <rect class="body" x="2" y="2" width="9" height="94.2" rx="3"/>
+  <!-- the well the battery goes in -->
+  <path class="thin" d="M31.1 53.6Q31.1 35.6 49.1 35.6L146 35.6Q150.5 35.6 150.5 40.1L150.5 75.2Q150.5 93.2 132.5 93.2L49.1 93.2Q31.1 93.2 31.1 75.2Z"/>
+  <!-- the round recess across the SD slot -->
+  <path class="body" d="M53 25A16.5 10.5 0 1 0 86 25A16.5 10.5 0 1 0 53 25Z"/>
+  <!-- the box of the microSD slot, and the battery latch -->
+  <rect class="body" x="67.4" y="29.6" width="44.4" height="9" rx="1.8"/>
+  <rect class="body" x="122" y="13.7" width="21.9" height="24.9" rx="3"/>
+  <!-- the SD slot, the long slit; the microSD slot, the short one in front of it. Both are drawn hollow,
+       as empty slots: the app fills the one the card goes in. -->
+  <rect data-part="slot-sd" x="34.6" y="21.4" width="73.2" height="7.2" rx="3.6"/>
+  <rect data-part="slot-microsd" x="71.3" y="32.2" width="36.3" height="3.9" rx="2"/>
+  <!-- the card, seen end on, in the SD slot -->
+  <rect data-part="card" x="33.7" y="20.3" width="75" height="9.3" rx="1.8"/>
+</svg>

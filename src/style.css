@@ -172,7 +172,6 @@ select:focus-visible {
   50% { opacity: 0.34 }
   100% { opacity: 0.1 }
 }
-}
 /* Step 3: the cover of the card slots, which opens, and the card going
    to its slot. */
 @keyframes mCover {
@@ -196,8 +195,8 @@ select:focus-visible {
   100% { transform: scale(1); opacity: 0 }
 }
 @keyframes mSlot {
-  0% { transform: translateX(6px); opacity: 0 }
-  14% { transform: translateX(6px); opacity: 1 }
+  0% { transform: translateX(2px); opacity: 0 }
+  14% { transform: translateX(2px); opacity: 1 }
   62% { transform: translateX(-26px); opacity: 1 }
   86% { transform: translateX(-26px); opacity: 1 }
   100% { transform: translateX(-26px); opacity: 0 }

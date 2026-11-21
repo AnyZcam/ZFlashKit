@@ -4,9 +4,9 @@
        is the collar round the shutter-release button, with a lever at its front; OFF and ON are printed on the
        collar and turn with it, and a short dash on the body is what they stand at. Drawn OFF, as the user finds
        it: OFF at the dash, the lever to the front left. Pushing the lever from left to right turns the collar
-       clockwise by about 41 degrees, until ON stands at the dash and the lever points straight forward. The band
-       with the words is drawn wider than it is, so that they can be read; the light-bulb position past ON is
-       left out. Reference Guide p. 24 (turning the camera on), p. 36 (top view, drawn ON) and p. 42. -->
+       clockwise by about 41 degrees, until ON stands at the dash and the lever points straight forward. The words
+       are drawn a little larger than they are printed, so that they can be read; the light-bulb position past
+       ON is left out. Reference Guide p. 24 (turning the camera on), p. 36 (top view, drawn ON) and p. 42. -->
   <circle class="body" cx="65" cy="65" r="63"/>
   <!-- the dash on the body: what OFF or ON stands at -->
   <path class="solid" d="M94.7 92.9L92.4 95.2L101 103.6L103.2 101.3Z"/>
@@ -16,8 +16,8 @@
   <g data-part="power" data-box="29 30 72 72">
     <path class="body" data-part="power-lever" data-box="33 29.7 19.4 18.3" d="M52.4 33.5L43.3 29.7L33 38.3L35.1 48Z"/>
     <path class="body" fill-rule="evenodd" d="M65 30A36 36 0 1 1 65 102A36 36 0 1 1 65 30ZM65 46.5A19.5 19.5 0 1 0 65 85.5A19.5 19.5 0 1 0 65 46.5Z"/>
-    <path class="thin" d="M78.4 87.6A3.3 3.3 0 1 1 83.1 92.3A3.3 3.3 0 1 1 78.4 87.6ZM86.9 88.4L82.2 83.8L84.9 81M84.3 85.9L86.5 83.6M91.1 84.1L86.4 79.5L89.2 76.6M88.6 81.6L90.8 79.3"/>
-    <path class="thin" d="M89.5 70.4A3.3 3.3 0 1 1 96.1 70.7A3.3 3.3 0 1 1 89.5 70.4ZM96.4 65.2L89.8 64.9L96.6 60.9L90 60.6"/>
+    <path class="thin" d="M77.8 87.6A3.5 3.5 0 1 1 82.8 92.5A3.5 3.5 0 1 1 77.8 87.6ZM86.8 88.4L81.8 83.5L84.7 80.5M84.1 85.7L86.4 83.3M91.3 83.8L86.3 78.9L89.3 75.9M88.6 81.1L91 78.7"/>
+    <path class="thin" d="M89.1 70.5A3.5 3.5 0 1 1 96.1 70.8A3.5 3.5 0 1 1 89.1 70.5ZM96.3 65.1L89.3 64.8L96.5 60.5L89.5 60.2"/>
   </g>
   <!-- the shutter-release button, in the collar -->
   <circle class="glass" data-part="shutter" cx="65" cy="66" r="18"/>

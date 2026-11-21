@@ -230,9 +230,36 @@ func offset(t *testing.T, what string, raw json.RawMessage) {
 	if raw == nil {
 		return
 	}
-	var xy []float64
-	if err := json.Unmarshal(raw, &xy); err != nil || len(xy) != 2 {
+	var xy []*float64
+	if err := json.Unmarshal(raw, &xy); err != nil || len(xy) != 2 || xy[0] == nil || xy[1] == nil {
 		t.Errorf("%s has to be [x, y]", what)
+	}
+}
+
+// filled holds the optional fields of an object that are there to a value
+// of their kind: a word that is not empty, or a number. The page reads
+// "" and null as they are, and drops a camera for them.
+func filled(t *testing.T, what string, m map[string]json.RawMessage, words []string, numbers ...string) {
+	t.Helper()
+	for _, k := range words {
+		raw, ok := m[k]
+		if !ok {
+			continue
+		}
+		var s *string
+		if err := json.Unmarshal(raw, &s); err != nil || s == nil || *s == "" {
+			t.Errorf("%s.%s: leave it out, or give it a value", what, k)
+		}
+	}
+	for _, k := range numbers {
+		raw, ok := m[k]
+		if !ok {
+			continue
+		}
+		var n *float64
+		if err := json.Unmarshal(raw, &n); err != nil || n == nil {
+			t.Errorf("%s.%s: leave it out, or give it a number", what, k)
+		}
 	}
 }
 
@@ -248,6 +275,7 @@ func spelling(t *testing.T, data []byte) {
 			what := fmt.Sprintf("prepare[%d]", i)
 			control := object(t, what, p, []string{"view", "part", "name", "toward"}, "at", "tag", "finger", "moves", "turn")
 			offset(t, what+".tag", control["tag"])
+			filled(t, what, control, []string{"finger", "moves"}, "turn")
 			if raw, ok := control["at"]; ok {
 				object(t, what+".at", raw, []string{"view", "part"})
 			}
@@ -259,6 +287,7 @@ func spelling(t *testing.T, data []byte) {
 		what := fmt.Sprintf("card.slots[%d]", i)
 		slot := object(t, what, s, []string{"label", "kind"}, "part", "tag")
 		offset(t, what+".tag", slot["tag"])
+		filled(t, what, slot, []string{"part"})
 	}
 	if raw, ok := card["bay"]; ok {
 		bay := object(t, "card.bay", raw, []string{"view"}, "slide")
@@ -271,9 +300,11 @@ func spelling(t *testing.T, data []byte) {
 		what := fmt.Sprintf("chord[%d]", i)
 		button := object(t, what, b, []string{"view", "part", "finger"}, "label", "name", "tag")
 		offset(t, what+".tag", button["tag"])
+		filled(t, what, button, []string{"label", "name"})
 	}
 	power := object(t, "power", top["power"], []string{"view", "part"}, "lever", "toward", "finger", "moves", "turn", "at", "tag")
 	offset(t, "power.tag", power["tag"])
+	filled(t, "power", power, []string{"lever", "toward", "finger", "moves"}, "turn")
 	if raw, ok := power["at"]; ok {
 		object(t, "power.at", raw, []string{"view", "part"})
 	}

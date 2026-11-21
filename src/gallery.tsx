@@ -96,7 +96,7 @@ function Camera({ camera }: { camera: CameraModel }) {
       <div className="card figure stack" style={{ width: 700, boxSizing: "border-box" }}>
         <ChordFigure label="chord" camera={camera} lamp={t.lamp()} side={(v) => sideName(v, t)} />
         {names.length > 0 && (
-          <ol className="legend">
+          <ul role="list" className="legend">
             {(camera.prepare ?? []).map((p, i) => (
               <li key={"first" + i}>
                 <PrepSign toward={p.toward} />
@@ -113,7 +113,7 @@ function Camera({ camera }: { camera: CameraModel }) {
               <span className="on">ON</span>
               {powerTitle(t)}
             </li>
-          </ol>
+          </ul>
         )}
       </div>
       <p className="body" style={{ margin: 0, maxWidth: 700 }}>

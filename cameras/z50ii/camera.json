@@ -9,17 +9,18 @@
   "card": {
     "kind": "sd",
     "slots": [
-      { "label": "", "kind": "sd" }
+      { "label": "", "kind": "sd", "part": "slot", "tag": [59, 4] }
     ],
     "use": 0,
-    "door": { "view": "back", "part": "card-door", "from": "down" }
+    "door": { "view": "back", "part": "card-door", "from": "down" },
+    "bay": { "view": "slots" }
   },
   "battery": {
     "name": "EN-EL25a",
     "door": { "view": "back", "part": "battery-door", "from": "down" }
   },
   "chord": [
-    { "view": "top", "part": "picture-control", "name": "pictureControl", "finger": "right", "tag": [54, 18] },
+    { "view": "top", "part": "picture-control", "name": "pictureControl", "finger": "right", "tag": [58, 22] },
     { "view": "back", "part": "ae-l", "label": "AE-L/AF-L", "finger": "right", "tag": [50, -40] },
     { "view": "top", "part": "shutter", "name": "shutter", "finger": "right" }
   ],

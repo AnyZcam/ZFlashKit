@@ -9,11 +9,12 @@
   "card": {
     "kind": "sd",
     "slots": [
-      { "label": "1", "kind": "sd" },
-      { "label": "2", "kind": "sd" }
+      { "label": "1", "kind": "sd", "part": "slot-1", "tag": [-7, -10] },
+      { "label": "2", "kind": "sd", "part": "slot-2", "tag": [12, 7] }
     ],
     "use": 1,
-    "door": { "view": "back", "part": "card-door", "from": "right" }
+    "door": { "view": "back", "part": "card-door", "from": "right" },
+    "bay": { "view": "slots" }
   },
   "battery": {
     "name": "EN-EL15c",

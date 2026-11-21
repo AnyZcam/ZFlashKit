@@ -9,11 +9,12 @@
   "card": {
     "kind": "sd",
     "slots": [
-      { "label": "", "kind": "sd" },
-      { "label": "", "kind": "microsd" }
+      { "label": "", "kind": "sd", "part": "slot-sd", "tag": [0, -29] },
+      { "label": "", "kind": "microsd", "part": "slot-microsd", "tag": [0, 20] }
     ],
     "use": 0,
-    "door": { "view": "back", "part": "card-door", "from": "down" }
+    "door": { "view": "back", "part": "card-door", "from": "down" },
+    "bay": { "view": "slots" }
   },
   "battery": {
     "name": "EN-EL15c",
@@ -24,7 +25,7 @@
     { "view": "back", "part": "delete", "name": "delete", "finger": "left", "tag": [-62, 22] },
     { "view": "back", "part": "ok", "label": "OK", "finger": "right", "tag": [68, 22] }
   ],
-  "power": { "view": "top", "part": "power", "lever": "power-lever", "toward": "right" },
+  "power": { "view": "top", "part": "power", "lever": "power-lever", "toward": "right", "tag": [-30, -28] },
   "lamp": { "view": "back", "part": "lamp" },
   "usb": { "view": "back", "part": "usb", "from": "left" }
 }

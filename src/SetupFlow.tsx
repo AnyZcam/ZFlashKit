@@ -258,7 +258,7 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
             />
             {/* Which sign is which control, and which number is which button. */}
             {buttons.length > 0 && (
-              <ol className="legend">
+              <ul role="list" className="legend">
                 {prepare.map((p, i) => (
                   <li key={"first" + i}>
                     <PrepSign toward={p.toward} />
@@ -280,7 +280,7 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
                   </span>
                   {powerTitle()}
                 </li>
-              </ol>
+              </ul>
             )}
           </div>
           <Heading title={t.s4Title()} body={buttons.length === 3 ? first + t.s4Body(buttonA, buttonB, buttonC) : t.s4NoChord(cam.name)} />
@@ -337,7 +337,7 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
           <div className="col" style={{ gap: 12 }}>
             <div className="card row tall">
               <Status kind={found ? "ok" : "spin"} />
-              <span aria-live="polite">{found ? t.usbFound(cameraOf(model)?.name ?? model) : t.usbWait()}</span>
+              <span aria-live="polite">{found ? t.usbFound(cameraOf(backend.camera.model)?.name ?? (backend.camera.model || model)) : t.usbWait()}</span>
             </div>
             {found && (
               <p className="small dim" style={{ margin: 0, padding: "0 4px", animation: "mIn 200ms ease-out" }}>

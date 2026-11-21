@@ -55,7 +55,7 @@
   <path class="faint" data-part="card-door" data-box="138.5 46.2 10 61.3" d="M148.5 46.2H143.2Q141.7 46.2 141.7 47.7V63C141.7 70 138.5 72 138.5 78V106Q138.5 107.5 140 107.5H148.5"/>
   <!-- not seen from behind: the power switch and shutter-release button on top of the grip (top-switch.svg draws them); the lock of the vertical-shooting controls, round the corner on the grip side (lock.svg draws it); the opening of the battery chamber, which is the left end of the base, and the USB connector under its cover on the left side -->
   <rect class="ghost" data-part="vertical-lock-place" x="146" y="124" width="2.5" height="10"/>
-  <rect class="ghost" data-part="switch-place" x="119" y="23.5" width="10" height="2.5"/>
+  <rect class="ghost" data-part="switch-place" x="119" y="18.5" width="10" height="2.5"/>
   <rect class="ghost" data-part="battery-door" x="0.6" y="120.5" width="2.5" height="29.5"/>
   <rect class="ghost" data-part="usb" x="0.6" y="96" width="2.5" height="8"/>
 </svg>

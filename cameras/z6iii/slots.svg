@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 91 173.8" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Z6III: the memory card slots with their cover open, seen straight from the grip side, so that they lie
+       flat: the top of the camera is up, its back to the left, its front to the right. Two upright slits in
+       the middle of the opening. The CFexpress/XQD slot is the upper one. The SD slot is the thinner, lower
+       one, a little further towards the back of the camera, and reaches up beside the lower end of the first.
+       Neither has a finger recess. The cover is hinged at the front; it is drawn standing open there, seen on
+       edge. After Reference Guide p. 93 (the open slots, called 1 and 2 there) and p. 96. -->
+  <!-- the opening -->
+  <rect class="glass" x="2" y="23" width="78" height="142.8" rx="9"/>
+  <!-- the cover, standing open at the front, seen on edge -->
+  <rect class="body" x="80" y="17" width="9" height="154.8" rx="3"/>
+  <!-- the CFexpress/XQD slot, the upper slit; the SD slot, the lower and thinner one, further back. Both
+       are drawn hollow, as empty slots: the app fills the one the card goes in. -->
+  <rect data-part="slot-cfb" x="42.5" y="25.4" width="12.6" height="90" rx="6.3"/>
+  <rect data-part="slot-sd" x="30.5" y="84.9" width="7.5" height="73.5" rx="3.8"/>
+  <!-- the card, seen end on, in the CFexpress slot -->
+  <rect data-part="card" x="41.6" y="24.5" width="14.4" height="91.8" rx="1.8"/>
+</svg>

@@ -69,7 +69,8 @@ the parts of each view, `?lang=ja` changes the language.
     { "view": "top-switch", "part": "shutter", "name": "shutter", "finger": "down" }
   ],
   "power": { "view": "top-switch", "part": "power", "lever": "power-lever",
-             "toward": "right", "moves": "power", "turn": 41 },
+             "toward": "right", "moves": "power", "turn": 41,
+             "at": { "view": "back", "part": "switch-place" } },
   "lamp":  { "view": "back", "part": "lamp" },
   "usb":   { "view": "back", "part": "usb", "from": "left" }
 }
@@ -91,17 +92,21 @@ the parts of each view, `?lang=ja` changes the language.
   the side the card goes in from (the grip side for a cover on the side,
   from below for slots in the battery chamber), so that the slots lie flat
   in it: upright slits drawn upright, each where it really is relative to
-  the other and to the opening, as the manual shows them. Say in the
-  file's comment which way the camera lies. It holds a part for every slot
+  the other and to the opening, as the manual shows them. Say in the file's
+  comment which way the camera lies. It holds a part for every slot
   (`slots[].part`), drawn hollow as an empty slot, and the card, always
-  `data-part="card"`, drawn end on in the slot it goes in. Step 3 shows the drawing beside the camera, lights
-  that slot, writes each slot's name beside it (`slots[].tag` moves the
-  name: put it where the camera itself marks the number, if it does), and
-  shows the card arriving in its slot from larger, as if from the viewer.
-  (A drawing from another side can give `bay.slide`, x and y in its own
-  units: the card then moves across the drawing by that much instead, and
-  should be written before the surface it goes in behind.) A camera
-  without `bay` gets a plain list of its slots.
+  `data-part="card"`, drawn end on in the slot it goes in. Step 3 shows the
+  drawing beside the camera, lights that slot, writes each slot's name
+  beside it (`slots[].tag` moves the name, x and y from the middle of the
+  slot: put it where the camera itself marks the number, if it does; a name
+  to the left ends there, one to the right starts there, and one straight
+  above or below, x 0, is centred on its slot), and shows the card arriving
+  in its slot from larger, as if from the viewer. A chamber that holds the
+  battery too is drawn as the manual's own drawing of the slots has it:
+  with the battery out if it hides a slot, its well drawn empty. (A drawing from another side can give
+  `bay.slide`, x and y in its own units: the card then moves across the
+  drawing by that much instead, and should be written before the surface it
+  goes in behind.) A camera without `bay` gets a plain list of its slots.
 - `power` is the power switch, which the last finger of step 4 works. With
   `lever` (the part a finger pushes: the tab of a collar round the
   shutter-release button) and `toward`, the finger swipes the lever to

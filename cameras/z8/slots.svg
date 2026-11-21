@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 119.5 164.5" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Z8: the memory card slots with their cover open, seen straight from the grip side, so that they lie
+       flat: the top of the camera is up, its back to the left, its front to the right. Two upright slits. The
+       CFexpress/XQD slot is the upper one, right at the front edge, with a half-round finger recess behind it.
+       The SD slot is the thinner, lower one, a little further towards the back of the camera, and reaches up
+       beside the lower end of the first. The opening is narrower in its lower part. The cover is hinged at the
+       front; it is drawn standing open there, seen on edge. After Reference Guide p. 83 (the open slots,
+       called 1 and 2 there) and p. 85. -->
+  <!-- the opening: its back edge runs forward below the upper third -->
+  <path class="glass" d="M2 14Q2 8 8 8L102.5 8Q108.5 8 108.5 14L108.5 150.5Q108.5 156.5 102.5 156.5L35 156.5Q29 156.5 29 150.5L29 131Q29 113 21 96.9L10 75.1Q2 59 2 41Z"/>
+  <!-- the cover, standing open at the front, seen on edge -->
+  <rect class="body" x="108.5" y="2" width="9" height="160.5" rx="3"/>
+  <!-- the two catches of the cover -->
+  <rect class="thin" x="21.5" y="18.5" width="9" height="12" rx="1.2"/>
+  <rect class="thin" x="51.5" y="132.5" width="19.5" height="19.5" rx="1.8"/>
+  <rect class="thin" x="56.9" y="137.6" width="8.7" height="9.3" rx="0.9"/>
+  <!-- the finger recess of the CFexpress slot, on its back side -->
+  <path class="body" d="M93.5 29.9A22.5 22.5 0 0 0 93.5 74.9Z"/>
+  <!-- the CFexpress/XQD slot, the upper slit; the SD slot, the lower and thinner one, further back. Both
+       are drawn hollow, as empty slots: the app fills the one the card goes in. -->
+  <rect data-part="slot-cfb" x="93.5" y="11" width="11.4" height="88.8" rx="5.7"/>
+  <rect data-part="slot-sd" x="75.8" y="74.9" width="6.3" height="72" rx="3.2"/>
+  <!-- the card, seen end on, in the CFexpress slot -->
+  <rect data-part="card" x="92" y="9.5" width="14.4" height="91.8" rx="1.8"/>
+</svg>

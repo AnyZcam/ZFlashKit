@@ -9,11 +9,12 @@
   "card": {
     "kind": "cfb",
     "slots": [
-      { "label": "", "kind": "cfb" },
-      { "label": "", "kind": "sd" }
+      { "label": "", "kind": "cfb", "part": "slot-cfb", "tag": [-36, -6] },
+      { "label": "", "kind": "sd", "part": "slot-sd", "tag": [-8, 6] }
     ],
     "use": 0,
-    "door": { "view": "back", "part": "card-door", "from": "right" }
+    "door": { "view": "back", "part": "card-door", "from": "right" },
+    "bay": { "view": "slots" }
   },
   "battery": {
     "name": "EN-EL15c",

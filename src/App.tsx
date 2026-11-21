@@ -42,9 +42,10 @@ export function App({ backend }: { backend: Backend }) {
   const running = job.phase === "run";
   const op = job.phase !== "idle" ? (job.op as Op) : picked;
   const inSetup = !ever && !restarting;
-  // The camera names itself once it has connected; setup goes by the model
-  // the user chose.
-  const model = (inSetup && !connected ? backend.chosenModel : camera.model) || camera.model || backend.chosenModel || info.models[0] || "";
+  // Setup goes by the model the user chose, from its first step to its
+  // last, whatever camera is on the cable meanwhile; once setup is done,
+  // the camera names itself.
+  const model = (inSetup ? backend.chosenModel : camera.model) || camera.model || backend.chosenModel || info.models[0] || "";
   const hasModel = !!(camera.model || backend.chosenModel);
   // The model as Nikon writes it, for whatever shows it.
   const modelShown = modelName(model);
@@ -163,8 +164,20 @@ export function App({ backend }: { backend: Backend }) {
   const firmware = t.fwVer(camera.firmware);
   const words = op ? opWords(op) : null;
   const title = page === "log" ? t.log() : page === "set" ? t.settings() : onOp && words ? words.label : hasModel ? modelShown : t.camera();
+  // During setup the header names the camera the user chose and no
+  // firmware: choosing a model does not tell which firmware it runs.
   const subtitle =
-    page === "set" ? "" : connected ? (onOv ? firmware : modelShown + " · " + firmware) : restarting ? t.restarting() : gone ? t.goneTitle() : "";
+    page === "set" || inSetup
+      ? ""
+      : connected
+        ? onOv
+          ? firmware
+          : modelShown + " · " + firmware
+        : restarting
+          ? t.restarting()
+          : gone
+            ? t.goneTitle()
+            : "";
 
   const nav = (o: Op) => ({ "aria-pressed": onOp && op === o, disabled: opOff(o), onClick: () => pickOp(o) });
 

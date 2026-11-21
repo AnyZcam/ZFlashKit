@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 94" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- ZR: the battery chamber with its cover open and no battery in it, seen straight from below, so that the
+       card slots lie flat: the back of the camera (the monitor) is up, its front (the lens) down, the grip end
+       to the right. The CFexpress/XQD slot is the long slit along the back wall. The microSD slot is the
+       short, thin slit on a small block just in front of its inner end. At the grip end of the long slit is
+       the battery latch. The battery goes in front of the slots, where the well is drawn. The cover is hinged
+       on the left, towards the tripod socket, and stands open there. After Reference Guide p. 88 (the open
+       chamber, the slots called 1 and 2 there), p. 89 and p. 52. -->
+  <!-- the opening -->
+  <rect class="glass" x="14" y="2" width="132" height="90" rx="12"/>
+  <!-- the cover, standing open on the tripod side, seen on edge -->
+  <rect class="body" x="2" y="2" width="9" height="90" rx="3"/>
+  <!-- the well the battery goes in -->
+  <rect class="thin" x="16.4" y="29" width="120" height="60.9" rx="9"/>
+  <!-- the block of the microSD slot, and the battery latch -->
+  <rect class="body" x="41" y="19.1" width="37.8" height="9.9" rx="1.8"/>
+  <rect class="body" x="131" y="18.5" width="13.5" height="16.5" rx="2.4"/>
+  <!-- the CFexpress/XQD slot, the long slit; the microSD slot, the short one in front of it. Both are
+       drawn hollow, as empty slots: the app fills the one the card goes in. -->
+  <rect data-part="slot-cfb" x="43.4" y="6.2" width="88.8" height="11.4" rx="5.7"/>
+  <rect data-part="slot-microsd" x="43.4" y="22.1" width="33" height="3.9" rx="2"/>
+  <!-- the card, seen end on, in the CFexpress slot -->
+  <rect data-part="card" x="41.9" y="4.7" width="91.8" height="14.4" rx="1.8"/>
+</svg>

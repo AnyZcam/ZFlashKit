@@ -73,7 +73,9 @@ type Slot struct {
 	Kind string `json:"kind"`
 	// Part is the slot in the drawing of the slots (Card.Bay).
 	Part string `json:"part,omitempty"`
-	// Tag moves the name of the slot in that drawing.
+	// Tag moves the name of the slot in that drawing: a name to the left of
+	// the slot ends there, one to the right starts there, and one straight
+	// above or below it (x 0) is centred on it.
 	Tag *Offset `json:"tag,omitempty"`
 }
 

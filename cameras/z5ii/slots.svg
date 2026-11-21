@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 115 181" fill="none" stroke="#1d1d1f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Z5II: the two SD card slots with their cover open, seen straight from the grip side, so that they lie
+       flat: the top of the camera is up, its back to the left, its front to the right. Two upright slits: Slot
+       1 is the upper one, Slot 2 the lower one, which sits a little further towards the back of the camera and
+       reaches up beside the lower end of Slot 1. The camera marks 1 behind the upper slit and 2 on the tab in
+       front of the lower one. The cover is hinged at the front and stands open there. After Reference Guide p.
+       92 and p. 95 (the open slots). -->
+  <!-- the opening -->
+  <rect class="glass" x="2" y="8" width="102" height="165" rx="6.6"/>
+  <!-- the cover, standing open at the front, seen on edge -->
+  <rect class="body" x="104" y="2" width="9" height="177" rx="3"/>
+  <!-- the two catches of the cover, on the ledge at the back -->
+  <rect class="thin" x="14.6" y="32" width="6" height="9" rx="1.2"/>
+  <rect class="thin" x="35.9" y="155" width="6" height="9" rx="1.2"/>
+  <!-- the tab in front of Slot 2, on which the camera marks 2, and the boss on it -->
+  <rect class="body" x="66.8" y="105.2" width="19.8" height="64.8" rx="2.4"/>
+  <circle class="thin" cx="80.6" cy="143" r="3.3"/>
+  <!-- Slot 1, the upper slit; Slot 2, the lower one, further back. Both are drawn hollow, as empty slots:
+       the app fills the one the card goes in. -->
+  <rect data-part="slot-1" x="68" y="30.8" width="6.3" height="72" rx="3.2"/>
+  <rect data-part="slot-2" x="56" y="84.8" width="6.3" height="72" rx="3.2"/>
+  <!-- the card, seen end on, in Slot 2 -->
+  <rect data-part="card" x="54.5" y="83.3" width="9.3" height="75" rx="1.8"/>
+</svg>

@@ -79,6 +79,8 @@ function spot(at: Placed, part: Part): Spot {
 /** A part of a view that turns as the figure tells its story: which, and the animation that turns it. */
 interface Turning {
   part: string;
+  /** The degrees it turns by: where it rests in a drawing that is held still. */
+  turn: number;
   animation: string;
 }
 
@@ -114,7 +116,7 @@ function CameraView({ at, hot = [], power, resting, turning = [], className, sty
         return (
           p && (
             <g key={t.part} transform={`translate(${p.cx} ${p.cy})`}>
-              <g style={{ animation: t.animation }}>
+              <g style={{ transform: `rotate(${t.turn}deg)`, animation: t.animation }}>
                 <g transform={`translate(${-p.cx} ${-p.cy})`} dangerouslySetInnerHTML={{ __html: p.markup }} />
               </g>
             </g>
@@ -271,7 +273,7 @@ export function SlotFigure({ label, camera }: { label: string; camera: CameraMod
               key={i}
               x={s.x + dx}
               y={s.y + dy}
-              textAnchor={dx < 0 ? "end" : "start"}
+              textAnchor={dx < 0 ? "end" : dx > 0 ? "start" : "middle"}
               fill={i === use ? "var(--acc)" : "var(--ink)"}
               stroke="none"
               fontSize={12}
@@ -326,7 +328,7 @@ export function BatteryFigure({ label, full, camera }: { label: string; full: st
   const { door } = camera.battery;
   const view = camera.views[door.view]!;
   // The camera leaves room for the battery on the side it goes in from.
-  const room = 74;
+  const room = 84;
   const box = {
     down: [30, 6, 300, 224 - room],
     up: [30, 6 + room, 300, 224 - room],
@@ -606,12 +608,13 @@ export function ChordFigure({ label, camera, lamp, side }: ChordProps) {
     const right = own.x > anchor.x;
     const middle = anchor.x + (anchor.view.width * k) / 2;
     const ownMiddle = own.x + (own.view.width * k) / 2;
-    if (right ? place.x >= middle : place.x <= middle) {
+    const neighbours = Math.abs(names.indexOf(e.view) - names.indexOf(e.at.view)) === 1;
+    if (neighbours && (right ? place.x >= middle : place.x <= middle)) {
       const edge = right ? own.x : own.x + own.view.width * k;
       return { place, d: `M${place.x} ${place.y}L${edge} ${own.y + (own.view.height * k) / 2}`, reach: place.y };
     }
     const over = place.y < anchor.y + (anchor.view.height * k) / 2;
-    const level = over ? Math.min(anchor.y, own.y) - 9 : Math.max(foot(anchor), foot(own)) + 9;
+    const level = over ? Math.min(anchor.y, own.y) - 9 : Math.max(foot(anchor), foot(own), views.length > 1 ? captions + 1 : 0) + 9;
     return { place, d: `M${place.x} ${place.y}V${level}H${ownMiddle}V${over ? own.y : foot(own)}`, reach: level };
   });
 
@@ -746,7 +749,7 @@ export function ChordFigure({ label, camera, lamp, side }: ChordProps) {
     }),
     ...firsts.flatMap((f) => [f.s.y + f.dy - 10, f.s.y + f.dy + 10, ...(f.finger ? [tip(f.s.y, f.finger, f.reach)] : [])]),
     power.y + onY - 10,
-    ...(held ? [tip(lever.y, thumb, 50)] : []),
+    ...(held ? [tip(lever.y, thumb, reach(powerAt, lever, thumb))] : []),
     ...joins.map((j) => j.reach),
     foot(placed[camera.lamp.view]!) + 16 + (camera.lamp.tag?.[1] ?? 0) + 4,
     ...(views.length > 1 ? [captions + 4] : []),
@@ -764,8 +767,8 @@ export function ChordFigure({ label, camera, lamp, side }: ChordProps) {
           power={camera.power.view === view.name && !(collar && held) ? camera.power.part : undefined}
           resting={!held}
           turning={[
-            ...firsts.flatMap((f, i) => (f.turns && f.view === view.name ? [{ part: f.moves!, animation: play("r" + i) }] : [])),
-            ...(collar && held && camera.power.view === view.name ? [{ part: camera.power.moves!, animation: play("w") }] : []),
+            ...firsts.flatMap((f, i) => (f.turns && f.view === view.name ? [{ part: f.moves!, turn: f.turn ?? 0, animation: play("r" + i) }] : [])),
+            ...(collar && held && camera.power.view === view.name ? [{ part: camera.power.moves!, turn: camera.power.turn ?? 0, animation: play("w") }] : []),
           ]}
         />
       ))}
@@ -823,8 +826,13 @@ export function ChordFigure({ label, camera, lamp, side }: ChordProps) {
         (f, i) =>
           f.finger && (
             <g key={i} className="finger" style={{ animation: play("p" + i) }}>
-              {/* It stops short of what it pushes, so that the lit control shows beyond its tip. */}
-              <Finger x={f.s.x + STEP[f.finger][0] * 9} y={f.s.y + STEP[f.finger][1] * 9} from={f.finger} reach={f.reach} />
+              {/* It stops at the outer end of what it pushes, so that the lit control shows beyond its tip. */}
+              <Finger
+                x={f.s.x + STEP[f.finger][0] * ((f.s.right - f.s.left) / 2 + 4)}
+                y={f.s.y + STEP[f.finger][1] * ((f.s.bottom - f.s.top) / 2 + 4)}
+                from={f.finger}
+                reach={f.reach}
+              />
             </g>
           ),
       )}
@@ -836,8 +844,8 @@ export function ChordFigure({ label, camera, lamp, side }: ChordProps) {
       {held && (
         <g className="finger" style={{ animation: play("s") }}>
           <Finger
-            x={lever.x + (camera.power.lever ? STEP[thumb][0] * 9 : 0)}
-            y={lever.y + (camera.power.lever ? STEP[thumb][1] * 9 : 0)}
+            x={lever.x + (camera.power.lever ? STEP[thumb][0] * ((lever.right - lever.left) / 2 + 4) : 0)}
+            y={lever.y + (camera.power.lever ? STEP[thumb][1] * ((lever.bottom - lever.top) / 2 + 4) : 0)}
             from={thumb}
             reach={reach(powerAt, lever, thumb)}
           />
@@ -888,7 +896,8 @@ export function UsbFigure({ label, camera, found }: { label: string; camera: Cam
   const s = spot(at, partOf(camera, camera.usb));
   const plug = right ? s.right : s.left - 10;
   const from = right ? plug + 10 : plug;
-  const to = right ? 308 : 132;
+  // The cable ends under the computer, which is drawn over it: the plug moves, and its end there is not seen to.
+  const to = right ? 322 : 118;
   const bend = right ? 22 : -22;
   return (
     <Figure label={label} width={440} height={190} maxWidth={480}>
