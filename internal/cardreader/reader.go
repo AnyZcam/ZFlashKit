@@ -1,622 +1,98 @@
 // Package cardreader is the memory card in a card reader of this
-// computer: the real backend.CardReader, on macOS and Windows.
+// computer: the real backend.CardReader.
 //
-// It only ever acts on removable media, never on a disk that is fixed in
-// its enclosure, and it writes two things: one file to the card's file
-// system, and, when the user asks for it, the card's partition tables
-// (see package partition). Each system's part is in reader_<os>.go; this
-// file is what they share.
+// The work is done by the module cardtool, which is kept in a repository
+// of its own, beside this one, and has a command to try it with. This
+// package only puts what cardtool says into the app's own words.
 package cardreader
 
 import (
 	"context"
-	"encoding/binary"
 	"errors"
 	"fmt"
-	"io"
-	"os"
-	"path/filepath"
-	"strings"
-	"sync"
-	"time"
+
+	"cardtool/cardreader"
 
 	"zpatcher/internal/backend"
-	"zpatcher/internal/partition"
 )
-
-// DeviceEnv names a disk for the reader to take as the card, whatever it
-// is: "disk7" on macOS, a disk number on Windows. It is for development,
-// to try the reader on a disk image, and bypasses the checks that keep
-// the reader to removable media.
-const DeviceEnv = "ZPATCHER_CARD_DEVICE"
-
-// pollEvery is how often the reader looks for a card while it is watched.
-const pollEvery = 1500 * time.Millisecond
-
-// ErrUnsupported is what the reader returns on systems it has no part for.
-var ErrUnsupported = errors.New("card readers are not supported on this system")
-
-var (
-	// errNoCard is what the reader's methods return without a card.
-	errNoCard = errors.New("no card in the reader")
-	// errWriteProtected is a card whose write-protect switch is on.
-	errWriteProtected = errors.New("the card is write-protected")
-	// errSectorSize is a card with sectors of another size than 512
-	// bytes, which no such card has been tried with yet.
-	errSectorSize = errors.New("cards with sectors of other than 512 bytes are not supported yet")
-	// errNotFirst is a card with an MBR whose FAT32 or exFAT partition is
-	// not its first: the camera's boot loader reads the first entry alone.
-	errNotFirst error = &partition.NoDataPartitionError{Why: "its FAT32 or exFAT partition is not the first of its MBR"}
-)
-
-// leftoverGPT is what a system's part says of a card with an MBR of its
-// own and what is left of a GPT behind it, where it can see that. The card
-// is used as every card with an MBR: the app writes no table of theirs.
-const leftoverGPT = "the card has an MBR, and what is left of a GPT behind it: the camera starts from it, and may call it damaged until it is formatted anew"
-
-// unusable returns the error of a card its owner has to format as a
-// *backend.FormatError: what package partition, or a system's part, says
-// of what the card holds. The errors of reading a card are returned as
-// they are.
-func unusable(err error) error {
-	var format *backend.FormatError
-	if err == nil || errors.As(err, &format) {
-		return err
-	}
-	for _, kind := range []error{
-		partition.ErrNoPartitionTable, partition.ErrNoGPT, partition.ErrNoDataPartition,
-		partition.ErrLayout, partition.ErrHybrid, partition.ErrInconsistent, partition.ErrBootSector,
-	} {
-		if !errors.Is(err, kind) {
-			continue
-		}
-		format = &backend.FormatError{Err: err}
-		var none *partition.NoDataPartitionError
-		if errors.As(err, &none) {
-			names := make([]string, len(none.Found))
-			for i, fs := range none.Found {
-				names[i] = string(fs)
-			}
-			format.Found = strings.Join(names, ", ")
-		}
-		return format
-	}
-	return err
-}
-
-// disk is a memory card as the system lists it.
-type disk struct {
-	// id is the system's name for it: "disk4" on macOS, "3" on Windows.
-	id string
-	// name is what the reader, or the card, calls itself.
-	name string
-	// size is in bytes, and blockSize the size of its sectors.
-	size      uint64
-	blockSize int
-	kind      backend.CardKind
-	// readOnly is whether the card's write-protect switch is on.
-	readOnly bool
-}
-
-func (d disk) String() string {
-	return fmt.Sprintf("%s (%s, %s)", d.id, d.name, formatSize(d.size))
-}
-
-// same reports whether two listings are of one card, as far as a listing
-// tells: what the card holds is checked again before it is written.
-func (d disk) same(o disk) bool { return d.id == o.id && d.size == o.size }
-
-// cardInfo is what the reader found on a card.
-type cardInfo struct {
-	table backend.PartitionTable
-	// volume is the system's name for the partition the camera reads:
-	// "disk4s1" on macOS, the volume's own name on Windows. It may
-	// change when the card's partition table does.
-	volume string
-	// partitionID is the GUID of that partition in the GPT, or "" on a
-	// card with an MBR.
-	partitionID string
-	// volumeID tells that file system from any other: it stays the same
-	// whatever the app does to the card's partition table.
-	volumeID string
-}
-
-// system is a system's part of the reader.
-type system interface {
-	// candidates lists the memory cards in the readers of this computer.
-	candidates(ctx context.Context) ([]disk, error)
-	// inspect tells the partition table of a card and the partition the
-	// camera reads, without writing anything. For a card the camera
-	// cannot use it fails with one of package partition's errors.
-	inspect(ctx context.Context, d disk) (cardInfo, error)
-	// addMBR turns a card with a GPT into one with an MBR. keep is
-	// called with the sectors it replaces, as they are, before it does.
-	addMBR(ctx context.Context, d disk, info cardInfo, keep func([]partition.Region) error) error
-	// mountPoint returns the root directory of the card's file system,
-	// mounting it if it is not.
-	mountPoint(ctx context.Context, d disk, info cardInfo) (string, error)
-	// unmount makes the card safe to remove, and leaves it listed.
-	unmount(ctx context.Context, d disk, info cardInfo) error
-	// idle is called when a watch of the reader ends: what the system's
-	// part holds of a card for as long as it is watched, it lets go.
-	idle()
-}
 
 // Reader is the memory card in a card reader of this computer.
 type Reader struct {
-	sys system
-	// dir is where the reader keeps the sectors it replaced.
-	dir string
-	// log is told what the reader does to which disk.
-	log func(message string)
-
-	mu   sync.Mutex
-	card *disk    // the card in the reader, nil without one
-	info cardInfo // what PartitionTable found on it
-	// bystanders are the disks that were listed while another was the
-	// card: they are not taken for the card in its place.
-	bystanders map[string]bool
-	// several is whether the reader said that it cannot tell which of
-	// several disks is the card.
-	several bool
+	r *cardreader.Reader
 }
 
 // New returns the reader of this system. dir is a directory of the app's
 // own, where the reader keeps a copy of the sectors it replaces. log,
 // which may be nil, is told what the reader does.
 func New(dir string, log func(message string)) *Reader {
-	if log == nil {
-		log = func(string) {}
-	}
-	return &Reader{sys: newSystem(log), dir: dir, log: log}
+	return &Reader{r: cardreader.New(dir, log)}
 }
 
 // Supported reports whether this system has a card reader part.
-func Supported() bool { return supported }
+func Supported() bool { return cardreader.Supported() }
+
+// RunHelper does what the app was started for when the reader started it
+// again, as an administrator, to add an MBR to a card on Windows, and
+// reports true with the exit code; it reports false for the app started
+// as itself.
+func RunHelper(args []string) (code int, ran bool) { return cardreader.RunHelper(args) }
 
 // Describe names the card in the reader, with its size, or returns "".
-func (r *Reader) Describe() string {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	if r.card == nil {
-		return ""
-	}
-	return r.card.name + " · " + formatSize(r.card.size)
-}
+func (r *Reader) Describe() string { return r.r.Describe() }
 
-// Watch follows the card reader until ctx is done.
-func (r *Reader) Watch(ctx context.Context, fn func(present bool, kind backend.CardKind)) {
-	if r.sys == nil {
-		fn(false, backend.CardUnknown)
-		return
-	}
-	go func() {
-		defer r.sys.idle()
-		var failed string
-		first := true
-		for {
-			cards, err := r.sys.candidates(ctx)
-			if ctx.Err() != nil {
-				return
-			}
-			if err != nil {
-				// Said once, not every time the reader looks.
-				if failed != err.Error() {
-					failed = err.Error()
-					r.log("card reader: " + failed)
-				}
-			} else {
-				failed = ""
-			}
-			// A listing that failed says nothing of the card: only
-			// the first of a watch, which has to say how things are,
-			// takes it for no card.
-			if err == nil || first {
-				r.update(cards, first, fn)
-				first = false
-			}
-			select {
-			case <-ctx.Done():
-				return
-			case <-time.After(pollEvery):
-			}
-		}
-	}()
-}
-
-// update takes a listing of the cards, and tells fn what changed, or, for
-// the first listing of a watch, how things are.
-//
-// The card in the reader stays the card while it is listed. Another disk
-// becomes the card only when it is the one disk listed: of several the
-// reader takes none, and a disk that was there beside the card is not
-// taken in its place when the card leaves.
-func (r *Reader) update(cards []disk, first bool, fn func(bool, backend.CardKind)) {
-	key := func(d disk) string { return d.id + "/" + fmt.Sprint(d.size) }
-
-	r.mu.Lock()
-	if first {
-		r.bystanders = nil
-	}
-	was := r.card
-	var now *disk
-	if was != nil {
-		for i := range cards {
-			if cards[i].same(*was) {
-				now = was
-				break
-			}
-		}
-	}
-	gone := was != nil && now == nil
-	if now == nil && len(cards) == 1 && !r.bystanders[key(cards[0])] {
-		now = &cards[0]
-	}
-	several := now == nil && len(cards) > 1
-	said := r.several
-	r.several = several
-
-	// Who stands by, for the next listing: the disks beside the card, and
-	// those that stood by already and are still there.
-	bystanders := map[string]bool{}
-	for _, c := range cards {
-		if (now != nil && !c.same(*now)) || r.bystanders[key(c)] {
-			bystanders[key(c)] = true
-		}
-	}
-	r.bystanders = bystanders
-	if now != was {
-		r.card, r.info = now, cardInfo{}
-	}
-	r.mu.Unlock()
-
-	if gone {
-		r.log("card reader: " + was.id + " is gone")
-		fn(false, was.kind)
-	}
-	if several && !said {
-		names := make([]string, len(cards))
-		for i, c := range cards {
-			names[i] = c.String()
-		}
-		r.log("card reader: more than one disk could be the card: " + strings.Join(names, ", ") + ". Leave only the card in.")
-	}
-	switch {
-	// A watch that starts is told the card that is there already, also
-	// the one an earlier watch saw come.
-	case now != nil && (now != was || first):
-		r.log("card reader: using " + now.String())
-		fn(true, now.kind)
-	case now == nil && first && !gone:
-		fn(false, backend.CardUnknown)
-	}
-}
-
-// current returns the card in the reader.
-func (r *Reader) current() (disk, cardInfo, error) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	if r.card == nil {
-		return disk{}, cardInfo{}, errNoCard
-	}
-	return *r.card, r.info, nil
-}
-
-// remember keeps what was read of a card, if it still is the card.
-func (r *Reader) remember(d disk, info cardInfo) {
-	r.mu.Lock()
-	if r.card != nil && r.card.same(d) {
-		r.info = info
-	}
-	r.mu.Unlock()
-}
-
-// PartitionTable reads which partition table the card has.
-func (r *Reader) PartitionTable(ctx context.Context) (backend.PartitionTable, error) {
-	d, _, err := r.current()
-	if err != nil {
-		return "", err
-	}
-	if d.readOnly {
-		return "", errWriteProtected
-	}
-	info, err := r.sys.inspect(ctx, d)
-	if err != nil {
-		return "", unusable(err)
-	}
-	r.remember(d, info)
-	return info.table, nil
-}
-
-// checked returns the card in the reader, read again: the card that was
-// read before, by its file system, or partition.ErrChanged.
-func (r *Reader) checked(ctx context.Context) (disk, cardInfo, error) {
-	d, info, err := r.current()
-	if err != nil {
-		return d, info, err
-	}
-	if info.volume == "" {
-		return d, info, errors.New("the card's partition table was not read")
-	}
-	now, err := r.sys.inspect(ctx, d)
-	if err != nil {
-		return d, info, err
-	}
-	if now.volumeID == "" || now.volumeID != info.volumeID {
-		return d, info, partition.ErrChanged
-	}
-	r.remember(d, now)
-	return d, now, nil
-}
-
-// AddMBR turns a card that has a GPT only into one with an MBR.
-func (r *Reader) AddMBR(ctx context.Context) error {
-	d, info, err := r.checked(ctx)
-	if err != nil {
-		return err
-	}
-	if info.table == backend.TableMBR {
-		return nil
-	}
-	r.log("card reader: adding an MBR to " + d.String())
-	if err := r.sys.addMBR(ctx, d, info, func(regions []partition.Region) error { return r.keep(d, regions) }); err != nil {
-		// What only the card's own sectors tell, which some systems let
-		// the app read only now: a card for its owner to format.
-		return unusable(err)
-	}
-	// The card is read again: the system reads the new table, and names
-	// the card's volume anew, in its own time.
-	var after cardInfo
-	deadline := time.Now().Add(20 * time.Second)
-	for {
-		after, err = r.sys.inspect(ctx, d)
-		if err == nil && after.table == backend.TableMBR && after.volumeID == info.volumeID {
-			break
-		}
-		if ctx.Err() != nil {
-			return ctx.Err()
-		}
-		if time.Now().After(deadline) {
-			switch {
-			case err == nil && after.table == backend.TableMBR:
-				// An MBR, but not the file system that was there.
-				err = partition.ErrChanged
-			case err == nil:
-				err = errors.New("the system still takes it for a GPT card")
-			}
-			return fmt.Errorf("the card after adding the MBR: %w", err)
-		}
-		select {
-		case <-ctx.Done():
-			return ctx.Err()
-		case <-time.After(500 * time.Millisecond):
-		}
-	}
-	r.remember(d, after)
-	return nil
-}
-
-// keep saves the sectors of a card that are about to be replaced, as they
-// are, in the reader's directory: a line that says what the file is, then
-// for each run of sectors its first sector and its length in bytes, both
-// as 8 bytes little-endian, and the bytes themselves.
-func (r *Reader) keep(d disk, regions []partition.Region) error {
-	dir := filepath.Join(r.dir, "replaced-sectors")
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return err
-	}
-	data := []byte(fmt.Sprintf("Zpatcher: sectors of %d bytes replaced on a card of %d bytes\n", d.blockSize, d.size))
-	for _, region := range regions {
-		data = binary.LittleEndian.AppendUint64(data, region.LBA)
-		data = binary.LittleEndian.AppendUint64(data, uint64(len(region.Data)))
-		data = append(data, region.Data...)
-	}
-	name := fmt.Sprintf("%s-%s-%d-bytes.bin", time.Now().Format("20060102-150405"), safeName(d.id), d.size)
-	path := filepath.Join(dir, name)
-	if err := os.WriteFile(path, data, 0o644); err != nil {
-		return err
-	}
-	r.log("card reader: the card's partition tables, as they were, are kept in " + path)
-	return nil
-}
-
-// CopyOS copies the ZpatcherOS image at path to the card's file system.
-func (r *Reader) CopyOS(ctx context.Context, path string, progress func(percent int)) error {
-	d, info, err := r.checked(ctx)
-	if err != nil {
-		return err
-	}
-	if info.table != backend.TableMBR {
-		return errors.New("the card has no MBR")
-	}
-	dir, err := r.sys.mountPoint(ctx, d, info)
-	if err != nil {
-		return err
-	}
-	// The root of a volume ends with its separator, and is not a path
-	// to clean: on Windows it may be the volume's own name.
-	dst := strings.TrimSuffix(dir, string(os.PathSeparator)) + string(os.PathSeparator) + filepath.Base(path)
-	r.log("card reader: copying to " + dst)
-	return copyFile(ctx, path, dst, progress)
-}
-
-// Unmount makes the card safe to remove.
-func (r *Reader) Unmount(ctx context.Context) error {
-	d, info, err := r.checked(ctx)
-	if err != nil {
-		return err
-	}
-	return r.sys.unmount(ctx, d, info)
-}
-
-// copyFile copies src to dst and makes it reach the disk, telling how far
-// it is. It writes beside dst and puts the file in its place once it is
-// whole, so that what is in the way at dst, a link as well, is replaced
-// and never written through; and it leaves nothing behind when it fails.
-func copyFile(ctx context.Context, src, dst string, progress func(percent int)) (err error) {
-	in, err := os.Open(src)
-	if err != nil {
-		return err
-	}
-	defer in.Close()
-	stat, err := in.Stat()
-	if err != nil {
-		return err
-	}
-	if !stat.Mode().IsRegular() {
-		return fmt.Errorf("%s is not a file", src)
-	}
-	if there, err := os.Lstat(dst); err == nil {
-		if there.IsDir() {
-			return fmt.Errorf("%s is a folder", dst)
-		}
-		if os.SameFile(stat, there) {
-			// The file the user chose lies on the card already,
-			// where it is to be: writing it would empty it.
-			progress(100)
-			return nil
-		}
-	}
-
-	tmp := dst + ".zpatcher-copy"
-	os.Remove(tmp) // what a copy that was cut short left
-	tidy(tmp)
-	out, err := os.OpenFile(tmp, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
-	if err != nil {
-		return err
-	}
-	closed := false
-	defer func() {
-		if !closed {
-			out.Close()
-		}
-		if err != nil {
-			os.Remove(tmp)
-			tidy(tmp)
-		}
-	}()
-
-	total, done, last := stat.Size(), int64(0), -1
-	report := func() {
-		percent := 100
-		if total > 0 {
-			percent = int(done * 100 / total)
-		}
-		// 100 is said once the file is in its place on the card.
-		if percent > 99 {
-			percent = 99
-		}
-		if percent != last {
-			last = percent
-			progress(percent)
-		}
-	}
-	report()
-	buf := make([]byte, 1<<20)
-	for {
-		if err := ctx.Err(); err != nil {
-			return err
-		}
-		n, rerr := in.Read(buf)
-		if n > 0 {
-			if _, werr := out.Write(buf[:n]); werr != nil {
-				return werr
-			}
-			done += int64(n)
-			report()
-		}
-		if rerr == io.EOF {
-			break
-		}
-		if rerr != nil {
-			return rerr
-		}
-	}
-	if done != total {
-		return io.ErrUnexpectedEOF
-	}
-	if err := syncFile(out); err != nil {
-		return err
-	}
-	closed = true
-	if err := out.Close(); err != nil {
-		return err
-	}
-	if err := os.Rename(tmp, dst); err != nil {
-		return err
-	}
-	tidy(dst)
-	progress(100)
-	return nil
-}
-
-// kindOf tells an SD card from a CFexpress one by what its reader calls
-// itself, as far as it says.
-func kindOf(names ...string) backend.CardKind {
-	name := " " + strings.ToLower(strings.Join(names, " ")) + " "
-	for _, mark := range []string{"cfexpress", "cfx", "xqd", "cfast"} {
-		if strings.Contains(name, mark) {
-			return backend.CardCFexpressB
-		}
-	}
-	for _, mark := range []string{"secure digital", "sdxc", "sdhc", "sduc", "microsd", "micro sd", "mmc", " sd ", " sd/", "/sd ", "-sd ", "sd card", "sd reader", "sd-card", "uhs-"} {
-		if strings.Contains(name, mark) {
-			return backend.CardSD
-		}
+// kind is a card's kind in the app's words.
+func kind(k cardreader.Kind) backend.CardKind {
+	switch k {
+	case cardreader.KindSD:
+		return backend.CardSD
+	case cardreader.KindCFexpressB:
+		return backend.CardCFexpressB
 	}
 	return backend.CardUnknown
 }
 
-// namedCFexpress reports whether a reader calls itself a CFexpress or XQD
-// reader: the readers whose cards systems take for fixed disks.
-func namedCFexpress(names ...string) bool {
-	name := strings.ToLower(strings.Join(names, " "))
-	return strings.Contains(name, "cfexpress") || strings.Contains(name, "xqd")
-}
-
-// safeName keeps the letters and digits of a name, for a file name.
-func safeName(s string) string {
-	return strings.Map(func(r rune) rune {
-		if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' {
-			return r
-		}
-		return '-'
-	}, s)
-}
-
-// formatSize writes a size as cards are sold: 256.0 GB.
-func formatSize(bytes uint64) string {
+// failure is an error of the reader as the app knows them: a card to
+// format is a *backend.FormatError, and a user who declined is
+// backend.ErrCanceled.
+func failure(err error) error {
+	var format *cardreader.FormatError
 	switch {
-	case bytes >= 1e12:
-		return fmt.Sprintf("%.1f TB", float64(bytes)/1e12)
-	case bytes >= 1e9:
-		return fmt.Sprintf("%.1f GB", float64(bytes)/1e9)
-	case bytes >= 1e6:
-		return fmt.Sprintf("%.1f MB", float64(bytes)/1e6)
-	}
-	return fmt.Sprintf("%d bytes", bytes)
-}
-
-// fileDevice is a disk opened as a file, read and written by its sectors.
-type fileDevice struct {
-	f         *os.File
-	blockSize int
-	blocks    uint64
-	// sync makes what was written reach the disk; nil when writes go
-	// straight to it.
-	sync func() error
-}
-
-func (d fileDevice) ReadAt(p []byte, off int64) (int, error)  { return d.f.ReadAt(p, off) }
-func (d fileDevice) WriteAt(p []byte, off int64) (int, error) { return d.f.WriteAt(p, off) }
-func (d fileDevice) BlockSize() int                           { return d.blockSize }
-func (d fileDevice) Blocks() uint64                           { return d.blocks }
-func (d fileDevice) Sync() error {
-	if d.sync == nil {
+	case err == nil:
 		return nil
+	case errors.As(err, &format):
+		return &backend.FormatError{Found: format.Found, Err: err}
+	case errors.Is(err, cardreader.ErrCanceled):
+		return fmt.Errorf("%w (%w)", backend.ErrCanceled, err)
 	}
-	return d.sync()
+	return err
 }
 
-var _ partition.Device = fileDevice{}
+// Watch follows the card reader until ctx is done.
+func (r *Reader) Watch(ctx context.Context, fn func(present bool, kind backend.CardKind)) {
+	r.r.Watch(ctx, func(present bool, k cardreader.Kind) { fn(present, kind(k)) })
+}
+
+// PartitionTable reads which partition table the card has.
+func (r *Reader) PartitionTable(ctx context.Context) (backend.PartitionTable, error) {
+	table, err := r.r.PartitionTable(ctx)
+	if err != nil {
+		return "", failure(err)
+	}
+	if table == cardreader.TableMBR {
+		return backend.TableMBR, nil
+	}
+	return backend.TableGPT, nil
+}
+
+// AddMBR turns a card that has a GPT only into one with an MBR.
+func (r *Reader) AddMBR(ctx context.Context) error { return failure(r.r.AddMBR(ctx)) }
+
+// CopyOS copies the ZpatcherOS image at path to the card's file system.
+func (r *Reader) CopyOS(ctx context.Context, path string, progress func(percent int)) error {
+	return failure(r.r.Copy(ctx, path, progress))
+}
+
+// Unmount makes the card safe to remove.
+func (r *Reader) Unmount(ctx context.Context) error { return failure(r.r.Unmount(ctx)) }
+
 var _ backend.CardReader = (*Reader)(nil)
