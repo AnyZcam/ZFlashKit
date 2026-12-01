@@ -1,6 +1,7 @@
 {
   "id": "ZF",
   "name": "Zf",
+  "chip": "EXPEED 7",
   "support": "verified",
   "sources": [
     "Zf Reference Guide (PDF Edition): p. 22 power switch, p. 34-38 parts of the camera, p. 82-83 battery and memory cards, p. 98 memory card access lamp, p. 380 names of the card slots, p. 851 USB connector, p. 853 battery, p. 854 dimensions",

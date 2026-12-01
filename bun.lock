@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "zpatcher",
+      "name": "zflashkit",
       "dependencies": {
         "mygo-runtime": "^0.10.0",
         "react": "^19.3.1",

@@ -1,12 +1,13 @@
 # Cameras
 
-Everything Zpatcher knows about a camera model lives here, one folder per
+Everything ZFlashKit knows about a camera model lives here, one folder per
 camera. Nothing about a model is written in the app's code: the Go side
 (package `cameras`) and the page (`src/cameras.ts`) both read these files.
 
 ```
 cameras/
   index.json        the folders, in the order setup offers the cameras
+                    ("order"), and those of the planned cameras ("planned")
   z8/
     camera.json     the facts: card, slot, battery, buttons, lamp, USB
     icon.svg        the small picture in "Choose Your Camera"
@@ -27,19 +28,45 @@ The gallery shows every camera in every drawing of setup. `?camera=Z8`
 shows one camera, `?still` holds the animations still, `?parts` outlines
 the parts of each view, `?lang=ja` changes the language.
 
+## Planned cameras
+
+"Choose Your Camera" groups the cameras by their image processor (`chip`),
+in the order the groups first appear in `index.json`. Under each processor
+it also shows the cameras ZFlashKit does not work with yet, greyed out, with
+a tip that says so: they are there to be seen and cannot be chosen. Such a
+camera is a folder with two files, listed under `"planned"` in
+`index.json`:
+
+```jsonc
+// z6ii/camera.json
+{
+  "id": "Z6II",
+  "name": "Z6II",
+  "chip": "EXPEED 6",
+  "support": "planned",
+  "sources": ["Z6II Reference Manual p. 1: the camera from the front, for the icon"]
+}
+```
+
+and its `icon.svg`, drawn as every icon is (see the end of this file).
+Nothing else of the app knows these cameras. To make one a camera setup
+offers, give its folder everything below and move it from `"planned"` to
+`"order"`.
+
 ## camera.json
 
 ```jsonc
 {
   "id": "Z8",              // what the camera calls itself over USB
   "name": "Z8",            // as Nikon writes it ("Zf" for the ID "ZF")
+  "chip": "EXPEED 7",      // its image processor: the group it is shown in
   "support": "verified",   // verified: started this way on a real camera
                            // unverified: read from the firmware, not tried
                            // unknown: the button combination is not known
   "sources": ["Z8 Reference Guide p. 36-41, 81-85", "SAPP-ENTRY-MATRIX.md"],
 
   "card": {
-    "kind": "cfb",         // the card ZpatcherOS boots from: cfb or sd
+    "kind": "cfb",         // the card ZFlashCore boots from: cfb or sd
     "slots": [             // the slots behind the cover, in the order they
                            // sit there (cfb, sd or microsd); label "" for
                            // a slot with no number; part: the slot in the
@@ -196,7 +223,7 @@ Parts every camera needs, wherever they are:
 | the buttons of `chord` | each as its own shape | step 4 fills them and brings a finger to each |
 | the controls of `prepare` | each as its own shape | step 4 fills them and draws an arrow beside each |
 | the power switch | the whole switch, and its lever as a part inside it | step 4 swipes a finger across the lever (or presses the switch) and lights it at "ON" |
-| the lamp | the lamp ZpatcherOS blinks (the memory card access lamp) | steps 4 and 5 blink it |
+| the lamp | the lamp ZFlashCore blinks (the memory card access lamp) | steps 4 and 5 blink it |
 | the USB connector | a strip on the edge the cable leaves from | step 6 plugs the cable in there |
 
 `icon.svg` is drawn on `viewBox="0 0 64 48"`: the front of the camera in

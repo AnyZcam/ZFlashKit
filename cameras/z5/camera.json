@@ -1,0 +1,10 @@
+{
+  "id": "Z5",
+  "name": "Z5",
+  "chip": "EXPEED 6",
+  "support": "planned",
+  "sources": [
+    "Z5 Reference Manual, PDF p. 43-44 (the camera body): the camera from the front, for the icon",
+    "The processor is as the manuals are filed (Nikon's manuals do not name it)"
+  ]
+}

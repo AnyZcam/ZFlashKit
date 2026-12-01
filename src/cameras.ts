@@ -73,7 +73,10 @@ export interface Power extends Ref {
 interface Facts {
   id: string;
   name: string;
-  support: "verified" | "unverified" | "unknown";
+  /** The camera's image processor, as Nikon names it: "EXPEED 7". Setup groups the cameras by it. */
+  chip: string;
+  /** "planned" is a camera with nothing of what follows: see PlannedCamera. */
+  support: "verified" | "unverified" | "unknown" | "planned";
   sources: string[];
   card: {
     kind: CardKind;
@@ -125,7 +128,18 @@ export interface CameraModel extends Facts {
   icon: string;
 }
 
-const index = import.meta.glob<{ order: string[] }>("../cameras/index.json", { eager: true, import: "default" });
+/**
+ * A camera ZFlashKit does not work with yet: its folder holds a name, a
+ * processor and an icon. Setup shows it greyed out and does not offer it.
+ */
+export interface PlannedCamera {
+  id: string;
+  name: string;
+  chip: string;
+  icon: string;
+}
+
+const index = import.meta.glob<{ order: string[]; planned?: string[] }>("../cameras/index.json", { eager: true, import: "default" });
 const facts = import.meta.glob<Facts>("../cameras/*/camera.json", { eager: true, import: "default" });
 const drawings = import.meta.glob<string>("../cameras/*/*.svg", { eager: true, query: "?raw", import: "default" });
 
@@ -224,6 +238,7 @@ function check(dir: string, f: Facts) {
   };
   text("id", f.id);
   text("name", f.name);
+  text("chip", f.chip);
   if (!["cfb", "sd"].includes(f.card?.kind)) fail("card.kind is not cfb or sd");
   const slots = f.card.slots;
   if (!Array.isArray(slots) || slots.length === 0 || slots.length > 3) fail("card.slots has to hold one to three slots");
@@ -331,7 +346,7 @@ function read(): CameraModel[] {
       // A folder that cannot be read is left out: the tests of the Go
       // package say what is wrong with it.
       problems.push(String(err instanceof Error ? err.message : err));
-      console.error("zpatcher: camera", dir, err);
+      console.error("zflashkit: camera", dir, err);
     }
   }
   return all;
@@ -339,6 +354,53 @@ function read(): CameraModel[] {
 
 /** The cameras, in the order setup offers them. */
 export const cameras: readonly CameraModel[] = read();
+
+function readPlanned(): PlannedCamera[] {
+  const all: PlannedCamera[] = [];
+  for (const dir of Object.values(index)[0]?.planned ?? []) {
+    const base = `../cameras/${dir}/`;
+    try {
+      const f = facts[base + "camera.json"];
+      const raw = drawings[base + "icon.svg"];
+      if (!f || !f.id || !f.name || !f.chip || f.support !== "planned") throw new Error(dir + " has no camera.json of a planned camera");
+      if (!raw) throw new Error(dir + " has no icon.svg");
+      all.push({ id: f.id, name: f.name, chip: f.chip, icon: inner(parse(base + "icon.svg", raw)) });
+    } catch (err) {
+      problems.push(String(err instanceof Error ? err.message : err));
+      console.error("zflashkit: camera", dir, err);
+    }
+  }
+  return all;
+}
+
+/** The cameras ZFlashKit does not work with yet, in the order setup shows them. */
+export const planned: readonly PlannedCamera[] = readPlanned();
+
+/** The cameras of one processor: those setup offers, and those that are planned. */
+export interface ChipGroup {
+  chip: string;
+  offered: CameraModel[];
+  planned: PlannedCamera[];
+}
+
+/**
+ * The cameras by processor, the newest first as the folders list them:
+ * `offered` are the IDs setup offers, in its order.
+ */
+export function byChip(offered: readonly string[]): ChipGroup[] {
+  const groups: ChipGroup[] = [];
+  const group = (chip: string) => {
+    let g = groups.find((g) => g.chip === chip);
+    if (!g) groups.push((g = { chip, offered: [], planned: [] }));
+    return g;
+  };
+  for (const id of offered) {
+    const c = cameraOf(id);
+    if (c) group(c.chip).offered.push(c);
+  }
+  for (const p of planned) group(p.chip).planned.push(p);
+  return groups;
+}
 
 /** The camera with an ID, as the Go side and the camera itself name it. */
 export function cameraOf(id: string): CameraModel | undefined {

@@ -132,7 +132,7 @@ function CameraView({ at, hot = [], power, resting, turning = [], className, sty
 }
 
 /** The icon of a camera model, for the list setup starts with. */
-export function ModelIcon({ camera }: { camera: CameraModel }) {
+export function ModelIcon({ camera }: { camera: { icon: string } }) {
   return (
     <svg
       aria-hidden="true"

@@ -1,6 +1,7 @@
 {
   "id": "Z9",
   "name": "Z9",
+  "chip": "EXPEED 7",
   "support": "verified",
   "sources": [
     "Z9 Reference Guide (PDF Edition): p. 24, 36 and 42 the power switch (OFF and ON on the collar, the dash on the body, clockwise to ON), p. 36-40 parts of the camera (p. 37 USB connector, p. 39 memory card access lamp and both AF-ON buttons, p. 40 memory card slot cover and the shutter-release button lock for vertical shooting), p. 93 that lock at L also locks the AF-ON button for vertical shooting, p. 42 power switch, p. 80-81 battery, p. 83-84 memory cards (Slot 1 above Slot 2), p. 92 memory card access lamp, p. 962 battery, p. 963 dimensions",

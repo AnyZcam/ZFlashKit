@@ -9,7 +9,7 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"zpatcher/internal/backend"
+	"zflashkit/internal/backend"
 )
 
 // CameraState is the camera as the pages show it.

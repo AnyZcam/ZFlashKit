@@ -1,0 +1,10 @@
+{
+  "id": "Z6",
+  "name": "Z6",
+  "chip": "EXPEED 6",
+  "support": "planned",
+  "sources": [
+    "Z6 Reference Manual, PDF p. 25-26 (the camera body): the camera from the front, for the icon",
+    "The processor is as the manuals are filed (Nikon's manuals do not name it)"
+  ]
+}

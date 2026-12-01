@@ -1,0 +1,10 @@
+{
+  "id": "Z50",
+  "name": "Z50",
+  "chip": "EXPEED 6",
+  "support": "planned",
+  "sources": [
+    "Z50 Reference Manual, PDF p. 31-32 (the camera body): the camera from the front, for the icon",
+    "The processor is as the manuals are filed (Nikon's manuals do not name it)"
+  ]
+}

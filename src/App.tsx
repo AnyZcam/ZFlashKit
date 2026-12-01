@@ -218,7 +218,7 @@ export function App({ backend }: { backend: Backend }) {
 
         <div className="grow" style={{ minHeight: 16 }} />
         <div className="brand">
-          <span className="brand-name">Zpatcher</span>
+          <span className="brand-name">ZFlashKit</span>
           <span className="brand-ver">v{info.version}</span>
         </div>
         {update.available && (

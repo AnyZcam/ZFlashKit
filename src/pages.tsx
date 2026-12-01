@@ -38,7 +38,7 @@ export function Overview({ camera, model, nav }: OverviewProps) {
   const rows: [string, string, string?][] = [
     [t.firmware(), camera.firmware],
     [t.battery(), camera.battery + "%"],
-    [t.patch(), camera.patched ? t.applied() : t.none()],
+    [t.patchLabel(), camera.patched ? t.applied() : t.none()],
     [t.wp(), camera.writeProtection ? t.on() : t.off(), camera.writeProtection ? undefined : "var(--bad)"],
   ];
   const ops: [Op, IconName, string][] = [
@@ -90,7 +90,7 @@ export function Overview({ camera, model, nav }: OverviewProps) {
   );
 }
 
-/** Everything Zpatcher and ZpatcherOS did in this session, newest last. */
+/** Everything ZFlashKit and ZFlashCore did in this session, newest last. */
 export function LogPage({ lines }: { lines: LogLine[] }) {
   const [copied, setCopied] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -125,7 +125,7 @@ export function LogPage({ lines }: { lines: LogLine[] }) {
         {lines.map((line) => (
           <div key={line.seq} className="log-line">
             <span className="t">{line.time}</span>
-            <span className={"tag" + (line.source === "os" ? " os" : "")}>{line.source === "os" ? "[ZpatcherOS]" : "[Zpatcher]"}</span>
+            <span className={"tag" + (line.source === "os" ? " os" : "")}>{line.source === "os" ? "[ZFlashCore]" : "[ZFlashKit]"}</span>
             <span className={"m " + line.level}>{line.message}</span>
           </div>
         ))}
@@ -224,7 +224,7 @@ export function Settings({ backend, locked, running, onProtection }: SettingsPro
         </div>
         <div className="card setting plain">
           <span>{t.version()}</span>
-          <span className="dim nums">Zpatcher {info.version}</span>
+          <span className="dim nums">ZFlashKit {info.version}</span>
         </div>
         <div className="card setting plain">
           <span>{t.license()}</span>

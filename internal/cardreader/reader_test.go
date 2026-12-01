@@ -7,7 +7,7 @@ import (
 	"cardtool/cardreader"
 	"cardtool/partition"
 
-	"zpatcher/internal/backend"
+	"zflashkit/internal/backend"
 )
 
 // What cardtool says reaches the app in the app's own words.

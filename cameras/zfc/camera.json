@@ -1,0 +1,10 @@
+{
+  "id": "ZFC",
+  "name": "Zfc",
+  "chip": "EXPEED 6",
+  "support": "planned",
+  "sources": [
+    "Zfc Reference Guide (PDF Edition), PDF p. 44-45 (parts of the camera): the camera from the front, for the icon",
+    "The processor is as the manuals are filed (Nikon's manuals do not name it)"
+  ]
+}

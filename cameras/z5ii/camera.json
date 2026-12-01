@@ -1,6 +1,7 @@
 {
   "id": "Z5II",
   "name": "Z5II",
+  "chip": "EXPEED 7",
   "support": "verified",
   "sources": [
     "Z5II Reference Guide (PDF Edition): p. 44-47 parts of the camera, p. 63 monitor mode button, p. 87 inserting the battery, p. 90 and 901 the EN-EL15c, p. 92-95 memory cards, p. 104 memory card access lamp, p. 901 dimensions",

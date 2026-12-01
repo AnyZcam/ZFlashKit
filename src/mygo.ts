@@ -57,7 +57,7 @@ export interface CardState {
 /** CardStep is where the check of the card's partition table is. */
 export type CardStep = "wait" | "reading" | "mbr" | "gpt" | "adding" | "added" | "format" | "error";
 
-/** CopyStep is where the copy of ZpatcherOS to the card is. */
+/** CopyStep is where the copy of ZFlashCore to the card is. */
 export type CopyStep = "idle" | "dl" | "dlfail" | "run" | "done";
 
 export interface Image {
@@ -177,7 +177,7 @@ export const App = {
   update: bind<[], UpdateState>("App.Update", () => []),
 } as const;
 
-/** Log is everything Zpatcher and ZpatcherOS did in this session. */
+/** Log is everything ZFlashKit and ZFlashCore did in this session. */
 export const Log = {
   /** Add writes a line of the app's to the log: what the user did in the page. */
   add: bind<[string, Level], void>("Log.Add", (message: string, level: Level) => [message, level]),
@@ -193,8 +193,8 @@ export const Log = {
 } as const;
 
 /**
- * Setup prepares a camera for Zpatcher: the model the user chose, and the
- * memory card that carries ZpatcherOS to it.
+ * Setup prepares a camera for ZFlashKit: the model the user chose, and the
+ * memory card that carries ZFlashCore to it.
  */
 export const Setup = {
   /**
@@ -205,7 +205,7 @@ export const Setup = {
   /** Cancel leaves the memory card step: the app stops looking at cards. */
   cancel: bind<[], void>("Setup.Cancel", () => []),
   /**
-   * ChooseOS asks the user for their own copy of ZpatcherOS, after a
+   * ChooseOS asks the user for their own copy of ZFlashCore, after a
    * download that failed, and copies it to the card. It reports whether they
    * chose a file.
    */
@@ -214,7 +214,7 @@ export const Setup = {
   model: bind<[], string>("Setup.Model", () => []),
   /**
    * Scan starts the memory card step, or starts it over: it waits for a
-   * card, checks its partition table, copies ZpatcherOS to it and unmounts
+   * card, checks its partition table, copies ZFlashCore to it and unmounts
    * it.
    */
   scan: bind<[], void>("Setup.Scan", () => []),
@@ -273,7 +273,7 @@ export const Simulator = {
   setCardIn: bind<[boolean], void>("Simulator.SetCardIn", (in_: boolean) => [in_]),
   /** SetCardKind chooses the card that is inserted. */
   setCardKind: bind<[CardKind], void>("Simulator.SetCardKind", (kind: CardKind) => [kind]),
-  /** SetDownloadFails makes the download of ZpatcherOS fail, or succeed. */
+  /** SetDownloadFails makes the download of ZFlashCore fail, or succeed. */
   setDownloadFails: bind<[boolean], void>("Simulator.SetDownloadFails", (fails: boolean) => [fails]),
   /** SetPlugged plugs the camera in, or pulls its cable. */
   setPlugged: bind<[boolean], void>("Simulator.SetPlugged", (plugged: boolean) => [plugged]),

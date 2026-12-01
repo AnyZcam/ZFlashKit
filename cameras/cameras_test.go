@@ -269,7 +269,7 @@ func spelling(t *testing.T, data []byte) {
 	door := func(what string, raw json.RawMessage) {
 		object(t, what, raw, []string{"view", "part", "from"})
 	}
-	top := object(t, "camera.json", data, []string{"id", "name", "support", "sources", "card", "battery", "chord", "power", "lamp", "usb"}, "prepare")
+	top := object(t, "camera.json", data, []string{"id", "name", "chip", "support", "sources", "card", "battery", "chord", "power", "lamp", "usb"}, "prepare")
 	if raw, ok := top["prepare"]; ok {
 		for i, p := range list(t, "prepare", raw) {
 			what := fmt.Sprintf("prepare[%d]", i)
@@ -343,7 +343,7 @@ func TestCameras(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, e := range entries {
-		if e.IsDir() && !slices.Contains(idx.Order, e.Name()) {
+		if e.IsDir() && !slices.Contains(idx.Order, e.Name()) && !slices.Contains(idx.Planned, e.Name()) {
 			t.Errorf("the folder %s is not in index.json", e.Name())
 		}
 	}
@@ -377,6 +377,12 @@ func TestCameras(t *testing.T) {
 			seen[c.ID] = true
 			if len(c.Sources) == 0 {
 				t.Error("sources: say where the facts are from")
+			}
+			if !chip.MatchString(c.Chip) {
+				t.Errorf("chip: %q is not a processor such as EXPEED 7", c.Chip)
+			}
+			if !slices.Contains([]string{SupportVerified, SupportUnverified, SupportUnknown}, c.Support) {
+				t.Errorf("support: %q is not verified, unverified or unknown", c.Support)
 			}
 
 			// The drawings: the icon, and a view for each file there is.
@@ -555,6 +561,63 @@ func TestCameras(t *testing.T) {
 			check("lamp", c.Lamp.Ref)
 			check("usb", c.USB.Ref)
 			side("usb.from", c.USB.From, Left, Right)
+		})
+	}
+}
+
+// chip is how a processor is written.
+var chip = regexp.MustCompile(`^EXPEED [0-9]+$`)
+
+// The cameras that are planned have a name, a processor and an icon, and
+// nothing the app could try to set one up with.
+func TestPlanned(t *testing.T) {
+	data, err := files.ReadFile("index.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var idx index
+	if err := json.Unmarshal(data, &idx); err != nil {
+		t.Fatalf("index.json: %v", err)
+	}
+	offered := IDs()
+	seen := map[string]bool{}
+	for _, dir := range idx.Planned {
+		t.Run(dir, func(t *testing.T) {
+			if slices.Contains(idx.Order, dir) {
+				t.Fatal("it is among the cameras setup offers too")
+			}
+			data, err := files.ReadFile(path.Join(dir, "camera.json"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			object(t, "camera.json", data, []string{"id", "name", "chip", "support", "sources"})
+			var c Camera
+			if err := json.Unmarshal(data, &c); err != nil {
+				t.Fatalf("camera.json: %v", err)
+			}
+			if c.ID == "" || c.Name == "" || dir != strings.ToLower(c.ID) {
+				t.Errorf("id %q and name %q are needed, and the folder is to be named after the id", c.ID, c.Name)
+			}
+			if seen[c.ID] || slices.Contains(offered, c.ID) {
+				t.Errorf("%s is there twice", c.ID)
+			}
+			seen[c.ID] = true
+			if c.Support != SupportPlanned {
+				t.Errorf("support: %q is not planned", c.Support)
+			}
+			if !chip.MatchString(c.Chip) {
+				t.Errorf("chip: %q is not a processor such as EXPEED 6", c.Chip)
+			}
+			if len(c.Sources) == 0 {
+				t.Error("sources: say what the icon is drawn from")
+			}
+			icon := readDrawing(t, path.Join(dir, "icon.svg"))
+			if icon.width != 64 || icon.height != 48 {
+				t.Errorf("icon.svg is %v by %v: it has to be 64 by 48", icon.width, icon.height)
+			}
+			if found, _ := filepath.Glob(filepath.Join(dir, "*.svg")); len(found) != 1 {
+				t.Errorf("a planned camera has its icon alone: %v", found)
+			}
 		})
 	}
 }

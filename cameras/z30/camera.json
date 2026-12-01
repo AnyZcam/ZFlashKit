@@ -1,0 +1,10 @@
+{
+  "id": "Z30",
+  "name": "Z30",
+  "chip": "EXPEED 6",
+  "support": "planned",
+  "sources": [
+    "Z30 Reference Guide (PDF Edition), PDF p. 36-37 (parts of the camera): the camera from the front, for the icon",
+    "The processor is as the manuals are filed (Nikon's manuals do not name it)"
+  ]
+}

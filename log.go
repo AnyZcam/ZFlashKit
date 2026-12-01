@@ -24,7 +24,7 @@ const (
 // Source is who wrote a line of the log.
 type Source string
 
-// The sources of the log: the app, and ZpatcherOS on the camera.
+// The sources of the log: the app, and ZFlashCore on the camera.
 const (
 	SourceApp Source = "app"
 	SourceOS  Source = "os"
@@ -51,7 +51,7 @@ const issuesURL = ""
 // maxLogLines is how many lines the session keeps.
 const maxLogLines = 500
 
-// Log is everything Zpatcher and ZpatcherOS did in this session.
+// Log is everything ZFlashKit and ZFlashCore did in this session.
 type Log struct {
 	mu    sync.Mutex
 	seq   int
@@ -77,9 +77,9 @@ func (l *Log) say(message string, level Level, source Source) {
 // tag is how the log names a source.
 func tag(source Source) string {
 	if source == SourceOS {
-		return "[ZpatcherOS]"
+		return "[ZFlashCore]"
 	}
-	return "[Zpatcher]"
+	return "[ZFlashKit]"
 }
 
 // app, ok, warn and dim add a line of the app's.

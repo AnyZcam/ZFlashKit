@@ -1,11 +1,13 @@
-// Package cameras is what Zpatcher knows of each camera model: the card it
+// Package cameras is what ZFlashKit knows of each camera model: the card it
 // boots from and the slot that card goes in, the buttons that start it in
 // firmware mode, where its lamp, power switch, battery and USB connector
 // are, and the line drawings setup shows.
 //
 // Nothing of this is in the code. Each camera is a folder here, with a
 // camera.json and its drawings as SVG files; index.json lists the folders
-// in the order setup offers them. README.md says how they are written and
+// in the order setup offers them, and after them the folders of the
+// cameras that are planned: an icon and a name each, which setup shows
+// greyed out and does not offer. README.md says how they are written and
 // how to add a camera. The Go side reads the facts it needs from here, and
 // the page draws from the same files.
 package cameras
@@ -51,6 +53,9 @@ const (
 	SupportUnverified = "unverified"
 	// SupportUnknown is a camera whose button combination is not known.
 	SupportUnknown = "unknown"
+	// SupportPlanned is a camera ZFlashKit does not work with yet: its
+	// folder holds its name, its processor and its icon, nothing else.
+	SupportPlanned = "planned"
 )
 
 // Ref points at a part of a drawing: an element of the view's SVG file
@@ -99,7 +104,7 @@ type Door struct {
 	From Direction `json:"from"`
 }
 
-// Card is the memory card the camera boots ZpatcherOS from.
+// Card is the memory card the camera boots ZFlashCore from.
 type Card struct {
 	// Kind is KindCFexpressB or KindSD.
 	Kind string `json:"kind"`
@@ -201,7 +206,11 @@ type Camera struct {
 	ID string `json:"id"`
 	// Name is the model as Nikon writes it.
 	Name string `json:"name"`
-	// Support is SupportVerified, SupportUnverified or SupportUnknown.
+	// Chip is the camera's image processor, as Nikon names it: "EXPEED 7".
+	// Setup groups the cameras by it.
+	Chip string `json:"chip"`
+	// Support is SupportVerified, SupportUnverified or SupportUnknown; or
+	// SupportPlanned, for a camera that has nothing of what follows.
 	Support string `json:"support"`
 	// Sources are where the facts are from: the manual pages, the notes.
 	Sources []string `json:"sources"`
@@ -222,6 +231,11 @@ type Camera struct {
 type index struct {
 	// Order are the folders of the cameras, in the order setup offers them.
 	Order []string `json:"order"`
+	// Planned are the folders of the cameras ZFlashKit does not work with
+	// yet, in the order setup shows them, after the others of their
+	// processor. The app's own code never offers them: All, IDs and Find
+	// know the cameras of Order alone.
+	Planned []string `json:"planned"`
 }
 
 var load = sync.OnceValue(func() []Camera {

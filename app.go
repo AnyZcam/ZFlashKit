@@ -13,7 +13,7 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/i18n"
 
-	"zpatcher/internal/backend"
+	"zflashkit/internal/backend"
 )
 
 // Theme is the appearance the user chose.

@@ -13,7 +13,7 @@ import (
 
 	"cardtool/cardreader"
 
-	"zpatcher/internal/backend"
+	"zflashkit/internal/backend"
 )
 
 // Reader is the memory card in a card reader of this computer.
@@ -87,7 +87,7 @@ func (r *Reader) PartitionTable(ctx context.Context) (backend.PartitionTable, er
 // AddMBR turns a card that has a GPT only into one with an MBR.
 func (r *Reader) AddMBR(ctx context.Context) error { return failure(r.r.AddMBR(ctx)) }
 
-// CopyOS copies the ZpatcherOS image at path to the card's file system.
+// CopyOS copies the ZFlashCore image at path to the card's file system.
 func (r *Reader) CopyOS(ctx context.Context, path string, progress func(percent int)) error {
 	return failure(r.r.Copy(ctx, path, progress))
 }

@@ -1,6 +1,7 @@
 {
   "id": "Z6III",
   "name": "Z6III",
+  "chip": "EXPEED 7",
   "support": "verified",
   "sources": [
     "Z6III Reference Guide (PDF Edition): p. 26 power switch, p. 47-51 parts of the camera, p. 88-90 battery, p. 93-96 memory cards, p. 105 memory card access lamp, p. 135 AF-ON button, p. 159 ISO sensitivity button, p. 1008 dimensions",

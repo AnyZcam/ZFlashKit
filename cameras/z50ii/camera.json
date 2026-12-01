@@ -1,6 +1,7 @@
 {
   "id": "Z50II",
   "name": "Z50II",
+  "chip": "EXPEED 7",
   "support": "unverified",
   "sources": [
     "Z50II Reference Guide (PDF Edition): p. 50-52 parts of the camera, p. 33 power switch, p. 78 Picture Control button, p. 93-94 battery and memory card, p. 113 memory card access lamp, p. 169 AE-L/AF-L button, p. 867 dimensions and battery",

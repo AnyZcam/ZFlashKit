@@ -1,5 +1,5 @@
-// Zpatcher is the desktop app that patches, reverts and flashes the
-// firmware of a camera running ZpatcherOS.
+// ZFlashKit is the desktop app that patches, reverts and flashes the
+// firmware of a camera running ZFlashCore.
 //
 // The window is a web page (src/) that calls the services bound here; the
 // services reach the camera, the card reader and the server through the
@@ -15,10 +15,10 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"zpatcher/internal/backend"
-	"zpatcher/internal/backend/sim"
-	"zpatcher/internal/cardreader"
-	_ "zpatcher/locales" // the catalogs make their languages the app's
+	"zflashkit/internal/backend"
+	"zflashkit/internal/backend/sim"
+	"zflashkit/internal/cardreader"
+	_ "zflashkit/locales" // the catalogs make their languages the app's
 )
 
 // pageOptions are the options of the pages of both windows.
@@ -77,7 +77,7 @@ func main() {
 	mygo.Bind(simulator)
 
 	mygo.App.WhenReady(func() {
-		logs.dim("zpatcher ready")
+		logs.dim("zflashkit ready")
 		cam.watch()
 
 		// Windows counts the borders it does not draw, eight pixels on
@@ -88,7 +88,7 @@ func main() {
 			width, height = width+16, height+16
 		}
 		win := mygo.NewWindow(mygo.WindowOptions{
-			Title:     "Zpatcher",
+			Title:     "ZFlashKit",
 			Width:     width,
 			Height:    height,
 			MinWidth:  860,

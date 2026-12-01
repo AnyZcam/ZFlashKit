@@ -137,7 +137,7 @@ export function SimulatorPanel() {
         <h2>Server</h2>
         <div className="group">
           <Choice
-            label="ZpatcherOS download"
+            label="ZFlashCore download"
             value={state.downloadFails ? "fail" : "ok"}
             options={[
               ["ok", "OK"],

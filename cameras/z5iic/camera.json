@@ -1,0 +1,10 @@
+{
+  "id": "Z5IIC",
+  "name": "Z5IIC",
+  "chip": "EXPEED 7",
+  "support": "planned",
+  "sources": [
+    "Z5IIC Reference Guide (PDF Edition), PDF p. 47-48 (parts of the camera), p. 871 (dimensions): the camera from the front, for the icon",
+    "The processor is as the manuals are filed (Nikon's manuals do not name it)"
+  ]
+}

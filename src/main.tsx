@@ -13,5 +13,5 @@ function Main() {
 }
 
 if (simulator) document.title = "Simulator";
-if (!simulator) load().catch((err) => console.error("zpatcher: could not reach the app", err));
+if (!simulator) load().catch((err) => console.error("zflashkit: could not reach the app", err));
 createRoot(document.getElementById("root")!).render(simulator ? <SimulatorPanel /> : <Main />);

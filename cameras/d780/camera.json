@@ -1,0 +1,10 @@
+{
+  "id": "D780",
+  "name": "D780",
+  "chip": "EXPEED 6",
+  "support": "planned",
+  "sources": [
+    "D780 Reference Manual, PDF p. 48-50 (the camera body): the camera from the front, for the icon",
+    "The processor is as the manuals are filed (Nikon's manuals do not name it)"
+  ]
+}

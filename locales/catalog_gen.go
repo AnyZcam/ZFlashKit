@@ -57,24 +57,34 @@ func (msgs Messages) Firmware() string {
 	return Catalog.Format(msgs.locale, "firmware", nil)
 }
 
-// Patch says "Patch"
+// Patch says "Write"
 // in the language the app shows.
 func Patch() string { return In(i18n.Locale()).Patch() }
 
-// Patch says "Patch"
+// Patch says "Write"
 // in the language of msgs.
 func (msgs Messages) Patch() string {
 	return Catalog.Format(msgs.locale, "patch", nil)
 }
 
-// Revert says "Revert"
+// Revert says "Restore"
 // in the language the app shows.
 func Revert() string { return In(i18n.Locale()).Revert() }
 
-// Revert says "Revert"
+// Revert says "Restore"
 // in the language of msgs.
 func (msgs Messages) Revert() string {
 	return Catalog.Format(msgs.locale, "revert", nil)
+}
+
+// PatchLabel says "Patch"
+// in the language the app shows.
+func PatchLabel() string { return In(i18n.Locale()).PatchLabel() }
+
+// PatchLabel says "Patch"
+// in the language of msgs.
+func (msgs Messages) PatchLabel() string {
+	return Catalog.Format(msgs.locale, "patchLabel", nil)
 }
 
 // Flash says "Flash"
@@ -267,6 +277,16 @@ func (msgs Messages) S1Body() string {
 	return Catalog.Format(msgs.locale, "s1Body", nil)
 }
 
+// SoonTip says "Not available yet, need your help"
+// in the language the app shows.
+func SoonTip() string { return In(i18n.Locale()).SoonTip() }
+
+// SoonTip says "Not available yet, need your help"
+// in the language of msgs.
+func (msgs Messages) SoonTip() string {
+	return Catalog.Format(msgs.locale, "soonTip", nil)
+}
+
 // S2Title says "Connect the {c} Card to This Computer"
 // in the language the app shows.
 func S2Title(c string) string { return In(i18n.Locale()).S2Title(c) }
@@ -297,11 +317,11 @@ func (msgs Messages) S2TitleOut() string {
 	return Catalog.Format(msgs.locale, "s2TitleOut", nil)
 }
 
-// S2BodyOut says "ZpatcherOS is on the card and the card is safely unmounted. Take it out of the card reader: it goes into the camera n…"
+// S2BodyOut says "ZFlashCore is on the card and the card is safely unmounted. Take it out of the card reader: it goes into the camera n…"
 // in the language the app shows.
 func S2BodyOut() string { return In(i18n.Locale()).S2BodyOut() }
 
-// S2BodyOut says "ZpatcherOS is on the card and the card is safely unmounted. Take it out of the card reader: it goes into the camera n…"
+// S2BodyOut says "ZFlashCore is on the card and the card is safely unmounted. Take it out of the card reader: it goes into the camera n…"
 // in the language of msgs.
 func (msgs Messages) S2BodyOut() string {
 	return Catalog.Format(msgs.locale, "s2BodyOut", nil)
@@ -317,11 +337,11 @@ func (msgs Messages) S2TitleDone() string {
 	return Catalog.Format(msgs.locale, "s2TitleDone", nil)
 }
 
-// S2BodyDone says "ZpatcherOS is on the card. Next, the card goes into the camera."
+// S2BodyDone says "ZFlashCore is on the card. Next, the card goes into the camera."
 // in the language the app shows.
 func S2BodyDone() string { return In(i18n.Locale()).S2BodyDone() }
 
-// S2BodyDone says "ZpatcherOS is on the card. Next, the card goes into the camera."
+// S2BodyDone says "ZFlashCore is on the card. Next, the card goes into the camera."
 // in the language of msgs.
 func (msgs Messages) S2BodyDone() string {
 	return Catalog.Format(msgs.locale, "s2BodyDone", nil)
@@ -457,41 +477,41 @@ func (msgs Messages) FmtFound(fs string) string {
 	return Catalog.Format(msgs.locale, "fmtFound", map[string]any{"fs": fs})
 }
 
-// FmtBody says "Zpatcher can't use this card as it is. Format it yourself as FAT32 or exFAT, in the camera or on this computer, then …"
+// FmtBody says "ZFlashKit can't use this card as it is. Format it yourself as FAT32 or exFAT, in the camera or on this computer, then…"
 // in the language the app shows.
 func FmtBody() string { return In(i18n.Locale()).FmtBody() }
 
-// FmtBody says "Zpatcher can't use this card as it is. Format it yourself as FAT32 or exFAT, in the camera or on this computer, then …"
+// FmtBody says "ZFlashKit can't use this card as it is. Format it yourself as FAT32 or exFAT, in the camera or on this computer, then…"
 // in the language of msgs.
 func (msgs Messages) FmtBody() string {
 	return Catalog.Format(msgs.locale, "fmtBody", nil)
 }
 
-// RzIdle says "ZpatcherOS: waiting for the card to be ready"
+// RzIdle says "ZFlashCore: waiting for the card to be ready"
 // in the language the app shows.
 func RzIdle() string { return In(i18n.Locale()).RzIdle() }
 
-// RzIdle says "ZpatcherOS: waiting for the card to be ready"
+// RzIdle says "ZFlashCore: waiting for the card to be ready"
 // in the language of msgs.
 func (msgs Messages) RzIdle() string {
 	return Catalog.Format(msgs.locale, "rzIdle", nil)
 }
 
-// RzRun says "Copying ZpatcherOS to the card…"
+// RzRun says "Copying ZFlashCore to the card…"
 // in the language the app shows.
 func RzRun() string { return In(i18n.Locale()).RzRun() }
 
-// RzRun says "Copying ZpatcherOS to the card…"
+// RzRun says "Copying ZFlashCore to the card…"
 // in the language of msgs.
 func (msgs Messages) RzRun() string {
 	return Catalog.Format(msgs.locale, "rzRun", nil)
 }
 
-// RzDone says "ZpatcherOS copied to the card."
+// RzDone says "ZFlashCore copied to the card."
 // in the language the app shows.
 func RzDone() string { return In(i18n.Locale()).RzDone() }
 
-// RzDone says "ZpatcherOS copied to the card."
+// RzDone says "ZFlashCore copied to the card."
 // in the language of msgs.
 func (msgs Messages) RzDone() string {
 	return Catalog.Format(msgs.locale, "rzDone", nil)
@@ -989,11 +1009,11 @@ func (msgs Messages) UsbFound(m string) string {
 	return Catalog.Format(msgs.locale, "usbFound", map[string]any{"m": m})
 }
 
-// Tip says "Tip: next time you can skip this setup. Just start the camera in ZpatcherOS with the button combination, then connect…"
+// Tip says "Tip: next time you can skip this setup. Just start the camera in ZFlashCore with the button combination, then connect…"
 // in the language the app shows.
 func Tip() string { return In(i18n.Locale()).Tip() }
 
-// Tip says "Tip: next time you can skip this setup. Just start the camera in ZpatcherOS with the button combination, then connect…"
+// Tip says "Tip: next time you can skip this setup. Just start the camera in ZFlashCore with the button combination, then connect…"
 // in the language of msgs.
 func (msgs Messages) Tip() string {
 	return Catalog.Format(msgs.locale, "tip", nil)
@@ -1219,21 +1239,21 @@ func (msgs Messages) Ack() string {
 	return Catalog.Format(msgs.locale, "ack", nil)
 }
 
-// PatchStart says "Start Patch"
+// PatchStart says "Start Write"
 // in the language the app shows.
 func PatchStart() string { return In(i18n.Locale()).PatchStart() }
 
-// PatchStart says "Start Patch"
+// PatchStart says "Start Write"
 // in the language of msgs.
 func (msgs Messages) PatchStart() string {
 	return Catalog.Format(msgs.locale, "patchStart", nil)
 }
 
-// RevertStart says "Start Revert"
+// RevertStart says "Start Restore"
 // in the language the app shows.
 func RevertStart() string { return In(i18n.Locale()).RevertStart() }
 
-// RevertStart says "Start Revert"
+// RevertStart says "Start Restore"
 // in the language of msgs.
 func (msgs Messages) RevertStart() string {
 	return Catalog.Format(msgs.locale, "revertStart", nil)
@@ -1249,21 +1269,21 @@ func (msgs Messages) FlashStart() string {
 	return Catalog.Format(msgs.locale, "flashStart", nil)
 }
 
-// PatchIng says "Patching…"
+// PatchIng says "Writing…"
 // in the language the app shows.
 func PatchIng() string { return In(i18n.Locale()).PatchIng() }
 
-// PatchIng says "Patching…"
+// PatchIng says "Writing…"
 // in the language of msgs.
 func (msgs Messages) PatchIng() string {
 	return Catalog.Format(msgs.locale, "patchIng", nil)
 }
 
-// RevertIng says "Reverting…"
+// RevertIng says "Restoring…"
 // in the language the app shows.
 func RevertIng() string { return In(i18n.Locale()).RevertIng() }
 
-// RevertIng says "Reverting…"
+// RevertIng says "Restoring…"
 // in the language of msgs.
 func (msgs Messages) RevertIng() string {
 	return Catalog.Format(msgs.locale, "revertIng", nil)
@@ -1479,11 +1499,11 @@ func (msgs Messages) LostBody(op string) string {
 	return Catalog.Format(msgs.locale, "lostBody", map[string]any{"op": op})
 }
 
-// LogNote says "Everything Zpatcher and ZpatcherOS have done in this session, newest last."
+// LogNote says "Everything ZFlashKit and ZFlashCore have done in this session, newest last."
 // in the language the app shows.
 func LogNote() string { return In(i18n.Locale()).LogNote() }
 
-// LogNote says "Everything Zpatcher and ZpatcherOS have done in this session, newest last."
+// LogNote says "Everything ZFlashKit and ZFlashCore have done in this session, newest last."
 // in the language of msgs.
 func (msgs Messages) LogNote() string {
 	return Catalog.Format(msgs.locale, "logNote", nil)
@@ -1669,21 +1689,21 @@ func (msgs Messages) S2Card() string {
 	return Catalog.Format(msgs.locale, "s2Card", nil)
 }
 
-// RzDl says "Downloading ZpatcherOS…"
+// RzDl says "Downloading ZFlashCore…"
 // in the language the app shows.
 func RzDl() string { return In(i18n.Locale()).RzDl() }
 
-// RzDl says "Downloading ZpatcherOS…"
+// RzDl says "Downloading ZFlashCore…"
 // in the language of msgs.
 func (msgs Messages) RzDl() string {
 	return Catalog.Format(msgs.locale, "rzDl", nil)
 }
 
-// RzFail says "Couldn't download ZpatcherOS. Choose your own copy instead."
+// RzFail says "Couldn't download ZFlashCore. Choose your own copy instead."
 // in the language the app shows.
 func RzFail() string { return In(i18n.Locale()).RzFail() }
 
-// RzFail says "Couldn't download ZpatcherOS. Choose your own copy instead."
+// RzFail says "Couldn't download ZFlashCore. Choose your own copy instead."
 // in the language of msgs.
 func (msgs Messages) RzFail() string {
 	return Catalog.Format(msgs.locale, "rzFail", nil)
@@ -1749,11 +1769,11 @@ func (msgs Messages) Update(v string) string {
 	return Catalog.Format(msgs.locale, "update", map[string]any{"v": v})
 }
 
-// DisclaimerBody says "Zpatcher is an independent project. It is not affiliated with, endorsed by or supported by Nikon. It is provided for …"
+// DisclaimerBody says "ZFlashKit is an independent project. It is not affiliated with, endorsed by or supported by Nikon. It is provided for…"
 // in the language the app shows.
 func DisclaimerBody() string { return In(i18n.Locale()).DisclaimerBody() }
 
-// DisclaimerBody says "Zpatcher is an independent project. It is not affiliated with, endorsed by or supported by Nikon. It is provided for …"
+// DisclaimerBody says "ZFlashKit is an independent project. It is not affiliated with, endorsed by or supported by Nikon. It is provided for…"
 // in the language of msgs.
 func (msgs Messages) DisclaimerBody() string {
 	return Catalog.Format(msgs.locale, "disclaimerBody", nil)

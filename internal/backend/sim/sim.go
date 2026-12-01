@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"zpatcher/internal/backend"
+	"zflashkit/internal/backend"
 )
 
 // State is what the Simulator window shows and sets.
@@ -35,7 +35,7 @@ type State struct {
 	// WrongFormat makes the card one that is formatted as NTFS, which
 	// the cameras do not read: its owner has to format it.
 	WrongFormat bool `json:"wrongFormat"`
-	// DownloadFails makes the download of ZpatcherOS fail halfway.
+	// DownloadFails makes the download of ZFlashCore fail halfway.
 	DownloadFails bool `json:"downloadFails"`
 	// UpdateAvailable makes the server offer a newer version of the app.
 	UpdateAvailable bool `json:"updateAvailable"`
@@ -180,7 +180,7 @@ func (w *World) SetPlugged(plugged bool) {
 	})
 }
 
-// ready is what ZpatcherOS logs once it is up, with the lock held.
+// ready is what ZFlashCore logs once it is up, with the lock held.
 func (w *World) ready() string {
 	return "ready, firmware " + w.info.Firmware + ", battery " + strconv.Itoa(w.info.Battery) + "%"
 }
@@ -331,7 +331,7 @@ func (w *World) SetRealCard(real bool) {
 	})
 }
 
-// SetDownloadFails makes the download of ZpatcherOS fail, or succeed.
+// SetDownloadFails makes the download of ZFlashCore fail, or succeed.
 func (w *World) SetDownloadFails(fails bool) {
 	w.update(func() func() {
 		w.state.DownloadFails = fails
@@ -531,12 +531,12 @@ func placeholderOS(model string) (string, error) {
 	if err != nil {
 		dir = os.TempDir()
 	}
-	dir = filepath.Join(dir, "Zpatcher")
+	dir = filepath.Join(dir, "ZFlashKit")
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", err
 	}
-	path := filepath.Join(dir, "zpatcheros-"+strings.ToLower(model)+"-SIMULATED.img")
-	line := []byte("This is not ZpatcherOS: the Zpatcher simulator wrote this placeholder. It is safe to delete.\n")
+	path := filepath.Join(dir, "zflashcore-"+strings.ToLower(model)+"-SIMULATED.img")
+	line := []byte("This is not ZFlashCore: the ZFlashKit simulator wrote this placeholder. It is safe to delete.\n")
 	data := bytes.Repeat(line, 1<<20/len(line)+1)[:1<<20]
 	if err := os.WriteFile(path, data, 0o644); err != nil {
 		return "", err

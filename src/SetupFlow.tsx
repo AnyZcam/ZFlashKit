@@ -3,7 +3,7 @@
 // firmware mode, check its lamp, and connect it over USB.
 import { useEffect, useState, type ReactNode } from "react";
 import type { Backend } from "./backend";
-import { buttonName, buttonTitle, cameraOf, cardName, powerTitle, prepIntro, prepTitle } from "./cameras";
+import { buttonName, buttonTitle, byChip, cameraOf, cardName, powerTitle, prepIntro, prepTitle } from "./cameras";
 import { t } from "./i18n";
 import { BatteryFigure, CardReaderFigure, ChordFigure, LampFigure, ModelIcon, PrepSign, SlotFigure, UsbFigure } from "./illustrations";
 import { Log, Setup } from "./mygo";
@@ -125,20 +125,33 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
       {step === 0 && (
         <div className="page">
           <Heading title={t.s1Title()} body={t.s1Body()} />
-          <div role="group" aria-label={t.camera()} className="models">
-            {/* A model is offered once its folder in cameras/ could be read. */}
-            {info.models.map((m) => {
-              const c = cameraOf(m);
-              return (
-                c && (
-                  <button key={m} type="button" className="model" aria-pressed={backend.chosenModel === m} onClick={() => onModel(m)}>
-                    <ModelIcon camera={c} />
-                    <span>{c.name}</span>
-                    <Icon name="tick" className="tick" size={16} width={2.8} stroke="transparent" />
-                  </button>
-                )
-              );
-            })}
+          {/* The cameras by processor. A model is offered once its folder in
+              cameras/ could be read; the planned ones are shown, greyed out,
+              and say on hover and on focus that they are not there yet. */}
+          <div className="chips">
+            {byChip(info.models).map((g) => (
+              <div key={g.chip} role="group" aria-label={g.chip} className="chip">
+                <span className="section-head">{g.chip}</span>
+                <div className="models">
+                  {g.offered.map((c) => (
+                    <button key={c.id} type="button" className="model" aria-pressed={backend.chosenModel === c.id} onClick={() => onModel(c.id)}>
+                      <ModelIcon camera={c} />
+                      <span>{c.name}</span>
+                      <Icon name="tick" className="tick" size={16} width={2.8} stroke="transparent" />
+                    </button>
+                  ))}
+                  {g.planned.map((c) => (
+                    <button key={c.id} type="button" className="model planned" aria-disabled="true" aria-describedby={"soon-" + c.id}>
+                      <ModelIcon camera={c} />
+                      <span>{c.name}</span>
+                      <span role="tooltip" id={"soon-" + c.id} className="tip">
+                        {t.soonTip()}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
           <div className="spacer" />
           <div className="actions end">

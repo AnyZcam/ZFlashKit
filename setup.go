@@ -11,7 +11,7 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"zpatcher/internal/backend"
+	"zflashkit/internal/backend"
 )
 
 // CardStep is where the check of the card's partition table is.
@@ -29,7 +29,7 @@ const (
 	CardError   CardStep = "error"   // the card cannot be read
 )
 
-// CopyStep is where the copy of ZpatcherOS to the card is.
+// CopyStep is where the copy of ZFlashCore to the card is.
 type CopyStep string
 
 // The steps of the copy.
@@ -72,8 +72,8 @@ type CardState struct {
 // CardChanged is sent as the memory card step of setup advances.
 var CardChanged = mygo.NewEvent[CardState]("card")
 
-// Setup prepares a camera for Zpatcher: the model the user chose, and the
-// memory card that carries ZpatcherOS to it.
+// Setup prepares a camera for ZFlashKit: the model the user chose, and the
+// memory card that carries ZFlashCore to it.
 type Setup struct {
 	server backend.Server
 	log    *Log
@@ -178,7 +178,7 @@ func (s *Setup) reset() {
 }
 
 // Scan starts the memory card step, or starts it over: it waits for a
-// card, checks its partition table, copies ZpatcherOS to it and unmounts
+// card, checks its partition table, copies ZFlashCore to it and unmounts
 // it.
 func (s *Setup) Scan() {
 	s.mu.Lock()
@@ -367,8 +367,8 @@ func (s *Setup) AddMBR() {
 	}()
 }
 
-// copyOS puts ZpatcherOS on the card and unmounts it. local is the user's
-// own copy of ZpatcherOS; without one it is downloaded first.
+// copyOS puts ZFlashCore on the card and unmounts it. local is the user's
+// own copy of ZFlashCore; without one it is downloaded first.
 func (s *Setup) copyOS(ctx context.Context, reader backend.CardReader, local string) {
 	progress := func(percent int) {
 		s.set(ctx, func(st *CardState) { st.Percent = percent })
@@ -378,7 +378,7 @@ func (s *Setup) copyOS(ctx context.Context, reader backend.CardReader, local str
 		if !s.set(ctx, func(st *CardState) { st.Copy, st.Percent = CopyDownloading, 0 }) {
 			return
 		}
-		s.log.app("downloading zpatcheros")
+		s.log.app("downloading zflashcore")
 		var err error
 		path, err = s.server.DownloadOS(ctx, s.Model(), progress)
 		if ctx.Err() != nil {
@@ -386,17 +386,17 @@ func (s *Setup) copyOS(ctx context.Context, reader backend.CardReader, local str
 		}
 		if err != nil {
 			if s.set(ctx, func(st *CardState) { st.Copy = CopyDownloadFailed }) {
-				s.log.warn("zpatcheros download failed")
+				s.log.warn("zflashcore download failed")
 			}
 			return
 		}
-		s.log.ok("zpatcheros downloaded")
+		s.log.ok("zflashcore downloaded")
 	}
 
 	if !s.set(ctx, func(st *CardState) { st.Copy, st.Percent = CopyRunning, 0 }) {
 		return
 	}
-	s.log.app("copying zpatcheros to card")
+	s.log.app("copying zflashcore to card")
 	if err := reader.CopyOS(ctx, path, progress); err != nil {
 		if ctx.Err() != nil {
 			return
@@ -412,7 +412,7 @@ func (s *Setup) copyOS(ctx context.Context, reader backend.CardReader, local str
 				st.Copy, st.Percent = CopyIdle, 0
 			}
 		}) {
-			s.log.warn("card: could not copy zpatcheros: " + err.Error())
+			s.log.warn("card: could not copy zflashcore: " + err.Error())
 			if unmountErr != nil {
 				s.log.warn("card: could not unmount: " + unmountErr.Error())
 			}
@@ -422,7 +422,7 @@ func (s *Setup) copyOS(ctx context.Context, reader backend.CardReader, local str
 	if !s.set(ctx, func(st *CardState) { st.Copy, st.Percent = CopyDone, 100 }) {
 		return
 	}
-	s.log.ok("zpatcheros copied to card")
+	s.log.ok("zflashcore copied to card")
 
 	if !s.set(ctx, func(st *CardState) { st.Unmount = UnmountRun }) {
 		return
@@ -459,7 +459,7 @@ func (s *Setup) unmount(ctx context.Context, reader backend.CardReader) error {
 	return err
 }
 
-// retryDownload downloads ZpatcherOS again after a download that failed.
+// retryDownload downloads ZFlashCore again after a download that failed.
 func (s *Setup) retryDownload() {
 	s.mu.Lock()
 	if s.state.Copy != CopyDownloadFailed || s.stopWatch == nil {
@@ -471,7 +471,7 @@ func (s *Setup) retryDownload() {
 	go s.copyOS(ctx, reader, "")
 }
 
-// ChooseOS asks the user for their own copy of ZpatcherOS, after a
+// ChooseOS asks the user for their own copy of ZFlashCore, after a
 // download that failed, and copies it to the card. It reports whether they
 // chose a file.
 func (s *Setup) ChooseOS(ctx context.Context) (bool, error) {
@@ -486,7 +486,7 @@ func (s *Setup) ChooseOS(ctx context.Context) (bool, error) {
 	}
 	work, reader := s.begin(), s.reader
 	s.mu.Unlock()
-	s.log.app("using local zpatcheros: " + filepath.Base(paths[0]))
+	s.log.app("using local zflashcore: " + filepath.Base(paths[0]))
 	go s.copyOS(work, reader, paths[0])
 	return true, nil
 }

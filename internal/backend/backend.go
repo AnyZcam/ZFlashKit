@@ -1,5 +1,5 @@
-// Package backend declares what Zpatcher needs from outside the app: the
-// camera on USB, the memory card in a reader, and the Zpatcher server.
+// Package backend declares what ZFlashKit needs from outside the app: the
+// camera on USB, the memory card in a reader, and the ZFlashKit server.
 //
 // The app is written against these interfaces only. Until the USB protocol
 // and the server exist, package sim implements all three; the real ones
@@ -10,10 +10,10 @@ import (
 	"context"
 	"errors"
 
-	"zpatcher/cameras"
+	"zflashkit/cameras"
 )
 
-// Models are the cameras Zpatcher supports, in the order setup offers them:
+// Models are the cameras ZFlashKit supports, in the order setup offers them:
 // the folders of package cameras.
 var Models = cameras.IDs()
 
@@ -96,11 +96,11 @@ var ErrNoCamera = errors.New("no camera connected")
 type CameraEvents struct {
 	// Changed is called when the link or what the camera reports changes.
 	Changed func(Link, CameraInfo)
-	// Log is called with each line ZpatcherOS writes to its log.
+	// Log is called with each line ZFlashCore writes to its log.
 	Log func(message string)
 }
 
-// Camera is a camera running ZpatcherOS, reached over USB.
+// Camera is a camera running ZFlashCore, reached over USB.
 type Camera interface {
 	// Subscribe registers the callbacks, and calls Changed with the
 	// state of the moment.
@@ -125,7 +125,7 @@ const (
 	CardUnknown CardKind = ""
 )
 
-// DefaultCard is the card a camera model boots ZpatcherOS from, as package
+// DefaultCard is the card a camera model boots ZFlashCore from, as package
 // cameras knows it: what a card of unknown kind is taken for.
 func DefaultCard(model string) CardKind {
 	if c, ok := cameras.Find(model); ok && c.Card.Kind == cameras.KindSD {
@@ -179,7 +179,7 @@ type CardReader interface {
 	// does not let it, and a *FormatError for a card that turns out to
 	// be one its owner has to format.
 	AddMBR(ctx context.Context) error
-	// CopyOS copies the ZpatcherOS image at path to the card's file
+	// CopyOS copies the ZFlashCore image at path to the card's file
 	// system, under its own name.
 	CopyOS(ctx context.Context, path string, progress func(percent int)) error
 	// Unmount makes the card safe to remove. The card stays in the
@@ -187,22 +187,22 @@ type CardReader interface {
 	Unmount(ctx context.Context) error
 }
 
-// Release is a version of the Zpatcher app.
+// Release is a version of the ZFlashKit app.
 type Release struct {
 	Version string `json:"version"`
 	// URL is the page to download it from.
 	URL string `json:"url"`
 }
 
-// Server is the Zpatcher server.
+// Server is the ZFlashKit server.
 type Server interface {
-	// DownloadOS downloads the ZpatcherOS image for a camera model and
+	// DownloadOS downloads the ZFlashCore image for a camera model and
 	// returns where it saved it.
 	DownloadOS(ctx context.Context, model string, progress func(percent int)) (path string, err error)
 	// LatestRelease returns the newest version of the app.
 	LatestRelease(ctx context.Context) (Release, error)
 	// Images lists the firmware images an operation offers for a camera
 	// model. Where this list comes from (the server, the app's own
-	// files, or the backups ZpatcherOS keeps) is not decided yet.
+	// files, or the backups ZFlashCore keeps) is not decided yet.
 	Images(ctx context.Context, model string, op Op) ([]Image, error)
 }

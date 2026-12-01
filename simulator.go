@@ -6,9 +6,9 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"zpatcher/internal/backend"
-	"zpatcher/internal/backend/sim"
-	"zpatcher/internal/cardreader"
+	"zflashkit/internal/backend"
+	"zflashkit/internal/backend/sim"
+	"zflashkit/internal/cardreader"
 )
 
 // SimulatorChanged is sent when a control of the simulator changes.
@@ -99,7 +99,7 @@ func (s *Simulator) SetRealCard(real bool) {
 	}
 }
 
-// SetDownloadFails makes the download of ZpatcherOS fail, or succeed.
+// SetDownloadFails makes the download of ZFlashCore fail, or succeed.
 func (s *Simulator) SetDownloadFails(fails bool) {
 	if s.world != nil {
 		s.world.SetDownloadFails(fails)

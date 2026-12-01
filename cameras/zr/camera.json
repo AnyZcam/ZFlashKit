@@ -1,6 +1,7 @@
 {
   "id": "ZR",
   "name": "ZR",
+  "chip": "EXPEED 7",
   "support": "verified",
   "sources": [
     "ZR Reference Guide (PDF Edition): p. 50-52 parts of the camera, p. 73 Fn1 button, p. 88-89 battery and memory cards, p. 100 power switch, p. 108 REC button on the front, p. 110 and 118 memory card access lamp, p. 120 playback button, p. 519 names of the card slots, p. 955 USB connector, p. 957 battery and dimensions",

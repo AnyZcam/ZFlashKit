@@ -1,6 +1,7 @@
 {
   "id": "Z8",
   "name": "Z8",
+  "chip": "EXPEED 7",
   "support": "verified",
   "sources": [
     "Z8 Reference Guide (PDF Edition): p. 36-40 parts of the camera, p. 24 and 41 power switch, p. 81 battery, p. 83-85 memory cards, p. 92 memory card access lamp, p. 444 names of the card slots, p. 1006 USB connectors, p. 1008 battery, p. 1009 dimensions",
