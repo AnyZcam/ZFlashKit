@@ -4,3 +4,9 @@ node_modules/
 /.mygo/
 mygo_windows_*.syso
 .DS_Store
+# ZFlashCli is built from its repository by scripts/build-zfc.sh, which
+# leaves its commit and its licence beside it.
+/resources/*/bin/ZFlashCli
+/resources/*/bin/ZFlashCli.exe
+/resources/ZFlashCli.txt
+/resources/ZFlashCli-LICENSE.txt

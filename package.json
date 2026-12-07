@@ -6,8 +6,10 @@
     "dev": "mygo dev",
     "dev:ios": "mygo dev -platform ios",
     "dev:android": "mygo dev -platform android",
-    "build": "mygo build",
+    "build": "sh scripts/build-zfc.sh && mygo build",
     "generate": "mygo generate",
+    "zfc": "sh scripts/build-zfc.sh",
+    "zfc:host": "sh scripts/build-zfc.sh host",
     "dev:web": "vite",
     "build:web": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit"
