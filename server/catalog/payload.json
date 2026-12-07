@@ -1,8 +1,17 @@
 {
   "schema": 1,
-  "serial": 1,
-  "published": "2026-12-07T16:29:09Z",
+  "serial": 2,
+  "published": "2026-12-07T18:05:35Z",
   "cores": [
+    {
+      "camera": "Z50II",
+      "version": "0.2.0",
+      "date": "2026-12-07",
+      "file": "SAPPLED.BIN",
+      "size": 286636,
+      "sha256": "cbe8e61612358e47bab9bb42e6509706cab9f545eaa33f47ec4dfc433e38ec62",
+      "path": "cores/v0.2.0/SAPP-Z50II-0.2.0.bin"
+    },
     {
       "camera": "Z5II",
       "version": "0.2.0",
