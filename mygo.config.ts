@@ -1,12 +1,24 @@
 import { defineConfig } from "mygo-cli";
 
+// The key installed apps take updates from: the public half of the pair
+// `mygo keygen` makes, whose secret half signs each release. Until it is
+// set, builds have no update of their own, and the app sends its user to
+// the download page instead. A build that tries an update out takes a key
+// and a feed of its own from the environment.
+const updateKey = process.env.ZFLASHKIT_UPDATE_KEY || "";
+const updateFeed = process.env.ZFLASHKIT_UPDATE_URL || "https://dl.anyz.cam/zflashkit";
+
 export default defineConfig({
   name: "ZFlashKit",
+  // What the app's files are named after: kept once a version is out.
+  slug: "zflashkit",
   // A placeholder: set the real reverse-DNS identifier before the first
   // release, and keep it (systems key the app's preferences on it).
   identifier: "com.example.zflashkit",
-  version: "0.1.0",
-  license: "GPL-3.0-only",
+  // The first two numbers are those of the ZFlashCli the app carries and of
+  // the ZFlashCore it works with.
+  version: "0.2.0",
+  license: "CC-BY-NC-SA-4.0",
   // `mygo dev` runs devCommand and loads devUrl; `mygo build` runs
   // buildCommand and embeds frontendDist into the app.
   devUrl: "http://localhost:5173",
@@ -18,6 +30,9 @@ export default defineConfig({
   // The catalogs of the app's messages, a JSON file per language; the CLI
   // writes locales/catalog_gen.go and src/locales.ts from them.
   i18n: { dir: "locales", source: "en" },
+  // Updates come from the app's own address: the files `mygo build` writes
+  // are release files on GitHub, which the server of server/ hands out.
+  ...(updateKey ? { updates: { publicKey: updateKey, url: updateFeed } } : {}),
   macos: {
     infoPlist: {
       // What macOS shows when it asks whether the app may use the card.

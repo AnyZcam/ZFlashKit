@@ -87,9 +87,13 @@ func (r *Reader) PartitionTable(ctx context.Context) (backend.PartitionTable, er
 // AddMBR turns a card that has a GPT only into one with an MBR.
 func (r *Reader) AddMBR(ctx context.Context) error { return failure(r.r.AddMBR(ctx)) }
 
-// CopyOS copies the ZFlashCore image at path to the card's file system.
+// CopyOS copies the ZFlashCore image at path to the card's file system, as
+// the one file a camera starts from: under its own name when a camera
+// starts from a file of that name, and as SAPPLED.BIN otherwise. Other such
+// files on the card are moved aside, and none is deleted.
 func (r *Reader) CopyOS(ctx context.Context, path string, progress func(percent int)) error {
-	return failure(r.r.Copy(ctx, path, progress))
+	_, _, err := r.r.CopyBoot(ctx, path, progress)
+	return failure(err)
 }
 
 // Unmount makes the card safe to remove.

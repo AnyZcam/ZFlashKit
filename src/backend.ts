@@ -19,11 +19,8 @@ import {
 } from "./mygo";
 
 /** The firmware operations, in the order the app lists them. */
-export type Op = "patch" | "revert" | "flash";
-export const OPS: readonly Op[] = ["patch", "revert", "flash"];
-
-/** The stages of a job, in the order they run. */
-export const STAGES = ["battery", "checksum", "upload", "erase", "write", "verify"] as const;
+export type Op = "install" | "revert" | "flash";
+export const OPS: readonly Op[] = ["install", "revert", "flash"];
 
 export interface Backend {
   info: AppInfo;
@@ -99,6 +96,12 @@ function subscribe(fn: () => void) {
 /** The state of the Go side, or null until it is read. */
 export function useBackend(): Backend | null {
   return useSyncExternalStore(subscribe, () => state);
+}
+
+/** How long something took or has run, as 0:38 or 4:07. */
+export function formatDuration(ms: number): string {
+  const seconds = Math.max(0, Math.round(ms / 1000));
+  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
 }
 
 /** A size in bytes as the design writes it: 412 KB, 1.1 MB. */

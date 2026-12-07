@@ -1,6 +1,7 @@
 {
   "id": "ZF",
   "name": "Zf",
+  "core": "M4",
   "chip": "EXPEED 7",
   "support": "verified",
   "sources": [

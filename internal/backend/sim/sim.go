@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -20,10 +21,21 @@ import (
 
 // State is what the Simulator window shows and sets.
 type State struct {
+	// RealCamera hands the camera to the one on this computer's USB: the
+	// controls of the camera below then do nothing.
+	RealCamera bool `json:"realCamera"`
 	// Plugged is whether the camera is on USB.
 	Plugged bool `json:"plugged"`
-	// Restarting is whether the camera is away to restart.
-	Restarting bool `json:"restarting"`
+	// Plugin is where the camera stands with plugins.
+	Plugin backend.PluginState `json:"plugin"`
+	// Core is how the camera's ZFlashCore fits the app: "ok", "old" for one
+	// from before the app's, "new" for one from after it.
+	Core backend.Fit `json:"core"`
+	// Fault is what goes wrong in the next job: "" for nothing, "refused"
+	// for a camera that turns the file down, "interrupted" for a write
+	// that fails halfway, "lost" for a cable that drops out for a moment
+	// while the camera writes.
+	Fault string `json:"fault"`
 	// CardIn is whether a card is in the reader.
 	CardIn bool `json:"cardIn"`
 	// CardKind is the card that is, or will be, inserted.
@@ -35,8 +47,15 @@ type State struct {
 	// WrongFormat makes the card one that is formatted as NTFS, which
 	// the cameras do not read: its owner has to format it.
 	WrongFormat bool `json:"wrongFormat"`
-	// DownloadFails makes the download of ZFlashCore fail halfway.
-	DownloadFails bool `json:"downloadFails"`
+	// Download is how the download of ZFlashCore goes: "" for well,
+	// "offline" for a server that stops answering halfway, "damaged" for a
+	// file that is not the one of the server's list, "none" for a camera
+	// the server has no ZFlashCore for, "app" for one whose builds need a
+	// newer app, "list" for a list of builds the app does not trust.
+	Download string `json:"download"`
+	// RealServer hands the server's part to the real one: the controls of
+	// the server then do nothing.
+	RealServer bool `json:"realServer"`
 	// UpdateAvailable makes the server offer a newer version of the app.
 	UpdateAvailable bool `json:"updateAvailable"`
 	// RealCard hands the memory card step to this computer's own card
@@ -59,8 +78,15 @@ type World struct {
 	camera   []backend.CameraEvents
 	card     []cardWatcher
 	onChange []func(State)
-	restart  *time.Timer
 	version  string
+	// job is the firmware job that runs, or nil.
+	job *job
+}
+
+// job is a firmware job of the simulated camera.
+type job struct {
+	stop      chan struct{}
+	committed bool
 }
 
 // New returns a world with no camera and no card, whose server offers an
@@ -72,8 +98,13 @@ func New(version string) *World {
 			CardKind:        backend.CardCFexpressB,
 			Table:           backend.TableGPT,
 			UpdateAvailable: true,
+			Plugin:          backend.PluginNone,
+			Core:            backend.FitOK,
 		},
-		info: backend.CameraInfo{Firmware: "C2.00", Battery: 78, WriteProtection: true},
+		info: backend.CameraInfo{
+			Firmware: "1.10", Core: backend.Core{Date: "2026-12-07", ID: "simulated"},
+			CardReady: true, Policy: backend.PolicyAll, CanFlash: true,
+		},
 	}
 }
 
@@ -129,26 +160,44 @@ func (w *World) update(change func() (after func())) {
 	}
 }
 
-// link is the camera's connection, with the lock held.
-func (w *World) link() backend.Link {
-	switch {
-	case w.state.Restarting:
-		return backend.LinkRestarting
-	case w.state.Plugged:
-		return backend.LinkConnected
+// The program the app would talk to the simulated camera with, and the
+// ZFlashCore the camera runs: one of its line, one from before it, one from
+// after it.
+const simClient = "0.2.0"
+
+var simCores = map[backend.Fit]string{backend.FitOK: "0.2.0", backend.FitOld: "0.1.0", backend.FitNew: "0.3.0"}
+
+// cameraInfo is what the camera reports, with the lock held.
+func (w *World) cameraInfo() backend.CameraInfo {
+	info := w.info
+	info.Link = backend.LinkDisconnected
+	if w.state.Plugged {
+		info.Link = backend.LinkConnected
 	}
-	return backend.LinkDisconnected
+	info.Core.Version = simCores[w.state.Core]
+	info.Core.Fit, info.Core.Wants = backend.FitOf(info.Core.Version, simClient), backend.Line(simClient)
+	info.Plugin = backend.Plugin{State: w.state.Plugin}
+	switch w.state.Plugin {
+	case backend.PluginInstalled:
+		info.Plugin.Name, info.Plugin.Revertable, info.Plugin.Units = "simulated.zplugin", true, simUnits
+	case backend.PluginInterrupted:
+		info.Plugin.Name, info.Plugin.Revertable = "simulated.zplugin", true
+		info.Plugin.Units, info.Plugin.Done, info.Plugin.Detail = simUnits, simUnits/3, "phase PREPARED"
+	case backend.PluginUnavailable:
+		info.Plugin.Detail = "storage FAILED"
+	}
+	return info
 }
 
 // cameraChanged returns a function that tells the camera's subscribers its
 // state of the moment, with the lock held.
 func (w *World) cameraChanged(logs ...string) func() {
-	link, info := w.link(), w.info
+	info := w.cameraInfo()
 	subs := append([]backend.CameraEvents{}, w.camera...)
 	return func() {
 		for _, s := range subs {
 			if s.Changed != nil {
-				s.Changed(link, info)
+				s.Changed(info)
 			}
 			for _, line := range logs {
 				if s.Log != nil {
@@ -162,13 +211,10 @@ func (w *World) cameraChanged(logs ...string) func() {
 // SetPlugged plugs the camera in, or pulls its cable.
 func (w *World) SetPlugged(plugged bool) {
 	w.update(func() func() {
-		if w.state.Plugged == plugged && !w.state.Restarting {
+		if w.state.Plugged == plugged {
 			return nil
 		}
-		if w.restart != nil {
-			w.restart.Stop()
-		}
-		w.state.Plugged, w.state.Restarting = plugged, false
+		w.state.Plugged = plugged
 		if !plugged {
 			return w.cameraChanged()
 		}
@@ -176,33 +222,55 @@ func (w *World) SetPlugged(plugged bool) {
 			w.model = backend.Models[0]
 		}
 		w.info.Model = w.model
-		return w.cameraChanged(w.ready())
+		return w.cameraChanged("ready, firmware " + w.info.Firmware)
 	})
 }
 
-// ready is what ZFlashCore logs once it is up, with the lock held.
-func (w *World) ready() string {
-	return "ready, firmware " + w.info.Firmware + ", battery " + strconv.Itoa(w.info.Battery) + "%"
-}
-
-// Restart makes a plugged camera go away for a moment, as one that
-// restarts does.
-func (w *World) Restart() {
+// SetPlugin puts the camera in a state of its plugin.
+func (w *World) SetPlugin(state backend.PluginState) {
 	w.update(func() func() {
-		if !w.state.Plugged || w.state.Restarting {
+		switch state {
+		case backend.PluginInstalled, backend.PluginInterrupted, backend.PluginUnavailable:
+		default:
+			state = backend.PluginNone
+		}
+		if w.state.Plugin == state {
 			return nil
 		}
-		w.state.Restarting = true
-		w.restart = time.AfterFunc(2400*time.Millisecond, func() {
-			w.update(func() func() {
-				if !w.state.Restarting {
-					return nil
-				}
-				w.state.Restarting = false
-				return w.cameraChanged(w.ready())
-			})
-		})
+		w.state.Plugin = state
 		return w.cameraChanged()
+	})
+}
+
+// SetCore gives the camera a ZFlashCore that fits the app ("ok"), one from
+// before the app's ("old") or one from after it ("new").
+func (w *World) SetCore(fit backend.Fit) {
+	w.update(func() func() {
+		if _, ok := simCores[fit]; !ok {
+			fit = backend.FitOK
+		}
+		if w.state.Core == fit {
+			return nil
+		}
+		w.state.Core = fit
+		return w.cameraChanged()
+	})
+}
+
+// SetFault chooses what goes wrong in the next job.
+func (w *World) SetFault(fault string) {
+	w.update(func() func() {
+		w.state.Fault = fault
+		return nil
+	})
+}
+
+// SetRealCamera hands the camera to the one on this computer's USB, or
+// back to the simulated one.
+func (w *World) SetRealCamera(real bool) {
+	w.update(func() func() {
+		w.state.RealCamera = real
+		return nil
 	})
 }
 
@@ -331,10 +399,29 @@ func (w *World) SetRealCard(real bool) {
 	})
 }
 
-// SetDownloadFails makes the download of ZFlashCore fail, or succeed.
-func (w *World) SetDownloadFails(fails bool) {
+// downloads are the ways the download of ZFlashCore fails.
+var downloads = map[string]error{
+	"offline": backend.ErrOffline, "damaged": backend.ErrDamaged, "none": backend.ErrNoBuild,
+	"app": backend.ErrAppOld, "list": backend.ErrUntrusted,
+}
+
+// SetDownload chooses how the download of ZFlashCore goes: "" for well, or
+// one of the ways it fails.
+func (w *World) SetDownload(outcome string) {
 	w.update(func() func() {
-		w.state.DownloadFails = fails
+		if downloads[outcome] == nil {
+			outcome = ""
+		}
+		w.state.Download = outcome
+		return nil
+	})
+}
+
+// SetRealServer hands the server's part to the real one, or back to the
+// simulated one.
+func (w *World) SetRealServer(real bool) {
+	w.update(func() func() {
+		w.state.RealServer = real
 		return nil
 	})
 }
@@ -362,73 +449,225 @@ func sleep(ctx context.Context, d time.Duration) error {
 // camera is the world as a backend.Camera.
 type camera World
 
+// simUnits is how many units of flash the simulated plugin changes.
+const simUnits = 33
+
 func (c *camera) Subscribe(events backend.CameraEvents) {
 	w := (*World)(c)
 	w.mu.Lock()
 	w.camera = append(w.camera, events)
-	link, info := w.link(), w.info
+	info := w.cameraInfo()
 	w.mu.Unlock()
 	if events.Changed != nil {
-		events.Changed(link, info)
+		events.Changed(info)
 	}
 }
 
-func (c *camera) SetWriteProtection(ctx context.Context, on bool) error {
+func (c *camera) Info() backend.CameraInfo {
 	w := (*World)(c)
 	w.mu.Lock()
-	if w.link() != backend.LinkConnected {
-		w.mu.Unlock()
-		return backend.ErrNoCamera
-	}
-	w.info.WriteProtection = on
+	defer w.mu.Unlock()
+	return w.cameraInfo()
+}
+
+func (c *camera) Refresh(ctx context.Context) error {
+	w := (*World)(c)
+	w.mu.Lock()
 	after := w.cameraChanged()
 	w.mu.Unlock()
 	after()
 	return nil
 }
 
-// The share of a job at which each stage starts, in percent, and how much
-// each tick adds.
-var (
-	stageStarts = []int{0, 6, 14, 30, 42, 86}
-	tickSteps   = []int{2, 1, 3, 2, 1, 2}
-)
-
-func (c *camera) Run(ctx context.Context, op backend.Op, image backend.Image, progress func(backend.Progress)) error {
+func (c *camera) Files(ctx context.Context) ([]backend.CardFile, error) {
 	w := (*World)(c)
-	percent := 0
-	for tick := 1; ; tick++ {
-		w.mu.Lock()
-		connected := w.link() == backend.LinkConnected
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if !w.state.Plugged {
+		return nil, backend.ErrNoCamera
+	}
+	return []backend.CardFile{{Name: "simulated.zplugin", Size: 1386957}}, nil
+}
+
+// step is a stage of a simulated job, and how long it takes.
+type step struct {
+	stage backend.Stage
+	time  time.Duration
+	// units is whether the stage counts units of flash; bytes whether it
+	// counts the bytes of a file of that size.
+	units bool
+	bytes int64
+}
+
+func (c *camera) Install(ctx context.Context, plugin backend.PluginSource, progress func(backend.Progress)) error {
+	steps := []step{
+		{stage: backend.StageUpload, time: 900 * time.Millisecond, bytes: 1386957},
+		{stage: backend.StageCheck, time: 1500 * time.Millisecond},
+		{stage: backend.StageBackup, time: 800 * time.Millisecond},
+		{stage: backend.StageWrite, time: 3200 * time.Millisecond, units: true},
+		{stage: backend.StageVerify, time: 1200 * time.Millisecond, units: true},
+	}
+	if plugin.Path == "" {
+		steps = steps[1:]
+	}
+	return c.run(ctx, backend.OpInstall, steps, progress)
+}
+
+func (c *camera) Revert(ctx context.Context, progress func(backend.Progress)) error {
+	return c.run(ctx, backend.OpRevert, []step{
+		{stage: backend.StageCheck, time: 1200 * time.Millisecond},
+		{stage: backend.StageWrite, time: 2800 * time.Millisecond, units: true},
+		{stage: backend.StageVerify, time: 1200 * time.Millisecond, units: true},
+		{stage: backend.StageCleanup, time: 500 * time.Millisecond},
+	}, progress)
+}
+
+func (c *camera) Flash(ctx context.Context, images backend.FlashImages, progress func(backend.Progress)) error {
+	return c.run(ctx, backend.OpFlash, []step{
+		{stage: backend.StageUpload, time: 2500 * time.Millisecond, bytes: 88157351},
+		{stage: backend.StageCheck, time: 800 * time.Millisecond},
+		{stage: backend.StageWrite, time: 6000 * time.Millisecond, units: true},
+		{stage: backend.StageVerify, time: 1500 * time.Millisecond, units: true},
+		{stage: backend.StageCleanup, time: 500 * time.Millisecond},
+	}, progress)
+}
+
+func (c *camera) Stop() error {
+	w := (*World)(c)
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	switch {
+	case w.job == nil:
+		return errors.New("no job is running")
+	case w.job.committed:
+		return backend.ErrTooLate
+	}
+	select {
+	case <-w.job.stop:
+	default:
+		close(w.job.stop)
+	}
+	return nil
+}
+
+// run plays a job: its stages one after the other, with what the controls
+// make go wrong, and leaves the camera as the job would.
+func (c *camera) run(ctx context.Context, op backend.Op, steps []step, progress func(backend.Progress)) error {
+	w := (*World)(c)
+	w.mu.Lock()
+	switch {
+	case !w.state.Plugged:
 		w.mu.Unlock()
-		if !connected {
-			return backend.ErrDisconnected
+		return &backend.Failure{Class: backend.FailNotStarted, Reason: backend.ReasonNoCamera}
+	case w.job != nil:
+		w.mu.Unlock()
+		return backend.ErrBusy
+	}
+	j := &job{stop: make(chan struct{})}
+	w.job = j
+	fault := w.state.Fault
+	w.mu.Unlock()
+	defer func() {
+		w.mu.Lock()
+		w.job = nil
+		w.mu.Unlock()
+	}()
+
+	// end leaves the camera in a state of its plugin, and tells of it.
+	end := func(state backend.PluginState, fault bool) {
+		w.update(func() func() {
+			if op != backend.OpFlash || state == backend.PluginInterrupted {
+				w.state.Plugin = state
+			}
+			if fault {
+				w.state.Fault = ""
+			}
+			return w.cameraChanged()
+		})
+	}
+
+	const tick = 100 * time.Millisecond
+	for _, st := range steps {
+		commits := st.stage == backend.StageBackup || st.stage == backend.StageWrite || st.stage == backend.StageVerify || st.stage == backend.StageCleanup
+		if commits {
+			w.mu.Lock()
+			j.committed = true
+			w.mu.Unlock()
 		}
-		stage := backend.Stages[0]
-		for i, start := range stageStarts {
-			if percent >= start {
-				stage = backend.Stages[i]
+		if st.stage == backend.StageCheck && fault == "refused" {
+			if err := sleep(ctx, st.time/2); err != nil {
+				return err
+			}
+			end(w.State().Plugin, true)
+			return &backend.Failure{Class: backend.FailRefused, Reason: backend.ReasonTarget, Text: "ERR PLUGIN target"}
+		}
+		lost := false
+		for elapsed := time.Duration(0); elapsed < st.time; elapsed += tick {
+			p := backend.Progress{Stage: st.stage, Committed: commits}
+			frac := float64(elapsed) / float64(st.time)
+			switch {
+			case st.units:
+				p.Done, p.Total = int64(frac*simUnits), simUnits
+			case st.bytes > 0:
+				p.Done, p.Total, p.Bytes = int64(frac*float64(st.bytes)), st.bytes, true
+			}
+			if op == backend.OpFlash && st.stage == backend.StageWrite {
+				p.Legs = []backend.Leg{
+					{Region: backend.RegionMain, Done: int64(frac * 673), Total: 673, Active: true},
+					{Region: backend.RegionNAND, Done: min(int64(frac*1.6*13368), 13368), Total: 13368, Active: frac < 0.62},
+				}
+			}
+			if st.stage == backend.StageWrite && frac >= 0.5 && fault == "interrupted" {
+				end(backend.PluginInterrupted, true)
+				return &backend.Failure{Class: backend.FailInterrupted, Reason: backend.ReasonVerify, Text: "ERR PLUGIN readback failed_units=00000001"}
+			}
+			// A cable that drops out while the camera writes: the camera
+			// goes on, and the job is followed again once it is back.
+			if st.stage == backend.StageWrite && frac >= 0.4 && fault == "lost" && !lost {
+				lost = true
+				p.Lost = true
+				progress(p)
+				if err := sleep(ctx, 2500*time.Millisecond); err != nil {
+					return err
+				}
+			}
+			w.mu.Lock()
+			plugged := w.state.Plugged
+			w.mu.Unlock()
+			for !plugged {
+				if !commits {
+					return &backend.Failure{Class: backend.FailRefused, Reason: backend.ReasonLost}
+				}
+				p.Lost = true
+				progress(p)
+				if err := sleep(ctx, 300*time.Millisecond); err != nil {
+					return &backend.Failure{Class: backend.FailUnknown}
+				}
+				w.mu.Lock()
+				plugged = w.state.Plugged
+				w.mu.Unlock()
+			}
+			p.Lost = false
+			progress(p)
+			select {
+			case <-ctx.Done():
+				return ctx.Err()
+			case <-j.stop:
+				if !commits {
+					return &backend.Failure{Class: backend.FailStopped}
+				}
+			case <-time.After(tick):
 			}
 		}
-		progress(backend.Progress{Stage: stage, Percent: percent})
-		if percent >= 100 {
-			break
-		}
-		if err := sleep(ctx, 90*time.Millisecond); err != nil {
-			return err
-		}
-		percent = min(100, percent+tickSteps[tick%len(tickSteps)])
 	}
-	w.mu.Lock()
 	switch op {
-	case backend.OpPatch:
-		w.info.Patched = true
+	case backend.OpInstall:
+		end(backend.PluginInstalled, fault != "")
 	case backend.OpRevert:
-		w.info.Patched = false
+		end(backend.PluginNone, fault != "")
+	default:
+		end(w.State().Plugin, fault != "")
 	}
-	after := w.cameraChanged()
-	w.mu.Unlock()
-	after()
 	return nil
 }
 
@@ -508,19 +747,33 @@ type server World
 
 func (s *server) DownloadOS(ctx context.Context, model string, progress func(int)) (string, error) {
 	w := (*World)(s)
+	outcome := func() string {
+		w.mu.Lock()
+		defer w.mu.Unlock()
+		return w.state.Download
+	}
+	// What the server's list says is known before anything is downloaded.
+	switch first := outcome(); first {
+	case "none", "app", "list":
+		if err := sleep(ctx, 400*time.Millisecond); err != nil {
+			return "", err
+		}
+		return "", downloads[first]
+	}
 	for percent := 0; percent < 100; percent += 5 {
 		progress(percent)
 		if err := sleep(ctx, 100*time.Millisecond); err != nil {
 			return "", err
 		}
-		w.mu.Lock()
-		fails := w.state.DownloadFails
-		w.mu.Unlock()
-		if fails && percent >= 40 {
-			return "", errors.New("the server did not answer")
+		if now := outcome(); now == "offline" && percent >= 40 {
+			return "", fmt.Errorf("%w: the simulated server stopped answering", downloads[now])
 		}
 	}
 	progress(100)
+	// A file that is not the one of the list is known once it is all here.
+	if outcome() == "damaged" {
+		return "", downloads["damaged"]
+	}
 	return placeholderOS(model)
 }
 
@@ -551,31 +804,25 @@ func (s *server) LatestRelease(ctx context.Context) (backend.Release, error) {
 	if !w.state.UpdateAvailable {
 		return backend.Release{Version: w.version}, nil
 	}
-	return backend.Release{Version: "0.2.0"}, nil
+	return backend.Release{Version: after(w.version), Notes: simNotes}, nil
 }
 
-func (s *server) Images(ctx context.Context, model string, op backend.Op) ([]backend.Image, error) {
-	m := strings.ToLower(model)
-	const kb, mb = 1 << 10, 1 << 20
-	switch op {
-	case backend.OpPatch:
-		return []backend.Image{
-			{Name: m + "_c2.01_hotfix.bin", Size: 412 * kb},
-			{Name: m + "_c2.01_patch.bin", Size: 11 * mb / 10},
-			{Name: m + "_c2.10_rc1_patch.bin", Size: 14 * mb / 10},
-		}, nil
-	case backend.OpRevert:
-		return []backend.Image{
-			{Name: "backup_c2.00.bin", Size: 8 * mb},
-			{Name: "backup_c1.90.bin", Size: 78 * mb / 10},
-			{Name: "factory_c1.00.bin", Size: 72 * mb / 10},
-		}, nil
-	case backend.OpFlash:
-		return []backend.Image{
-			{Name: m + "_c2.10_full.bin", Size: 82 * mb / 10},
-			{Name: m + "_c2.01_full.bin", Size: 81 * mb / 10},
-			{Name: m + "_c2.00_full.bin", Size: 8 * mb},
-		}, nil
+// simNotes are the release notes of the simulated server's newer version.
+const simNotes = `### Added
+- A simulated new version, to try the update with.
+- Release notes come from the app's CHANGELOG.md, a section a version.
+
+### Fixed
+- Nothing: this version does not exist.`
+
+// after is a version that comes after another: the one that raises its
+// second number.
+func after(version string) string {
+	parts := strings.Split(version, ".")
+	if len(parts) >= 2 {
+		if minor, err := strconv.Atoi(parts[1]); err == nil {
+			return parts[0] + "." + strconv.Itoa(minor+1) + ".0"
+		}
 	}
-	return nil, errors.New("unknown operation " + string(op))
+	return version + ".1"
 }

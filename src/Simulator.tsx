@@ -26,6 +26,29 @@ interface ChoiceProps<T extends string> {
   onChange: (v: T) => void;
 }
 
+/** A choice among more than fit side by side. */
+function Pick<T extends string>({ label, value, options, disabled, onChange }: ChoiceProps<T>) {
+  return (
+    <div className="sim-row">
+      <span>{label}</span>
+      <span className="select" style={{ opacity: disabled ? 0.45 : 1 }}>
+        <select aria-label={label} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value as T)}>
+          {options.map(([v, text]) => (
+            <option key={v} value={v}>
+              {text}
+            </option>
+          ))}
+        </select>
+        <span aria-hidden="true" className="chevron">
+          <svg width="10" height="12" viewBox="0 0 10 12" fill="none" stroke="#FFF" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M2 4.5l3-3 3 3M2 7.5l3 3 3-3" />
+          </svg>
+        </span>
+      </span>
+    </div>
+  );
+}
+
 function Choice<T extends string>({ label, value, options, disabled, onChange }: ChoiceProps<T>) {
   return (
     <div className="sim-row">
@@ -44,38 +67,92 @@ function Choice<T extends string>({ label, value, options, disabled, onChange }:
 export function SimulatorPanel() {
   useLocale();
   const [state, setState] = useState<State | null>(null);
-  // Whether this computer's own card reader can take the memory card step.
+  // Whether this computer's own card reader can take the memory card step,
+  // and whether the camera on its USB can take the simulated one's place.
   const [realCards, setRealCards] = useState(false);
+  const [realCameras, setRealCameras] = useState(false);
+  const [realServers, setRealServers] = useState(false);
   useEffect(() => {
     const off = events.simulator.on(setState);
     Simulator.state().then((s) => setState((now) => now ?? s));
     Simulator.realCardSupported().then(setRealCards);
+    Simulator.realCameraSupported().then(setRealCameras);
+    Simulator.realServerSupported().then(setRealServers);
     return off;
   }, []);
   if (!state) return null;
   const real = state.realCard;
+  const realCamera = state.realCamera;
+  const realServer = state.realServer;
 
   return (
     <div className="sim">
       <section>
         <h2>Camera</h2>
         <div className="group">
+          {realCameras && (
+            <Choice
+              label="Camera"
+              value={realCamera ? "real" : "sim"}
+              options={[
+                ["sim", "Simulated"],
+                ["real", "On USB"],
+              ]}
+              onChange={(v) => Simulator.setRealCamera(v === "real")}
+            />
+          )}
           <div className="sim-row">
             <span className="state">
-              <i className={state.plugged ? "on" : ""} />
-              {state.restarting ? "Restarting" : state.plugged ? "Plugged in" : "Unplugged"}
+              <i className={state.plugged && !realCamera ? "on" : ""} />
+              {realCamera ? "The camera on this computer's USB" : state.plugged ? "Plugged in" : "Unplugged"}
             </span>
-            <button type="button" className="btn" onClick={() => Simulator.setPlugged(!state.plugged)}>
-              {state.plugged ? "Unplug Camera" : "Plug In Camera"}
-            </button>
+            {!realCamera && (
+              <button type="button" className="btn" onClick={() => Simulator.setPlugged(!state.plugged)}>
+                {state.plugged ? "Unplug Camera" : "Plug In Camera"}
+              </button>
+            )}
           </div>
-          <div className="sim-row">
-            <span>Restart</span>
-            <button type="button" className="btn" disabled={!state.plugged || state.restarting} onClick={() => Simulator.restartCamera()}>
-              Restart Camera
-            </button>
-          </div>
+          <Choice
+            label="Plugin"
+            disabled={realCamera}
+            value={state.plugin}
+            options={[
+              ["none", "None"],
+              ["installed", "Installed"],
+              ["interrupted", "Cut short"],
+              ["unavailable", "Lost"],
+            ]}
+            onChange={(v) => Simulator.setPlugin(v)}
+          />
+          <Choice
+            label="ZFlashCore"
+            disabled={realCamera}
+            value={state.core}
+            options={[
+              ["ok", "Fits"],
+              ["old", "Older"],
+              ["new", "Newer"],
+            ]}
+            onChange={(v) => Simulator.setCore(v)}
+          />
+          <Choice
+            label="Next job"
+            disabled={realCamera}
+            value={state.fault}
+            options={[
+              ["", "OK"],
+              ["refused", "Refused"],
+              ["interrupted", "Fails"],
+              ["lost", "Cable"],
+            ]}
+            onChange={(v) => Simulator.setFault(v)}
+          />
         </div>
+        {realCamera && (
+          <p className="sim-note" style={{ marginTop: 6 }}>
+            The app now talks to the real camera: Install, Revert and Flash change its firmware.
+          </p>
+        )}
       </section>
 
       <section>
@@ -136,17 +213,38 @@ export function SimulatorPanel() {
       <section>
         <h2>Server</h2>
         <div className="group">
-          <Choice
+          {realServers && (
+            <Choice
+              label="Server"
+              value={realServer ? "real" : "sim"}
+              options={[
+                ["sim", "Simulated"],
+                ["real", "Real"],
+              ]}
+              onChange={(v) => Simulator.setRealServer(v === "real")}
+            />
+          )}
+          <Pick
             label="ZFlashCore download"
-            value={state.downloadFails ? "fail" : "ok"}
+            disabled={realServer}
+            value={state.download}
             options={[
-              ["ok", "OK"],
-              ["fail", "Fail"],
+              ["", "OK"],
+              ["offline", "Server stops answering"],
+              ["damaged", "Not the listed file"],
+              ["none", "None for this camera"],
+              ["app", "Needs a newer app"],
+              ["list", "List not trusted"],
             ]}
-            onChange={(v) => Simulator.setDownloadFails(v === "fail")}
+            onChange={(v) => Simulator.setDownload(v)}
           />
-          <Toggle label="App update available" on={state.updateAvailable} onChange={(on) => Simulator.setUpdateAvailable(on)} />
+          <Toggle label="App update available" disabled={realServer} on={state.updateAvailable} onChange={(on) => Simulator.setUpdateAvailable(on)} />
         </div>
+        {realServer && (
+          <p className="sim-note" style={{ marginTop: 6 }}>
+            The app now asks the real server for ZFlashCore and for its own updates.
+          </p>
+        )}
       </section>
 
       <p className="sim-note">Stands in for the camera, the card reader and the server until they are built.</p>

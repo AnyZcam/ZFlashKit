@@ -1,12 +1,13 @@
 // Setup, in six steps: choose the camera, prepare the memory card on this
 // computer, put the card and a battery in the camera, start the camera in
 // firmware mode, check its lamp, and connect it over USB.
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Backend } from "./backend";
 import { buttonName, buttonTitle, byChip, cameraOf, cardName, powerTitle, prepIntro, prepTitle } from "./cameras";
 import { t } from "./i18n";
 import { BatteryFigure, CardReaderFigure, ChordFigure, LampFigure, ModelIcon, PrepSign, SlotFigure, UsbFigure } from "./illustrations";
 import { Log, Setup } from "./mygo";
+import { troubleText } from "./pages";
 import { Bar, Icon, Status, type StatusKind } from "./ui";
 import { sideName } from "./words";
 
@@ -15,6 +16,8 @@ interface Props {
   step: number;
   /** The camera connected while the last step waits for it. */
   found: boolean;
+  /** A camera is on the cable and has not answered yet, or does not. */
+  seen: boolean;
   model: string;
   onModel: (model: string) => void;
   onStep: (step: number) => void;
@@ -59,13 +62,36 @@ function CheckRow({ kind, text, basis, children }: { kind: StatusKind; text: str
   );
 }
 
-export function SetupFlow({ backend, step, found, model, onModel, onStep, onRescan, onDone }: Props) {
+/** Brings a part of a step into view when `what` changes to something
+    while the step is shown: the buttons stay at the foot of the window, and
+    in a short window what a step shows next can come up under them. The
+    part stops above the buttons. A step that is opened is left at its top. */
+function useReveal<T extends HTMLElement>(what: string, step: number) {
+  const part = useRef<T>(null);
+  const last = useRef({ what, step });
+  useEffect(() => {
+    const was = last.current;
+    last.current = { what, step };
+    if (!what || was.what === what || was.step !== step) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    part.current?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+  }, [what, step]);
+  return part;
+}
+
+export function SetupFlow({ backend, step, found, seen, model, onModel, onStep, onRescan, onDone }: Props) {
   const { card, info } = backend;
   const [lampNo, setLampNo] = useState(false);
   const go = (n: number) => {
     setLampNo(false);
     onStep(n);
   };
+
+  // A step starts at its top, wherever the last one was scrolled to.
+  const top = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    top.current?.closest(".scroll")?.scrollTo({ top: 0 });
+  }, [step]);
 
   // The camera being set up: its card, its slot, its buttons and its
   // drawings are those of its folder in cameras/.
@@ -98,10 +124,15 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
     format: ["warn", t.rtFormat()],
   };
   const [tableKind, tableText] = table[card.card] ?? table.wait!;
+  // Why ZFlashCore could not be downloaded, where the app can tell.
+  const downloadFailed: Record<string, () => string> = { offline: t.rzOffline, none: t.rzNone, app: t.rzApp, damaged: t.rzDamaged, list: t.rzList };
+  // Trying again helps where the server may answer otherwise next time:
+  // not for a camera it has nothing for, nor for an app that is too old.
+  const retriable = card.reason !== "none" && card.reason !== "app";
   const copy: Record<string, [StatusKind, string]> = {
     idle: ["idle", t.rzIdle()],
     dl: ["spin", t.rzDl()],
-    dlfail: ["warn", t.rzFail()],
+    dlfail: ["warn", (downloadFailed[card.reason] ?? t.rzFail)()],
     run: ["spin", t.rzRun()],
     done: ["ok", t.rzDone()],
   };
@@ -111,8 +142,15 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
     card.unmount === "run" ? ["spin", t.ruRun()] : unmounted ? ["ok", t.ruDone()] : ["idle", t.ruIdle()];
   const cardAlt = card.card === "wait" ? t.cardAltWait() : unmounted ? (card.present ? t.cardAltDone() : t.cardAltOut()) : t.cardAltBusy();
 
+  // What a step shows next comes into view: the card's list once a card is
+  // being read, the note of a lamp that does not blink, and what the last
+  // step says of the camera on the cable.
+  const cardList = useReveal<HTMLDivElement>(card.card === "wait" ? "" : [card.card, card.copy, card.unmount].join(" "), step);
+  const lampNote = useReveal<HTMLDivElement>(lampNo ? "no" : "", step);
+  const usbLine = useReveal<HTMLDivElement>(found ? "found" : seen ? "seen " + backend.camera.trouble : "", step);
+
   return (
-    <div className="page" style={{ gap: 30 }}>
+    <div ref={top} className="page" style={{ gap: 30 }}>
       <div className="ob-head">
         <span>{t.obHead(String(step + 1))}</span>
         <span aria-hidden="true" className="ob-dots">
@@ -153,8 +191,10 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
               </div>
             ))}
           </div>
-          <div className="spacer" />
-          <div className="actions end">
+          {/* The buttons of every step keep their place at the foot of the
+              window: what is too long for it, as this list will be one day,
+              scrolls under them. */}
+          <div className="actions end foot">
             <Continue enabled={!!cameraOf(backend.chosenModel)} onClick={() => go(1)} />
           </div>
         </div>
@@ -162,7 +202,7 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
 
       {step === 1 && card.card !== "error" && (
         <div className="page" style={{ gap: 22 }}>
-          <div className="card figure" style={{ padding: 20 }}>
+          <div className="card figure" style={{ padding: "14px 20px" }}>
             <CardReaderFigure label={cardAlt} sd={sd} waiting={card.card === "wait"} out={cardOut} ejecting={ejecting} />
           </div>
           {/* Once the card is unmounted, all that is left is to take it out; then it is ready. */}
@@ -178,7 +218,7 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
               </span>
             )}
           </Heading>
-          <div className="group">
+          <div ref={cardList} className="group">
             <CheckRow kind={card.card === "wait" ? "spin" : "ok"} text={card.card === "wait" ? t.rcWait() : t.rcOk(card.kind)} basis={card.name ? 200 : undefined}>
               {/* Which of the computer's disks this is, as its reader names it. */}
               {card.card !== "wait" && card.name && (
@@ -201,9 +241,16 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
             </CheckRow>
             <CheckRow kind={copyKind} text={copyText} basis={220}>
               {card.copy === "dlfail" && (
-                <button type="button" className="btn small" onClick={() => Setup.chooseOS().catch(() => {})}>
-                  {t.chooseFile()}
-                </button>
+                <span style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                  {retriable && (
+                    <button type="button" className="btn small" onClick={() => Setup.retryDownload()}>
+                      {t.tryAgain()}
+                    </button>
+                  )}
+                  <button type="button" className="btn small" onClick={() => Setup.chooseOS().catch(() => {})}>
+                    {t.chooseFile()}
+                  </button>
+                </span>
               )}
               {copying && (
                 <span style={{ flex: "1 1 180px", minWidth: 0, display: "flex", alignItems: "center", gap: 10 }}>
@@ -216,8 +263,7 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
             </CheckRow>
             <CheckRow kind={eject[0]} text={eject[1]} />
           </div>
-          <div className="grow" />
-          <div className="actions">
+          <div className="actions foot">
             <Back onClick={() => go(0)} />
             <Continue enabled={cardReady} onClick={() => go(2)} />
           </div>
@@ -252,8 +298,7 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
             </figure>
           </div>
           <Heading title={t.s3Title()} body={t.s3Body()} />
-          <div className="spacer" />
-          <div className="actions">
+          <div className="actions foot">
             <Back onClick={() => go(1)} />
             <Continue onClick={() => go(3)} />
           </div>
@@ -297,8 +342,7 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
             )}
           </div>
           <Heading title={t.s4Title()} body={buttons.length === 3 ? first + t.s4Body(buttonA, buttonB, buttonC) : t.s4NoChord(cam.name)} />
-          <div className="grow" />
-          <div className="actions">
+          <div className="actions foot">
             <Back onClick={() => go(2)} />
             <Continue onClick={() => go(4)} />
           </div>
@@ -312,15 +356,14 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
           </div>
           <Heading title={t.s5Title()} body={t.s5Body()} />
           {lampNo && (
-            <div className="note">
+            <div ref={lampNote} className="note">
               <span>{t.lampNoNote()}</span>
               <button type="button" className="btn small" style={{ boxShadow: "none" }} onClick={() => go(3)}>
                 {t.tryAgain()}
               </button>
             </div>
           )}
-          <div className="grow" />
-          <div className="actions wrap">
+          <div className="actions wrap foot">
             <Back onClick={() => go(3)} />
             <div style={{ display: "flex", gap: 12 }}>
               <button
@@ -347,19 +390,25 @@ export function SetupFlow({ backend, step, found, model, onModel, onStep, onResc
             <UsbFigure label={t.usbAlt()} camera={cam} found={found} />
           </div>
           <Heading title={t.s6Title()} body={t.s6Body()} />
-          <div className="col" style={{ gap: 12 }}>
+          <div ref={usbLine} className="col" style={{ gap: 12 }}>
             <div className="card row tall">
-              <Status kind={found ? "ok" : "spin"} />
-              <span aria-live="polite">{found ? t.usbFound(cameraOf(backend.camera.model)?.name ?? (backend.camera.model || model)) : t.usbWait()}</span>
+              <Status kind={found ? "ok" : seen && backend.camera.trouble ? "warn" : "spin"} />
+              <span aria-live="polite">
+                {found ? t.usbFound(cameraOf(backend.camera.camera)?.name ?? (backend.camera.camera || backend.camera.model || model)) : seen ? troubleText(backend.camera) : t.usbWait()}
+              </span>
             </div>
             {found && (
               <p className="small dim" style={{ margin: 0, padding: "0 4px", animation: "mIn 200ms ease-out" }}>
                 {t.tip()}
               </p>
             )}
+            {!found && !seen && (
+              <p className="small dim" style={{ margin: 0, padding: "0 4px" }}>
+                {info.platform === "windows" ? t.usbHintWin() : t.usbHintMac()}
+              </p>
+            )}
           </div>
-          <div className="grow" />
-          <div className="actions">
+          <div className="actions foot">
             <Back onClick={() => go(4)} />
             <Continue enabled={found} onClick={onDone} />
           </div>

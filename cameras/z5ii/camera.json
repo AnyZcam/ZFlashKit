@@ -1,6 +1,7 @@
 {
   "id": "Z5II",
   "name": "Z5II",
+  "core": "M5",
   "chip": "EXPEED 7",
   "support": "verified",
   "sources": [

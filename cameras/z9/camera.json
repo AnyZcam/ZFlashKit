@@ -1,6 +1,7 @@
 {
   "id": "Z9",
   "name": "Z9",
+  "core": "M7",
   "chip": "EXPEED 7",
   "support": "verified",
   "sources": [

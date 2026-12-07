@@ -57,31 +57,31 @@ func (msgs Messages) Firmware() string {
 	return Catalog.Format(msgs.locale, "firmware", nil)
 }
 
-// Patch says "Write"
+// Patch says "Install"
 // in the language the app shows.
 func Patch() string { return In(i18n.Locale()).Patch() }
 
-// Patch says "Write"
+// Patch says "Install"
 // in the language of msgs.
 func (msgs Messages) Patch() string {
 	return Catalog.Format(msgs.locale, "patch", nil)
 }
 
-// Revert says "Restore"
+// Revert says "Revert"
 // in the language the app shows.
 func Revert() string { return In(i18n.Locale()).Revert() }
 
-// Revert says "Restore"
+// Revert says "Revert"
 // in the language of msgs.
 func (msgs Messages) Revert() string {
 	return Catalog.Format(msgs.locale, "revert", nil)
 }
 
-// PatchLabel says "Patch"
+// PatchLabel says "Plugin"
 // in the language the app shows.
 func PatchLabel() string { return In(i18n.Locale()).PatchLabel() }
 
-// PatchLabel says "Patch"
+// PatchLabel says "Plugin"
 // in the language of msgs.
 func (msgs Messages) PatchLabel() string {
 	return Catalog.Format(msgs.locale, "patchLabel", nil)
@@ -147,16 +147,6 @@ func (msgs Messages) Connected(m string) string {
 	return Catalog.Format(msgs.locale, "connected", map[string]any{"m": m})
 }
 
-// Restarting says "Camera restarting…"
-// in the language the app shows.
-func Restarting() string { return In(i18n.Locale()).Restarting() }
-
-// Restarting says "Camera restarting…"
-// in the language of msgs.
-func (msgs Messages) Restarting() string {
-	return Catalog.Format(msgs.locale, "restarting", nil)
-}
-
 // FwVer says "Firmware {v}"
 // in the language the app shows.
 func FwVer(v string) string { return In(i18n.Locale()).FwVer(v) }
@@ -207,11 +197,11 @@ func (msgs Messages) Ok() string {
 	return Catalog.Format(msgs.locale, "ok", nil)
 }
 
-// Applied says "Applied"
+// Applied says "Installed"
 // in the language the app shows.
 func Applied() string { return In(i18n.Locale()).Applied() }
 
-// Applied says "Applied"
+// Applied says "Installed"
 // in the language of msgs.
 func (msgs Messages) Applied() string {
 	return Catalog.Format(msgs.locale, "applied", nil)
@@ -225,26 +215,6 @@ func None() string { return In(i18n.Locale()).None() }
 // in the language of msgs.
 func (msgs Messages) None() string {
 	return Catalog.Format(msgs.locale, "none", nil)
-}
-
-// On says "On"
-// in the language the app shows.
-func On() string { return In(i18n.Locale()).On() }
-
-// On says "On"
-// in the language of msgs.
-func (msgs Messages) On() string {
-	return Catalog.Format(msgs.locale, "on", nil)
-}
-
-// Off says "Off"
-// in the language the app shows.
-func Off() string { return In(i18n.Locale()).Off() }
-
-// Off says "Off"
-// in the language of msgs.
-func (msgs Messages) Off() string {
-	return Catalog.Format(msgs.locale, "off", nil)
 }
 
 // ObHead says "Set Up Camera · Step {n} of 6"
@@ -277,11 +247,11 @@ func (msgs Messages) S1Body() string {
 	return Catalog.Format(msgs.locale, "s1Body", nil)
 }
 
-// SoonTip says "Not available yet, need your help"
+// SoonTip says "Coming Soon"
 // in the language the app shows.
 func SoonTip() string { return In(i18n.Locale()).SoonTip() }
 
-// SoonTip says "Not available yet, need your help"
+// SoonTip says "Coming Soon"
 // in the language of msgs.
 func (msgs Messages) SoonTip() string {
 	return Catalog.Format(msgs.locale, "soonTip", nil)
@@ -1029,11 +999,11 @@ func (msgs Messages) GoneTitle() string {
 	return Catalog.Format(msgs.locale, "goneTitle", nil)
 }
 
-// GoneBody says "Plug the USB cable back in and the camera will reappear here. If it doesn't, switch the camera off and run setup again."
+// GoneBody says "Plug the USB cable back in and the camera will reappear here. A camera that was restarted into its own firmware is no…"
 // in the language the app shows.
 func GoneBody() string { return In(i18n.Locale()).GoneBody() }
 
-// GoneBody says "Plug the USB cable back in and the camera will reappear here. If it doesn't, switch the camera off and run setup again."
+// GoneBody says "Plug the USB cable back in and the camera will reappear here. A camera that was restarted into its own firmware is no…"
 // in the language of msgs.
 func (msgs Messages) GoneBody() string {
 	return Catalog.Format(msgs.locale, "goneBody", nil)
@@ -1059,36 +1029,6 @@ func (msgs Messages) OverUsb() string {
 	return Catalog.Format(msgs.locale, "overUsb", nil)
 }
 
-// RestartLine says "Restarting. It will reconnect on its own."
-// in the language the app shows.
-func RestartLine() string { return In(i18n.Locale()).RestartLine() }
-
-// RestartLine says "Restarting. It will reconnect on its own."
-// in the language of msgs.
-func (msgs Messages) RestartLine() string {
-	return Catalog.Format(msgs.locale, "restartLine", nil)
-}
-
-// Battery says "Battery"
-// in the language the app shows.
-func Battery() string { return In(i18n.Locale()).Battery() }
-
-// Battery says "Battery"
-// in the language of msgs.
-func (msgs Messages) Battery() string {
-	return Catalog.Format(msgs.locale, "battery", nil)
-}
-
-// Wp says "Bootloader write protection"
-// in the language the app shows.
-func Wp() string { return In(i18n.Locale()).Wp() }
-
-// Wp says "Bootloader write protection"
-// in the language of msgs.
-func (msgs Messages) Wp() string {
-	return Catalog.Format(msgs.locale, "wp", nil)
-}
-
 // OvHint says "Pick an operation below. Nothing is written to the camera until you click Start."
 // in the language the app shows.
 func OvHint() string { return In(i18n.Locale()).OvHint() }
@@ -1099,54 +1039,34 @@ func (msgs Messages) OvHint() string {
 	return Catalog.Format(msgs.locale, "ovHint", nil)
 }
 
-// PatchDesc says "Apply a patch file on top of the firmware already on the camera."
+// PatchDesc says "Install a plugin on top of the firmware already on the camera."
 // in the language the app shows.
 func PatchDesc() string { return In(i18n.Locale()).PatchDesc() }
 
-// PatchDesc says "Apply a patch file on top of the firmware already on the camera."
+// PatchDesc says "Install a plugin on top of the firmware already on the camera."
 // in the language of msgs.
 func (msgs Messages) PatchDesc() string {
 	return Catalog.Format(msgs.locale, "patchDesc", nil)
 }
 
-// RevertDesc says "Remove the applied patch and go back to the previous firmware."
+// RevertDesc says "Remove the installed plugin and return the camera to its original firmware."
 // in the language the app shows.
 func RevertDesc() string { return In(i18n.Locale()).RevertDesc() }
 
-// RevertDesc says "Remove the applied patch and go back to the previous firmware."
+// RevertDesc says "Remove the installed plugin and return the camera to its original firmware."
 // in the language of msgs.
 func (msgs Messages) RevertDesc() string {
 	return Catalog.Format(msgs.locale, "revertDesc", nil)
 }
 
-// FlashDesc says "Write a complete firmware image to the camera."
+// FlashDesc says "Write complete firmware images to the camera."
 // in the language the app shows.
 func FlashDesc() string { return In(i18n.Locale()).FlashDesc() }
 
-// FlashDesc says "Write a complete firmware image to the camera."
+// FlashDesc says "Write complete firmware images to the camera."
 // in the language of msgs.
 func (msgs Messages) FlashDesc() string {
 	return Catalog.Format(msgs.locale, "flashDesc", nil)
-}
-
-// FwImage says "Firmware Image"
-// in the language the app shows.
-func FwImage() string { return In(i18n.Locale()).FwImage() }
-
-// FwImage says "Firmware Image"
-// in the language of msgs.
-func (msgs Messages) FwImage() string {
-	return Catalog.Format(msgs.locale, "fwImage", nil)
-}
-
-// OrBin says "Or use a .bin file from this computer"
-// in the language the app shows.
-func OrBin() string { return In(i18n.Locale()).OrBin() }
-
-// OrBin says "Or use a .bin file from this computer"
-// in the language of msgs.
-func (msgs Messages) OrBin() string {
-	return Catalog.Format(msgs.locale, "orBin", nil)
 }
 
 // ChooseFile says "Choose File…"
@@ -1179,81 +1099,31 @@ func (msgs Messages) CkUsb() string {
 	return Catalog.Format(msgs.locale, "ckUsb", nil)
 }
 
-// CkHand says "File chosen by hand. Make sure it is meant for the {m}."
-// in the language the app shows.
-func CkHand(m string) string { return In(i18n.Locale()).CkHand(m) }
-
-// CkHand says "File chosen by hand. Make sure it is meant for the {m}."
-// in the language of msgs.
-func (msgs Messages) CkHand(m string) string {
-	return Catalog.Format(msgs.locale, "ckHand", map[string]any{"m": m})
-}
-
-// CkBuilt says "Image is built for the {m}"
-// in the language the app shows.
-func CkBuilt(m string) string { return In(i18n.Locale()).CkBuilt(m) }
-
-// CkBuilt says "Image is built for the {m}"
-// in the language of msgs.
-func (msgs Messages) CkBuilt(m string) string {
-	return Catalog.Format(msgs.locale, "ckBuilt", map[string]any{"m": m})
-}
-
-// CkBatt says "Battery level is high enough"
-// in the language the app shows.
-func CkBatt() string { return In(i18n.Locale()).CkBatt() }
-
-// CkBatt says "Battery level is high enough"
-// in the language of msgs.
-func (msgs Messages) CkBatt() string {
-	return Catalog.Format(msgs.locale, "ckBatt", nil)
-}
-
-// CkWp says "Bootloader is write-protected"
-// in the language the app shows.
-func CkWp() string { return In(i18n.Locale()).CkWp() }
-
-// CkWp says "Bootloader is write-protected"
-// in the language of msgs.
-func (msgs Messages) CkWp() string {
-	return Catalog.Format(msgs.locale, "ckWp", nil)
-}
-
-// CkWpOff says "Bootloader write protection is off"
-// in the language the app shows.
-func CkWpOff() string { return In(i18n.Locale()).CkWpOff() }
-
-// CkWpOff says "Bootloader write protection is off"
-// in the language of msgs.
-func (msgs Messages) CkWpOff() string {
-	return Catalog.Format(msgs.locale, "ckWpOff", nil)
-}
-
-// Ack says "I'll keep the camera connected and powered on"
+// Ack says "The battery is charged, and I'll keep the camera connected and powered on"
 // in the language the app shows.
 func Ack() string { return In(i18n.Locale()).Ack() }
 
-// Ack says "I'll keep the camera connected and powered on"
+// Ack says "The battery is charged, and I'll keep the camera connected and powered on"
 // in the language of msgs.
 func (msgs Messages) Ack() string {
 	return Catalog.Format(msgs.locale, "ack", nil)
 }
 
-// PatchStart says "Start Write"
+// PatchStart says "Start Install"
 // in the language the app shows.
 func PatchStart() string { return In(i18n.Locale()).PatchStart() }
 
-// PatchStart says "Start Write"
+// PatchStart says "Start Install"
 // in the language of msgs.
 func (msgs Messages) PatchStart() string {
 	return Catalog.Format(msgs.locale, "patchStart", nil)
 }
 
-// RevertStart says "Start Restore"
+// RevertStart says "Start Revert"
 // in the language the app shows.
 func RevertStart() string { return In(i18n.Locale()).RevertStart() }
 
-// RevertStart says "Start Restore"
+// RevertStart says "Start Revert"
 // in the language of msgs.
 func (msgs Messages) RevertStart() string {
 	return Catalog.Format(msgs.locale, "revertStart", nil)
@@ -1269,21 +1139,21 @@ func (msgs Messages) FlashStart() string {
 	return Catalog.Format(msgs.locale, "flashStart", nil)
 }
 
-// PatchIng says "Writing…"
+// PatchIng says "Installing…"
 // in the language the app shows.
 func PatchIng() string { return In(i18n.Locale()).PatchIng() }
 
-// PatchIng says "Writing…"
+// PatchIng says "Installing…"
 // in the language of msgs.
 func (msgs Messages) PatchIng() string {
 	return Catalog.Format(msgs.locale, "patchIng", nil)
 }
 
-// RevertIng says "Restoring…"
+// RevertIng says "Reverting…"
 // in the language the app shows.
 func RevertIng() string { return In(i18n.Locale()).RevertIng() }
 
-// RevertIng says "Restoring…"
+// RevertIng says "Reverting…"
 // in the language of msgs.
 func (msgs Messages) RevertIng() string {
 	return Catalog.Format(msgs.locale, "revertIng", nil)
@@ -1309,104 +1179,24 @@ func (msgs Messages) Progress() string {
 	return Catalog.Format(msgs.locale, "progress", nil)
 }
 
-// StBatt says "Check battery"
-// in the language the app shows.
-func StBatt() string { return In(i18n.Locale()).StBatt() }
-
-// StBatt says "Check battery"
-// in the language of msgs.
-func (msgs Messages) StBatt() string {
-	return Catalog.Format(msgs.locale, "stBatt", nil)
-}
-
-// StSum says "Verify image checksum"
-// in the language the app shows.
-func StSum() string { return In(i18n.Locale()).StSum() }
-
-// StSum says "Verify image checksum"
-// in the language of msgs.
-func (msgs Messages) StSum() string {
-	return Catalog.Format(msgs.locale, "stSum", nil)
-}
-
-// StUp says "Upload image to camera"
+// StUp says "Send the file to the camera's card"
 // in the language the app shows.
 func StUp() string { return In(i18n.Locale()).StUp() }
 
-// StUp says "Upload image to camera"
+// StUp says "Send the file to the camera's card"
 // in the language of msgs.
 func (msgs Messages) StUp() string {
 	return Catalog.Format(msgs.locale, "stUp", nil)
 }
 
-// StErase says "Erase target region"
-// in the language the app shows.
-func StErase() string { return In(i18n.Locale()).StErase() }
-
-// StErase says "Erase target region"
-// in the language of msgs.
-func (msgs Messages) StErase() string {
-	return Catalog.Format(msgs.locale, "stErase", nil)
-}
-
-// StVerify says "Verify write"
+// StVerify says "Verify"
 // in the language the app shows.
 func StVerify() string { return In(i18n.Locale()).StVerify() }
 
-// StVerify says "Verify write"
+// StVerify says "Verify"
 // in the language of msgs.
 func (msgs Messages) StVerify() string {
 	return Catalog.Format(msgs.locale, "stVerify", nil)
-}
-
-// PatchVerb says "Apply patch"
-// in the language the app shows.
-func PatchVerb() string { return In(i18n.Locale()).PatchVerb() }
-
-// PatchVerb says "Apply patch"
-// in the language of msgs.
-func (msgs Messages) PatchVerb() string {
-	return Catalog.Format(msgs.locale, "patchVerb", nil)
-}
-
-// RevertVerb says "Restore backup"
-// in the language the app shows.
-func RevertVerb() string { return In(i18n.Locale()).RevertVerb() }
-
-// RevertVerb says "Restore backup"
-// in the language of msgs.
-func (msgs Messages) RevertVerb() string {
-	return Catalog.Format(msgs.locale, "revertVerb", nil)
-}
-
-// FlashVerb says "Write image"
-// in the language the app shows.
-func FlashVerb() string { return In(i18n.Locale()).FlashVerb() }
-
-// FlashVerb says "Write image"
-// in the language of msgs.
-func (msgs Messages) FlashVerb() string {
-	return Catalog.Format(msgs.locale, "flashVerb", nil)
-}
-
-// BlSkip says "(bootloader region skipped)"
-// in the language the app shows.
-func BlSkip() string { return In(i18n.Locale()).BlSkip() }
-
-// BlSkip says "(bootloader region skipped)"
-// in the language of msgs.
-func (msgs Messages) BlSkip() string {
-	return Catalog.Format(msgs.locale, "blSkip", nil)
-}
-
-// BlIncl says "(including bootloader region)"
-// in the language the app shows.
-func BlIncl() string { return In(i18n.Locale()).BlIncl() }
-
-// BlIncl says "(including bootloader region)"
-// in the language of msgs.
-func (msgs Messages) BlIncl() string {
-	return Catalog.Format(msgs.locale, "blIncl", nil)
 }
 
 // DontDisc says "Don't disconnect or turn off the camera."
@@ -1419,21 +1209,21 @@ func (msgs Messages) DontDisc() string {
 	return Catalog.Format(msgs.locale, "dontDisc", nil)
 }
 
-// PatchDone says "Patch Applied"
+// PatchDone says "Plugin Installed"
 // in the language the app shows.
 func PatchDone() string { return In(i18n.Locale()).PatchDone() }
 
-// PatchDone says "Patch Applied"
+// PatchDone says "Plugin Installed"
 // in the language of msgs.
 func (msgs Messages) PatchDone() string {
 	return Catalog.Format(msgs.locale, "patchDone", nil)
 }
 
-// RevertDone says "Patch Reverted"
+// RevertDone says "Plugin Reverted"
 // in the language the app shows.
 func RevertDone() string { return In(i18n.Locale()).RevertDone() }
 
-// RevertDone says "Patch Reverted"
+// RevertDone says "Plugin Reverted"
 // in the language of msgs.
 func (msgs Messages) RevertDone() string {
 	return Catalog.Format(msgs.locale, "revertDone", nil)
@@ -1449,54 +1239,34 @@ func (msgs Messages) FlashDone() string {
 	return Catalog.Format(msgs.locale, "flashDone", nil)
 }
 
-// PatchDoneBody says "Take the battery out and put it back in, then press the power button to restart the camera with the patched firmware."
+// PatchDoneBody says "Take the battery out and put it back in, then press the power button to restart the camera with the plugin installed."
 // in the language the app shows.
 func PatchDoneBody() string { return In(i18n.Locale()).PatchDoneBody() }
 
-// PatchDoneBody says "Take the battery out and put it back in, then press the power button to restart the camera with the patched firmware."
+// PatchDoneBody says "Take the battery out and put it back in, then press the power button to restart the camera with the plugin installed."
 // in the language of msgs.
 func (msgs Messages) PatchDoneBody() string {
 	return Catalog.Format(msgs.locale, "patchDoneBody", nil)
 }
 
-// RevertDoneBody says "The camera is back on its previous firmware."
+// RevertDoneBody says "The camera is back on its original firmware. Restart it to use it normally."
 // in the language the app shows.
 func RevertDoneBody() string { return In(i18n.Locale()).RevertDoneBody() }
 
-// RevertDoneBody says "The camera is back on its previous firmware."
+// RevertDoneBody says "The camera is back on its original firmware. Restart it to use it normally."
 // in the language of msgs.
 func (msgs Messages) RevertDoneBody() string {
 	return Catalog.Format(msgs.locale, "revertDoneBody", nil)
 }
 
-// FlashDoneBody says "Reboot the camera to start the new firmware."
+// FlashDoneBody says "Restart the camera to start the new firmware."
 // in the language the app shows.
 func FlashDoneBody() string { return In(i18n.Locale()).FlashDoneBody() }
 
-// FlashDoneBody says "Reboot the camera to start the new firmware."
+// FlashDoneBody says "Restart the camera to start the new firmware."
 // in the language of msgs.
 func (msgs Messages) FlashDoneBody() string {
 	return Catalog.Format(msgs.locale, "flashDoneBody", nil)
-}
-
-// LostTitle says "Connection Lost"
-// in the language the app shows.
-func LostTitle() string { return In(i18n.Locale()).LostTitle() }
-
-// LostTitle says "Connection Lost"
-// in the language of msgs.
-func (msgs Messages) LostTitle() string {
-	return Catalog.Format(msgs.locale, "lostTitle", nil)
-}
-
-// LostBody says "The camera was disconnected while firmware was being written. Reconnect the camera, then run {op} again."
-// in the language the app shows.
-func LostBody(op string) string { return In(i18n.Locale()).LostBody(op) }
-
-// LostBody says "The camera was disconnected while firmware was being written. Reconnect the camera, then run {op} again."
-// in the language of msgs.
-func (msgs Messages) LostBody(op string) string {
-	return Catalog.Format(msgs.locale, "lostBody", map[string]any{"op": op})
 }
 
 // LogNote says "Everything ZFlashKit and ZFlashCore have done in this session, newest last."
@@ -1589,6 +1359,26 @@ func (msgs Messages) LangDesc() string {
 	return Catalog.Format(msgs.locale, "langDesc", nil)
 }
 
+// CheckUpdates says "Check for updates on startup"
+// in the language the app shows.
+func CheckUpdates() string { return In(i18n.Locale()).CheckUpdates() }
+
+// CheckUpdates says "Check for updates on startup"
+// in the language of msgs.
+func (msgs Messages) CheckUpdates() string {
+	return Catalog.Format(msgs.locale, "checkUpdates", nil)
+}
+
+// CheckUpdatesDesc says "ZFlashKit looks for a newer version each time it starts."
+// in the language the app shows.
+func CheckUpdatesDesc() string { return In(i18n.Locale()).CheckUpdatesDesc() }
+
+// CheckUpdatesDesc says "ZFlashKit looks for a newer version each time it starts."
+// in the language of msgs.
+func (msgs Messages) CheckUpdatesDesc() string {
+	return Catalog.Format(msgs.locale, "checkUpdatesDesc", nil)
+}
+
 // Version says "Version"
 // in the language the app shows.
 func Version() string { return In(i18n.Locale()).Version() }
@@ -1597,86 +1387,6 @@ func Version() string { return In(i18n.Locale()).Version() }
 // in the language of msgs.
 func (msgs Messages) Version() string {
 	return Catalog.Format(msgs.locale, "version", nil)
-}
-
-// WpDesc says "Blocks every write to the bootloader region."
-// in the language the app shows.
-func WpDesc() string { return In(i18n.Locale()).WpDesc() }
-
-// WpDesc says "Blocks every write to the bootloader region."
-// in the language of msgs.
-func (msgs Messages) WpDesc() string {
-	return Catalog.Format(msgs.locale, "wpDesc", nil)
-}
-
-// NoteStored says "This is stored on the camera."
-// in the language the app shows.
-func NoteStored() string { return In(i18n.Locale()).NoteStored() }
-
-// NoteStored says "This is stored on the camera."
-// in the language of msgs.
-func (msgs Messages) NoteStored() string {
-	return Catalog.Format(msgs.locale, "noteStored", nil)
-}
-
-// NoteLocked says "Locked while a job is running."
-// in the language the app shows.
-func NoteLocked() string { return In(i18n.Locale()).NoteLocked() }
-
-// NoteLocked says "Locked while a job is running."
-// in the language of msgs.
-func (msgs Messages) NoteLocked() string {
-	return Catalog.Format(msgs.locale, "noteLocked", nil)
-}
-
-// NoteConnect says "Connect a camera to change this."
-// in the language the app shows.
-func NoteConnect() string { return In(i18n.Locale()).NoteConnect() }
-
-// NoteConnect says "Connect a camera to change this."
-// in the language of msgs.
-func (msgs Messages) NoteConnect() string {
-	return Catalog.Format(msgs.locale, "noteConnect", nil)
-}
-
-// MTitle says "Turn off bootloader write protection?"
-// in the language the app shows.
-func MTitle() string { return In(i18n.Locale()).MTitle() }
-
-// MTitle says "Turn off bootloader write protection?"
-// in the language of msgs.
-func (msgs Messages) MTitle() string {
-	return Catalog.Format(msgs.locale, "mTitle", nil)
-}
-
-// MBody says "Writes to the bootloader region will no longer be blocked. A bad write there can brick the camera, and it cannot be r…"
-// in the language the app shows.
-func MBody() string { return In(i18n.Locale()).MBody() }
-
-// MBody says "Writes to the bootloader region will no longer be blocked. A bad write there can brick the camera, and it cannot be r…"
-// in the language of msgs.
-func (msgs Messages) MBody() string {
-	return Catalog.Format(msgs.locale, "mBody", nil)
-}
-
-// KeepOn says "Keep On"
-// in the language the app shows.
-func KeepOn() string { return In(i18n.Locale()).KeepOn() }
-
-// KeepOn says "Keep On"
-// in the language of msgs.
-func (msgs Messages) KeepOn() string {
-	return Catalog.Format(msgs.locale, "keepOn", nil)
-}
-
-// TurnOff says "Turn Off"
-// in the language the app shows.
-func TurnOff() string { return In(i18n.Locale()).TurnOff() }
-
-// TurnOff says "Turn Off"
-// in the language of msgs.
-func (msgs Messages) TurnOff() string {
-	return Catalog.Format(msgs.locale, "turnOff", nil)
 }
 
 // S2Card says "Use an empty or backed-up card to avoid a small risk of data loss."
@@ -1699,14 +1409,64 @@ func (msgs Messages) RzDl() string {
 	return Catalog.Format(msgs.locale, "rzDl", nil)
 }
 
-// RzFail says "Couldn't download ZFlashCore. Choose your own copy instead."
+// RzFail says "Couldn't download ZFlashCore. Try again, or choose your own copy."
 // in the language the app shows.
 func RzFail() string { return In(i18n.Locale()).RzFail() }
 
-// RzFail says "Couldn't download ZFlashCore. Choose your own copy instead."
+// RzFail says "Couldn't download ZFlashCore. Try again, or choose your own copy."
 // in the language of msgs.
 func (msgs Messages) RzFail() string {
 	return Catalog.Format(msgs.locale, "rzFail", nil)
+}
+
+// RzOffline says "Couldn't reach the ZFlashKit server. Check the internet connection and try again, or choose your own copy of ZFlashCore."
+// in the language the app shows.
+func RzOffline() string { return In(i18n.Locale()).RzOffline() }
+
+// RzOffline says "Couldn't reach the ZFlashKit server. Check the internet connection and try again, or choose your own copy of ZFlashCore."
+// in the language of msgs.
+func (msgs Messages) RzOffline() string {
+	return Catalog.Format(msgs.locale, "rzOffline", nil)
+}
+
+// RzNone says "The server has no ZFlashCore for this camera yet. Choose your own copy instead."
+// in the language the app shows.
+func RzNone() string { return In(i18n.Locale()).RzNone() }
+
+// RzNone says "The server has no ZFlashCore for this camera yet. Choose your own copy instead."
+// in the language of msgs.
+func (msgs Messages) RzNone() string {
+	return Catalog.Format(msgs.locale, "rzNone", nil)
+}
+
+// RzApp says "The ZFlashCore for this camera needs a newer ZFlashKit. Update ZFlashKit, or choose your own copy."
+// in the language the app shows.
+func RzApp() string { return In(i18n.Locale()).RzApp() }
+
+// RzApp says "The ZFlashCore for this camera needs a newer ZFlashKit. Update ZFlashKit, or choose your own copy."
+// in the language of msgs.
+func (msgs Messages) RzApp() string {
+	return Catalog.Format(msgs.locale, "rzApp", nil)
+}
+
+// RzDamaged says "The download wasn't the file the server lists, so it wasn't used. Try again, or choose your own copy."
+// in the language the app shows.
+func RzDamaged() string { return In(i18n.Locale()).RzDamaged() }
+
+// RzDamaged says "The download wasn't the file the server lists, so it wasn't used. Try again, or choose your own copy."
+// in the language of msgs.
+func (msgs Messages) RzDamaged() string {
+	return Catalog.Format(msgs.locale, "rzDamaged", nil)
+}
+
+// RzList says "The server's list of ZFlashCore builds couldn't be verified, so nothing was downloaded. Try again later, or choose yo…"
+// in the language the app shows.
+func RzList() string { return In(i18n.Locale()).RzList() }
+
+// RzList says "The server's list of ZFlashCore builds couldn't be verified, so nothing was downloaded. Try again later, or choose yo…"
+// in the language of msgs.
+func (msgs Messages) RzList() string {
+	return Catalog.Format(msgs.locale, "rzList", nil)
 }
 
 // Copy says "Copy"
@@ -1769,6 +1529,96 @@ func (msgs Messages) Update(v string) string {
 	return Catalog.Format(msgs.locale, "update", map[string]any{"v": v})
 }
 
+// UpdTitle says "ZFlashKit {v} is available"
+// in the language the app shows.
+func UpdTitle(v string) string { return In(i18n.Locale()).UpdTitle(v) }
+
+// UpdTitle says "ZFlashKit {v} is available"
+// in the language of msgs.
+func (msgs Messages) UpdTitle(v string) string {
+	return Catalog.Format(msgs.locale, "updTitle", map[string]any{"v": v})
+}
+
+// UpdInstall says "Install and Restart"
+// in the language the app shows.
+func UpdInstall() string { return In(i18n.Locale()).UpdInstall() }
+
+// UpdInstall says "Install and Restart"
+// in the language of msgs.
+func (msgs Messages) UpdInstall() string {
+	return Catalog.Format(msgs.locale, "updInstall", nil)
+}
+
+// UpdLater says "Later"
+// in the language the app shows.
+func UpdLater() string { return In(i18n.Locale()).UpdLater() }
+
+// UpdLater says "Later"
+// in the language of msgs.
+func (msgs Messages) UpdLater() string {
+	return Catalog.Format(msgs.locale, "updLater", nil)
+}
+
+// UpdPage says "Open Download Page"
+// in the language the app shows.
+func UpdPage() string { return In(i18n.Locale()).UpdPage() }
+
+// UpdPage says "Open Download Page"
+// in the language of msgs.
+func (msgs Messages) UpdPage() string {
+	return Catalog.Format(msgs.locale, "updPage", nil)
+}
+
+// UpdProgress says "Downloading the update… {p}%"
+// in the language the app shows.
+func UpdProgress(p string) string { return In(i18n.Locale()).UpdProgress(p) }
+
+// UpdProgress says "Downloading the update… {p}%"
+// in the language of msgs.
+func (msgs Messages) UpdProgress(p string) string {
+	return Catalog.Format(msgs.locale, "updProgress", map[string]any{"p": p})
+}
+
+// UpdFailed says "The update couldn't be installed. Try again later."
+// in the language the app shows.
+func UpdFailed() string { return In(i18n.Locale()).UpdFailed() }
+
+// UpdFailed says "The update couldn't be installed. Try again later."
+// in the language of msgs.
+func (msgs Messages) UpdFailed() string {
+	return Catalog.Format(msgs.locale, "updFailed", nil)
+}
+
+// UpdReady says "The update is downloaded. ZFlashKit installs it when it restarts."
+// in the language the app shows.
+func UpdReady() string { return In(i18n.Locale()).UpdReady() }
+
+// UpdReady says "The update is downloaded. ZFlashKit installs it when it restarts."
+// in the language of msgs.
+func (msgs Messages) UpdReady() string {
+	return Catalog.Format(msgs.locale, "updReady", nil)
+}
+
+// UpdRestart says "Restart Now"
+// in the language the app shows.
+func UpdRestart() string { return In(i18n.Locale()).UpdRestart() }
+
+// UpdRestart says "Restart Now"
+// in the language of msgs.
+func (msgs Messages) UpdRestart() string {
+	return Catalog.Format(msgs.locale, "updRestart", nil)
+}
+
+// UpdBusy says "Finish the job on the camera first"
+// in the language the app shows.
+func UpdBusy() string { return In(i18n.Locale()).UpdBusy() }
+
+// UpdBusy says "Finish the job on the camera first"
+// in the language of msgs.
+func (msgs Messages) UpdBusy() string {
+	return Catalog.Format(msgs.locale, "updBusy", nil)
+}
+
 // DisclaimerBody says "ZFlashKit is an independent project. It is not affiliated with, endorsed by or supported by Nikon. It is provided for…"
 // in the language the app shows.
 func DisclaimerBody() string { return In(i18n.Locale()).DisclaimerBody() }
@@ -1777,4 +1627,1338 @@ func DisclaimerBody() string { return In(i18n.Locale()).DisclaimerBody() }
 // in the language of msgs.
 func (msgs Messages) DisclaimerBody() string {
 	return Catalog.Format(msgs.locale, "disclaimerBody", nil)
+}
+
+// RiskBody says "Writing firmware can permanently damage a camera, and may void its warranty. The software is provided as is, with no …"
+// in the language the app shows.
+func RiskBody() string { return In(i18n.Locale()).RiskBody() }
+
+// RiskBody says "Writing firmware can permanently damage a camera, and may void its warranty. The software is provided as is, with no …"
+// in the language of msgs.
+func (msgs Messages) RiskBody() string {
+	return Catalog.Format(msgs.locale, "riskBody", nil)
+}
+
+// AgreeLine says "I'm willing to sacrifice my camera, and take full responsibility for any damage to the camera."
+// in the language the app shows.
+func AgreeLine() string { return In(i18n.Locale()).AgreeLine() }
+
+// AgreeLine says "I'm willing to sacrifice my camera, and take full responsibility for any damage to the camera."
+// in the language of msgs.
+func (msgs Messages) AgreeLine() string {
+	return Catalog.Format(msgs.locale, "agreeLine", nil)
+}
+
+// Agree says "Agree"
+// in the language the app shows.
+func Agree() string { return In(i18n.Locale()).Agree() }
+
+// Agree says "Agree"
+// in the language of msgs.
+func (msgs Messages) Agree() string {
+	return Catalog.Format(msgs.locale, "agree", nil)
+}
+
+// Exit says "Exit"
+// in the language the app shows.
+func Exit() string { return In(i18n.Locale()).Exit() }
+
+// Exit says "Exit"
+// in the language of msgs.
+func (msgs Messages) Exit() string {
+	return Catalog.Format(msgs.locale, "exit", nil)
+}
+
+// Found says "Camera found…"
+// in the language the app shows.
+func Found() string { return In(i18n.Locale()).Found() }
+
+// Found says "Camera found…"
+// in the language of msgs.
+func (msgs Messages) Found() string {
+	return Catalog.Format(msgs.locale, "found", nil)
+}
+
+// FoundBusy says "Camera port in use"
+// in the language the app shows.
+func FoundBusy() string { return In(i18n.Locale()).FoundBusy() }
+
+// FoundBusy says "Camera port in use"
+// in the language of msgs.
+func (msgs Messages) FoundBusy() string {
+	return Catalog.Format(msgs.locale, "foundBusy", nil)
+}
+
+// FoundSilent says "Camera not answering"
+// in the language the app shows.
+func FoundSilent() string { return In(i18n.Locale()).FoundSilent() }
+
+// FoundSilent says "Camera not answering"
+// in the language of msgs.
+func (msgs Messages) FoundSilent() string {
+	return Catalog.Format(msgs.locale, "foundSilent", nil)
+}
+
+// UsbReading says "Camera found. Reading it…"
+// in the language the app shows.
+func UsbReading() string { return In(i18n.Locale()).UsbReading() }
+
+// UsbReading says "Camera found. Reading it…"
+// in the language of msgs.
+func (msgs Messages) UsbReading() string {
+	return Catalog.Format(msgs.locale, "usbReading", nil)
+}
+
+// UsbBusy says "The camera is on USB, but another program is using its port. Close that program and the app will connect on its own."
+// in the language the app shows.
+func UsbBusy() string { return In(i18n.Locale()).UsbBusy() }
+
+// UsbBusy says "The camera is on USB, but another program is using its port. Close that program and the app will connect on its own."
+// in the language of msgs.
+func (msgs Messages) UsbBusy() string {
+	return Catalog.Format(msgs.locale, "usbBusy", nil)
+}
+
+// UsbSilent says "The camera is on USB but doesn't answer. Check that its lamp is blinking, or switch it off and start it in firmware m…"
+// in the language the app shows.
+func UsbSilent() string { return In(i18n.Locale()).UsbSilent() }
+
+// UsbSilent says "The camera is on USB but doesn't answer. Check that its lamp is blinking, or switch it off and start it in firmware m…"
+// in the language of msgs.
+func (msgs Messages) UsbSilent() string {
+	return Catalog.Format(msgs.locale, "usbSilent", nil)
+}
+
+// UsbHelper says "A camera is on USB, but this copy of ZFlashKit is missing the part that talks to it. Reinstall the app."
+// in the language the app shows.
+func UsbHelper() string { return In(i18n.Locale()).UsbHelper() }
+
+// UsbHelper says "A camera is on USB, but this copy of ZFlashKit is missing the part that talks to it. Reinstall the app."
+// in the language of msgs.
+func (msgs Messages) UsbHelper() string {
+	return Catalog.Format(msgs.locale, "usbHelper", nil)
+}
+
+// UsbHintMac says "If macOS asks whether to allow the accessory to connect, choose Allow."
+// in the language the app shows.
+func UsbHintMac() string { return In(i18n.Locale()).UsbHintMac() }
+
+// UsbHintMac says "If macOS asks whether to allow the accessory to connect, choose Allow."
+// in the language of msgs.
+func (msgs Messages) UsbHintMac() string {
+	return Catalog.Format(msgs.locale, "usbHintMac", nil)
+}
+
+// UsbHintWin says "The first time, Windows needs a few seconds to set up the connection."
+// in the language the app shows.
+func UsbHintWin() string { return In(i18n.Locale()).UsbHintWin() }
+
+// UsbHintWin says "The first time, Windows needs a few seconds to set up the connection."
+// in the language of msgs.
+func (msgs Messages) UsbHintWin() string {
+	return Catalog.Format(msgs.locale, "usbHintWin", nil)
+}
+
+// Core says "ZFlashCore"
+// in the language the app shows.
+func Core() string { return In(i18n.Locale()).Core() }
+
+// Core says "ZFlashCore"
+// in the language of msgs.
+func (msgs Messages) Core() string {
+	return Catalog.Format(msgs.locale, "core", nil)
+}
+
+// CoreDev says "development build"
+// in the language the app shows.
+func CoreDev() string { return In(i18n.Locale()).CoreDev() }
+
+// CoreDev says "development build"
+// in the language of msgs.
+func (msgs Messages) CoreDev() string {
+	return Catalog.Format(msgs.locale, "coreDev", nil)
+}
+
+// CardRow says "Memory card in camera"
+// in the language the app shows.
+func CardRow() string { return In(i18n.Locale()).CardRow() }
+
+// CardRow says "Memory card in camera"
+// in the language of msgs.
+func (msgs Messages) CardRow() string {
+	return Catalog.Format(msgs.locale, "cardRow", nil)
+}
+
+// CardReady says "Ready"
+// in the language the app shows.
+func CardReady() string { return In(i18n.Locale()).CardReady() }
+
+// CardReady says "Ready"
+// in the language of msgs.
+func (msgs Messages) CardReady() string {
+	return Catalog.Format(msgs.locale, "cardReady", nil)
+}
+
+// CardMissing says "Not found"
+// in the language the app shows.
+func CardMissing() string { return In(i18n.Locale()).CardMissing() }
+
+// CardMissing says "Not found"
+// in the language of msgs.
+func (msgs Messages) CardMissing() string {
+	return Catalog.Format(msgs.locale, "cardMissing", nil)
+}
+
+// Interrupted says "Interrupted"
+// in the language the app shows.
+func Interrupted() string { return In(i18n.Locale()).Interrupted() }
+
+// Interrupted says "Interrupted"
+// in the language of msgs.
+func (msgs Messages) Interrupted() string {
+	return Catalog.Format(msgs.locale, "interrupted", nil)
+}
+
+// Unavailable says "Unavailable"
+// in the language the app shows.
+func Unavailable() string { return In(i18n.Locale()).Unavailable() }
+
+// Unavailable says "Unavailable"
+// in the language of msgs.
+func (msgs Messages) Unavailable() string {
+	return Catalog.Format(msgs.locale, "unavailable", nil)
+}
+
+// Unknown says "Unknown"
+// in the language the app shows.
+func Unknown() string { return In(i18n.Locale()).Unknown() }
+
+// Unknown says "Unknown"
+// in the language of msgs.
+func (msgs Messages) Unknown() string {
+	return Catalog.Format(msgs.locale, "unknown", nil)
+}
+
+// Refresh says "Refresh"
+// in the language the app shows.
+func Refresh() string { return In(i18n.Locale()).Refresh() }
+
+// Refresh says "Refresh"
+// in the language of msgs.
+func (msgs Messages) Refresh() string {
+	return Catalog.Format(msgs.locale, "refresh", nil)
+}
+
+// BnIntTitle says "A plugin job was interrupted"
+// in the language the app shows.
+func BnIntTitle() string { return In(i18n.Locale()).BnIntTitle() }
+
+// BnIntTitle says "A plugin job was interrupted"
+// in the language of msgs.
+func (msgs Messages) BnIntTitle() string {
+	return Catalog.Format(msgs.locale, "bnIntTitle", nil)
+}
+
+// BnIntBody says "The camera's firmware is partly written. Don't start the camera normally until it is recovered."
+// in the language the app shows.
+func BnIntBody() string { return In(i18n.Locale()).BnIntBody() }
+
+// BnIntBody says "The camera's firmware is partly written. Don't start the camera normally until it is recovered."
+// in the language of msgs.
+func (msgs Messages) BnIntBody() string {
+	return Catalog.Format(msgs.locale, "bnIntBody", nil)
+}
+
+// BnBusyTitle says "The camera is working"
+// in the language the app shows.
+func BnBusyTitle() string { return In(i18n.Locale()).BnBusyTitle() }
+
+// BnBusyTitle says "The camera is working"
+// in the language of msgs.
+func (msgs Messages) BnBusyTitle() string {
+	return Catalog.Format(msgs.locale, "bnBusyTitle", nil)
+}
+
+// BnBusyBody says "It is running a job this app didn't start. The app follows it and shows the result here."
+// in the language the app shows.
+func BnBusyBody() string { return In(i18n.Locale()).BnBusyBody() }
+
+// BnBusyBody says "It is running a job this app didn't start. The app follows it and shows the result here."
+// in the language of msgs.
+func (msgs Messages) BnBusyBody() string {
+	return Catalog.Format(msgs.locale, "bnBusyBody", nil)
+}
+
+// BnUnTitle says "Plugin storage unavailable"
+// in the language the app shows.
+func BnUnTitle() string { return In(i18n.Locale()).BnUnTitle() }
+
+// BnUnTitle says "Plugin storage unavailable"
+// in the language of msgs.
+func (msgs Messages) BnUnTitle() string {
+	return Catalog.Format(msgs.locale, "bnUnTitle", nil)
+}
+
+// BnUnBody says "The camera can't read the storage where it keeps the original firmware, so plugins can't be installed or reverted. Fl…"
+// in the language the app shows.
+func BnUnBody() string { return In(i18n.Locale()).BnUnBody() }
+
+// BnUnBody says "The camera can't read the storage where it keeps the original firmware, so plugins can't be installed or reverted. Fl…"
+// in the language of msgs.
+func (msgs Messages) BnUnBody() string {
+	return Catalog.Format(msgs.locale, "bnUnBody", nil)
+}
+
+// BnPolicy says "This ZFlashCore build doesn't write to this camera or firmware version."
+// in the language the app shows.
+func BnPolicy() string { return In(i18n.Locale()).BnPolicy() }
+
+// BnPolicy says "This ZFlashCore build doesn't write to this camera or firmware version."
+// in the language of msgs.
+func (msgs Messages) BnPolicy() string {
+	return Catalog.Format(msgs.locale, "bnPolicy", nil)
+}
+
+// BnCoreOldTitle says "ZFlashCore on the memory card is out of date"
+// in the language the app shows.
+func BnCoreOldTitle() string { return In(i18n.Locale()).BnCoreOldTitle() }
+
+// BnCoreOldTitle says "ZFlashCore on the memory card is out of date"
+// in the language of msgs.
+func (msgs Messages) BnCoreOldTitle() string {
+	return Catalog.Format(msgs.locale, "bnCoreOldTitle", nil)
+}
+
+// BnCoreOldBody says "The camera runs ZFlashCore {have}. This version of ZFlashKit works with ZFlashCore {want}. Run setup again to put the…"
+// in the language the app shows.
+func BnCoreOldBody(have string, want string) string {
+	return In(i18n.Locale()).BnCoreOldBody(have, want)
+}
+
+// BnCoreOldBody says "The camera runs ZFlashCore {have}. This version of ZFlashKit works with ZFlashCore {want}. Run setup again to put the…"
+// in the language of msgs.
+func (msgs Messages) BnCoreOldBody(have string, want string) string {
+	return Catalog.Format(msgs.locale, "bnCoreOldBody", map[string]any{"have": have, "want": want})
+}
+
+// BnCoreNewTitle says "ZFlashKit is out of date"
+// in the language the app shows.
+func BnCoreNewTitle() string { return In(i18n.Locale()).BnCoreNewTitle() }
+
+// BnCoreNewTitle says "ZFlashKit is out of date"
+// in the language of msgs.
+func (msgs Messages) BnCoreNewTitle() string {
+	return Catalog.Format(msgs.locale, "bnCoreNewTitle", nil)
+}
+
+// BnCoreNewBody says "The camera runs ZFlashCore {have}. This version of ZFlashKit works with ZFlashCore {want}. Install the newest ZFlashKit."
+// in the language the app shows.
+func BnCoreNewBody(have string, want string) string {
+	return In(i18n.Locale()).BnCoreNewBody(have, want)
+}
+
+// BnCoreNewBody says "The camera runs ZFlashCore {have}. This version of ZFlashKit works with ZFlashCore {want}. Install the newest ZFlashKit."
+// in the language of msgs.
+func (msgs Messages) BnCoreNewBody(have string, want string) string {
+	return Catalog.Format(msgs.locale, "bnCoreNewBody", map[string]any{"have": have, "want": want})
+}
+
+// RecoverNow says "Recover…"
+// in the language the app shows.
+func RecoverNow() string { return In(i18n.Locale()).RecoverNow() }
+
+// RecoverNow says "Recover…"
+// in the language of msgs.
+func (msgs Messages) RecoverNow() string {
+	return Catalog.Format(msgs.locale, "recoverNow", nil)
+}
+
+// OffPatched says "Revert the installed plugin first"
+// in the language the app shows.
+func OffPatched() string { return In(i18n.Locale()).OffPatched() }
+
+// OffPatched says "Revert the installed plugin first"
+// in the language of msgs.
+func (msgs Messages) OffPatched() string {
+	return Catalog.Format(msgs.locale, "offPatched", nil)
+}
+
+// OffNoPatch says "There is no plugin to revert"
+// in the language the app shows.
+func OffNoPatch() string { return In(i18n.Locale()).OffNoPatch() }
+
+// OffNoPatch says "There is no plugin to revert"
+// in the language of msgs.
+func (msgs Messages) OffNoPatch() string {
+	return Catalog.Format(msgs.locale, "offNoPatch", nil)
+}
+
+// OffBusy says "The camera is running a job"
+// in the language the app shows.
+func OffBusy() string { return In(i18n.Locale()).OffBusy() }
+
+// OffBusy says "The camera is running a job"
+// in the language of msgs.
+func (msgs Messages) OffBusy() string {
+	return Catalog.Format(msgs.locale, "offBusy", nil)
+}
+
+// OffUnavailable says "The camera's plugin storage is unavailable"
+// in the language the app shows.
+func OffUnavailable() string { return In(i18n.Locale()).OffUnavailable() }
+
+// OffUnavailable says "The camera's plugin storage is unavailable"
+// in the language of msgs.
+func (msgs Messages) OffUnavailable() string {
+	return Catalog.Format(msgs.locale, "offUnavailable", nil)
+}
+
+// OffPolicy says "This ZFlashCore build doesn't write to this camera"
+// in the language the app shows.
+func OffPolicy() string { return In(i18n.Locale()).OffPolicy() }
+
+// OffPolicy says "This ZFlashCore build doesn't write to this camera"
+// in the language of msgs.
+func (msgs Messages) OffPolicy() string {
+	return Catalog.Format(msgs.locale, "offPolicy", nil)
+}
+
+// OffCore says "ZFlashCore on the camera doesn't match this version of ZFlashKit"
+// in the language the app shows.
+func OffCore() string { return In(i18n.Locale()).OffCore() }
+
+// OffCore says "ZFlashCore on the camera doesn't match this version of ZFlashKit"
+// in the language of msgs.
+func (msgs Messages) OffCore() string {
+	return Catalog.Format(msgs.locale, "offCore", nil)
+}
+
+// OffNoFlash says "This ZFlashCore build doesn't write firmware images"
+// in the language the app shows.
+func OffNoFlash() string { return In(i18n.Locale()).OffNoFlash() }
+
+// OffNoFlash says "This ZFlashCore build doesn't write firmware images"
+// in the language of msgs.
+func (msgs Messages) OffNoFlash() string {
+	return Catalog.Format(msgs.locale, "offNoFlash", nil)
+}
+
+// PatchFile says "Plugin File"
+// in the language the app shows.
+func PatchFile() string { return In(i18n.Locale()).PatchFile() }
+
+// PatchFile says "Plugin File"
+// in the language of msgs.
+func (msgs Messages) PatchFile() string {
+	return Catalog.Format(msgs.locale, "patchFile", nil)
+}
+
+// OnCard says "On the camera's card"
+// in the language the app shows.
+func OnCard() string { return In(i18n.Locale()).OnCard() }
+
+// OnCard says "On the camera's card"
+// in the language of msgs.
+func (msgs Messages) OnCard() string {
+	return Catalog.Format(msgs.locale, "onCard", nil)
+}
+
+// Listing says "Reading the camera's card…"
+// in the language the app shows.
+func Listing() string { return In(i18n.Locale()).Listing() }
+
+// Listing says "Reading the camera's card…"
+// in the language of msgs.
+func (msgs Messages) Listing() string {
+	return Catalog.Format(msgs.locale, "listing", nil)
+}
+
+// OrPatch says "Or use a .zplugin file from this computer"
+// in the language the app shows.
+func OrPatch() string { return In(i18n.Locale()).OrPatch() }
+
+// OrPatch says "Or use a .zplugin file from this computer"
+// in the language of msgs.
+func (msgs Messages) OrPatch() string {
+	return Catalog.Format(msgs.locale, "orPatch", nil)
+}
+
+// PluginsRow says "Get plugins from the release page"
+// in the language the app shows.
+func PluginsRow() string { return In(i18n.Locale()).PluginsRow() }
+
+// PluginsRow says "Get plugins from the release page"
+// in the language of msgs.
+func (msgs Messages) PluginsRow() string {
+	return Catalog.Format(msgs.locale, "pluginsRow", nil)
+}
+
+// PluginsOpen says "Open Page"
+// in the language the app shows.
+func PluginsOpen() string { return In(i18n.Locale()).PluginsOpen() }
+
+// PluginsOpen says "Open Page"
+// in the language of msgs.
+func (msgs Messages) PluginsOpen() string {
+	return Catalog.Format(msgs.locale, "pluginsOpen", nil)
+}
+
+// CkCard says "Memory card in the camera is ready"
+// in the language the app shows.
+func CkCard() string { return In(i18n.Locale()).CkCard() }
+
+// CkCard says "Memory card in the camera is ready"
+// in the language of msgs.
+func (msgs Messages) CkCard() string {
+	return Catalog.Format(msgs.locale, "ckCard", nil)
+}
+
+// CkCardNo says "No memory card found in the camera. The file is sent to it first."
+// in the language the app shows.
+func CkCardNo() string { return In(i18n.Locale()).CkCardNo() }
+
+// CkCardNo says "No memory card found in the camera. The file is sent to it first."
+// in the language of msgs.
+func (msgs Messages) CkCardNo() string {
+	return Catalog.Format(msgs.locale, "ckCardNo", nil)
+}
+
+// CkFits says "Plugin is made for the {m}, firmware {v}"
+// in the language the app shows.
+func CkFits(m string, v string) string { return In(i18n.Locale()).CkFits(m, v) }
+
+// CkFits says "Plugin is made for the {m}, firmware {v}"
+// in the language of msgs.
+func (msgs Messages) CkFits(m string, v string) string {
+	return Catalog.Format(msgs.locale, "ckFits", map[string]any{"m": m, "v": v})
+}
+
+// CkFitsNo says "This plugin is made for the {m}, firmware {v}. The camera will refuse it."
+// in the language the app shows.
+func CkFitsNo(m string, v string) string { return In(i18n.Locale()).CkFitsNo(m, v) }
+
+// CkFitsNo says "This plugin is made for the {m}, firmware {v}. The camera will refuse it."
+// in the language of msgs.
+func (msgs Messages) CkFitsNo(m string, v string) string {
+	return Catalog.Format(msgs.locale, "ckFitsNo", map[string]any{"m": m, "v": v})
+}
+
+// CkFitsUnknown says "Plugin is made for the {m}, firmware {v}. The camera checks it before writing."
+// in the language the app shows.
+func CkFitsUnknown(m string, v string) string { return In(i18n.Locale()).CkFitsUnknown(m, v) }
+
+// CkFitsUnknown says "Plugin is made for the {m}, firmware {v}. The camera checks it before writing."
+// in the language of msgs.
+func (msgs Messages) CkFitsUnknown(m string, v string) string {
+	return Catalog.Format(msgs.locale, "ckFitsUnknown", map[string]any{"m": m, "v": v})
+}
+
+// CkInvalid says "This isn't a plugin file ZFlashCore can read."
+// in the language the app shows.
+func CkInvalid() string { return In(i18n.Locale()).CkInvalid() }
+
+// CkInvalid says "This isn't a plugin file ZFlashCore can read."
+// in the language of msgs.
+func (msgs Messages) CkInvalid() string {
+	return Catalog.Format(msgs.locale, "ckInvalid", nil)
+}
+
+// CkDamaged says "This plugin file is damaged: its contents don't match its own checksum. Get a fresh copy of it."
+// in the language the app shows.
+func CkDamaged() string { return In(i18n.Locale()).CkDamaged() }
+
+// CkDamaged says "This plugin file is damaged: its contents don't match its own checksum. Get a fresh copy of it."
+// in the language of msgs.
+func (msgs Messages) CkDamaged() string {
+	return Catalog.Format(msgs.locale, "ckDamaged", nil)
+}
+
+// CkOnCard says "The camera checks this file before writing"
+// in the language the app shows.
+func CkOnCard() string { return In(i18n.Locale()).CkOnCard() }
+
+// CkOnCard says "The camera checks this file before writing"
+// in the language of msgs.
+func (msgs Messages) CkOnCard() string {
+	return Catalog.Format(msgs.locale, "ckOnCard", nil)
+}
+
+// CkNoPatch says "No plugin is installed yet"
+// in the language the app shows.
+func CkNoPatch() string { return In(i18n.Locale()).CkNoPatch() }
+
+// CkNoPatch says "No plugin is installed yet"
+// in the language of msgs.
+func (msgs Messages) CkNoPatch() string {
+	return Catalog.Format(msgs.locale, "ckNoPatch", nil)
+}
+
+// CkNand says "This plugin changes the NAND firmware, which this ZFlashCore build doesn't write. The camera will refuse it."
+// in the language the app shows.
+func CkNand() string { return In(i18n.Locale()).CkNand() }
+
+// CkNand says "This plugin changes the NAND firmware, which this ZFlashCore build doesn't write. The camera will refuse it."
+// in the language of msgs.
+func (msgs Messages) CkNand() string {
+	return Catalog.Format(msgs.locale, "ckNand", nil)
+}
+
+// Recover says "Recover"
+// in the language the app shows.
+func Recover() string { return In(i18n.Locale()).Recover() }
+
+// Recover says "Recover"
+// in the language of msgs.
+func (msgs Messages) Recover() string {
+	return Catalog.Format(msgs.locale, "recover", nil)
+}
+
+// RecoverDesc says "An install or a revert was interrupted. Recover returns the camera to its original firmware from the copy it kept."
+// in the language the app shows.
+func RecoverDesc() string { return In(i18n.Locale()).RecoverDesc() }
+
+// RecoverDesc says "An install or a revert was interrupted. Recover returns the camera to its original firmware from the copy it kept."
+// in the language of msgs.
+func (msgs Messages) RecoverDesc() string {
+	return Catalog.Format(msgs.locale, "recoverDesc", nil)
+}
+
+// RecoverStart says "Start Recovery"
+// in the language the app shows.
+func RecoverStart() string { return In(i18n.Locale()).RecoverStart() }
+
+// RecoverStart says "Start Recovery"
+// in the language of msgs.
+func (msgs Messages) RecoverStart() string {
+	return Catalog.Format(msgs.locale, "recoverStart", nil)
+}
+
+// RecoverIng says "Recovering…"
+// in the language the app shows.
+func RecoverIng() string { return In(i18n.Locale()).RecoverIng() }
+
+// RecoverIng says "Recovering…"
+// in the language of msgs.
+func (msgs Messages) RecoverIng() string {
+	return Catalog.Format(msgs.locale, "recoverIng", nil)
+}
+
+// Installed says "Plugin on the Camera"
+// in the language the app shows.
+func Installed() string { return In(i18n.Locale()).Installed() }
+
+// Installed says "Plugin on the Camera"
+// in the language of msgs.
+func (msgs Messages) Installed() string {
+	return Catalog.Format(msgs.locale, "installed", nil)
+}
+
+// RowSize says "Size"
+// in the language the app shows.
+func RowSize() string { return In(i18n.Locale()).RowSize() }
+
+// RowSize says "Size"
+// in the language of msgs.
+func (msgs Messages) RowSize() string {
+	return Catalog.Format(msgs.locale, "rowSize", nil)
+}
+
+// RowWritten says "Written before it stopped"
+// in the language the app shows.
+func RowWritten() string { return In(i18n.Locale()).RowWritten() }
+
+// RowWritten says "Written before it stopped"
+// in the language of msgs.
+func (msgs Messages) RowWritten() string {
+	return Catalog.Format(msgs.locale, "rowWritten", nil)
+}
+
+// UnitsN says "{n} units of flash"
+// in the language the app shows.
+func UnitsN(n string) string { return In(i18n.Locale()).UnitsN(n) }
+
+// UnitsN says "{n} units of flash"
+// in the language of msgs.
+func (msgs Messages) UnitsN(n string) string {
+	return Catalog.Format(msgs.locale, "unitsN", map[string]any{"n": n})
+}
+
+// UnitsOf says "{d} of {n} units"
+// in the language the app shows.
+func UnitsOf(d string, n string) string { return In(i18n.Locale()).UnitsOf(d, n) }
+
+// UnitsOf says "{d} of {n} units"
+// in the language of msgs.
+func (msgs Messages) UnitsOf(d string, n string) string {
+	return Catalog.Format(msgs.locale, "unitsOf", map[string]any{"d": d, "n": n})
+}
+
+// CkRevertable says "The camera kept the original firmware"
+// in the language the app shows.
+func CkRevertable() string { return In(i18n.Locale()).CkRevertable() }
+
+// CkRevertable says "The camera kept the original firmware"
+// in the language of msgs.
+func (msgs Messages) CkRevertable() string {
+	return Catalog.Format(msgs.locale, "ckRevertable", nil)
+}
+
+// CkNotRevertable says "This ZFlashCore build can't revert this plugin."
+// in the language the app shows.
+func CkNotRevertable() string { return In(i18n.Locale()).CkNotRevertable() }
+
+// CkNotRevertable says "This ZFlashCore build can't revert this plugin."
+// in the language of msgs.
+func (msgs Messages) CkNotRevertable() string {
+	return Catalog.Format(msgs.locale, "ckNotRevertable", nil)
+}
+
+// DegradedNote says "One of the camera's two records of this plugin is damaged. Reverting still works. Do it soon."
+// in the language the app shows.
+func DegradedNote() string { return In(i18n.Locale()).DegradedNote() }
+
+// DegradedNote says "One of the camera's two records of this plugin is damaged. Reverting still works. Do it soon."
+// in the language of msgs.
+func (msgs Messages) DegradedNote() string {
+	return Catalog.Format(msgs.locale, "degradedNote", nil)
+}
+
+// FlashImages says "Firmware Images"
+// in the language the app shows.
+func FlashImages() string { return In(i18n.Locale()).FlashImages() }
+
+// FlashImages says "Firmware Images"
+// in the language of msgs.
+func (msgs Messages) FlashImages() string {
+	return Catalog.Format(msgs.locale, "flashImages", nil)
+}
+
+// ImgMain says "Main firmware (EG)"
+// in the language the app shows.
+func ImgMain() string { return In(i18n.Locale()).ImgMain() }
+
+// ImgMain says "Main firmware (EG)"
+// in the language of msgs.
+func (msgs Messages) ImgMain() string {
+	return Catalog.Format(msgs.locale, "imgMain", nil)
+}
+
+// ImgNand says "NAND firmware (LI)"
+// in the language the app shows.
+func ImgNand() string { return In(i18n.Locale()).ImgNand() }
+
+// ImgNand says "NAND firmware (LI)"
+// in the language of msgs.
+func (msgs Messages) ImgNand() string {
+	return Catalog.Format(msgs.locale, "imgNand", nil)
+}
+
+// ImgNone says "No file chosen"
+// in the language the app shows.
+func ImgNone() string { return In(i18n.Locale()).ImgNone() }
+
+// ImgNone says "No file chosen"
+// in the language of msgs.
+func (msgs Messages) ImgNone() string {
+	return Catalog.Format(msgs.locale, "imgNone", nil)
+}
+
+// ImgNandOff says "This ZFlashCore build doesn't write the NAND firmware."
+// in the language the app shows.
+func ImgNandOff() string { return In(i18n.Locale()).ImgNandOff() }
+
+// ImgNandOff says "This ZFlashCore build doesn't write the NAND firmware."
+// in the language of msgs.
+func (msgs Messages) ImgNandOff() string {
+	return Catalog.Format(msgs.locale, "imgNandOff", nil)
+}
+
+// FlashNote says "Choose the separate EG and LI files of an unpacked firmware. The firmware file Nikon publishes is packed and encrypte…"
+// in the language the app shows.
+func FlashNote() string { return In(i18n.Locale()).FlashNote() }
+
+// FlashNote says "Choose the separate EG and LI files of an unpacked firmware. The firmware file Nikon publishes is packed and encrypte…"
+// in the language of msgs.
+func (msgs Messages) FlashNote() string {
+	return Catalog.Format(msgs.locale, "flashNote", nil)
+}
+
+// FlashBoot says "The boot loader is never written."
+// in the language the app shows.
+func FlashBoot() string { return In(i18n.Locale()).FlashBoot() }
+
+// FlashBoot says "The boot loader is never written."
+// in the language of msgs.
+func (msgs Messages) FlashBoot() string {
+	return Catalog.Format(msgs.locale, "flashBoot", nil)
+}
+
+// FlashOnly says "Unpacked firmware only."
+// in the language the app shows.
+func FlashOnly() string { return In(i18n.Locale()).FlashOnly() }
+
+// FlashOnly says "Unpacked firmware only."
+// in the language of msgs.
+func (msgs Messages) FlashOnly() string {
+	return Catalog.Format(msgs.locale, "flashOnly", nil)
+}
+
+// CkNoPatchFlash says "No plugin is installed"
+// in the language the app shows.
+func CkNoPatchFlash() string { return In(i18n.Locale()).CkNoPatchFlash() }
+
+// CkNoPatchFlash says "No plugin is installed"
+// in the language of msgs.
+func (msgs Messages) CkNoPatchFlash() string {
+	return Catalog.Format(msgs.locale, "ckNoPatchFlash", nil)
+}
+
+// CkImages says "The camera checks the images before writing"
+// in the language the app shows.
+func CkImages() string { return In(i18n.Locale()).CkImages() }
+
+// CkImages says "The camera checks the images before writing"
+// in the language of msgs.
+func (msgs Messages) CkImages() string {
+	return Catalog.Format(msgs.locale, "ckImages", nil)
+}
+
+// FlashTime says "Flashing both images takes about five minutes."
+// in the language the app shows.
+func FlashTime() string { return In(i18n.Locale()).FlashTime() }
+
+// FlashTime says "Flashing both images takes about five minutes."
+// in the language of msgs.
+func (msgs Messages) FlashTime() string {
+	return Catalog.Format(msgs.locale, "flashTime", nil)
+}
+
+// StCheck says "Check against the camera's firmware"
+// in the language the app shows.
+func StCheck() string { return In(i18n.Locale()).StCheck() }
+
+// StCheck says "Check against the camera's firmware"
+// in the language of msgs.
+func (msgs Messages) StCheck() string {
+	return Catalog.Format(msgs.locale, "stCheck", nil)
+}
+
+// StPrepare says "Prepare"
+// in the language the app shows.
+func StPrepare() string { return In(i18n.Locale()).StPrepare() }
+
+// StPrepare says "Prepare"
+// in the language of msgs.
+func (msgs Messages) StPrepare() string {
+	return Catalog.Format(msgs.locale, "stPrepare", nil)
+}
+
+// StBackup says "Back up the original"
+// in the language the app shows.
+func StBackup() string { return In(i18n.Locale()).StBackup() }
+
+// StBackup says "Back up the original"
+// in the language of msgs.
+func (msgs Messages) StBackup() string {
+	return Catalog.Format(msgs.locale, "stBackup", nil)
+}
+
+// StWritePatch says "Write the plugin"
+// in the language the app shows.
+func StWritePatch() string { return In(i18n.Locale()).StWritePatch() }
+
+// StWritePatch says "Write the plugin"
+// in the language of msgs.
+func (msgs Messages) StWritePatch() string {
+	return Catalog.Format(msgs.locale, "stWritePatch", nil)
+}
+
+// StRestore says "Restore the original"
+// in the language the app shows.
+func StRestore() string { return In(i18n.Locale()).StRestore() }
+
+// StRestore says "Restore the original"
+// in the language of msgs.
+func (msgs Messages) StRestore() string {
+	return Catalog.Format(msgs.locale, "stRestore", nil)
+}
+
+// StWriteImages says "Write the images"
+// in the language the app shows.
+func StWriteImages() string { return In(i18n.Locale()).StWriteImages() }
+
+// StWriteImages says "Write the images"
+// in the language of msgs.
+func (msgs Messages) StWriteImages() string {
+	return Catalog.Format(msgs.locale, "stWriteImages", nil)
+}
+
+// StCleanup says "Clean up"
+// in the language the app shows.
+func StCleanup() string { return In(i18n.Locale()).StCleanup() }
+
+// StCleanup says "Clean up"
+// in the language of msgs.
+func (msgs Messages) StCleanup() string {
+	return Catalog.Format(msgs.locale, "stCleanup", nil)
+}
+
+// BytesOf says "{d} of {n}"
+// in the language the app shows.
+func BytesOf(d string, n string) string { return In(i18n.Locale()).BytesOf(d, n) }
+
+// BytesOf says "{d} of {n}"
+// in the language of msgs.
+func (msgs Messages) BytesOf(d string, n string) string {
+	return Catalog.Format(msgs.locale, "bytesOf", map[string]any{"d": d, "n": n})
+}
+
+// LegMain says "Main firmware"
+// in the language the app shows.
+func LegMain() string { return In(i18n.Locale()).LegMain() }
+
+// LegMain says "Main firmware"
+// in the language of msgs.
+func (msgs Messages) LegMain() string {
+	return Catalog.Format(msgs.locale, "legMain", nil)
+}
+
+// LegNand says "NAND firmware"
+// in the language the app shows.
+func LegNand() string { return In(i18n.Locale()).LegNand() }
+
+// LegNand says "NAND firmware"
+// in the language of msgs.
+func (msgs Messages) LegNand() string {
+	return Catalog.Format(msgs.locale, "legNand", nil)
+}
+
+// Stop says "Stop"
+// in the language the app shows.
+func Stop() string { return In(i18n.Locale()).Stop() }
+
+// Stop says "Stop"
+// in the language of msgs.
+func (msgs Messages) Stop() string {
+	return Catalog.Format(msgs.locale, "stop", nil)
+}
+
+// Stopping says "Stopping…"
+// in the language the app shows.
+func Stopping() string { return In(i18n.Locale()).Stopping() }
+
+// Stopping says "Stopping…"
+// in the language of msgs.
+func (msgs Messages) Stopping() string {
+	return Catalog.Format(msgs.locale, "stopping", nil)
+}
+
+// LostNow says "Connection lost. The camera keeps working on its own. Plug the cable back in and the app will follow it."
+// in the language the app shows.
+func LostNow() string { return In(i18n.Locale()).LostNow() }
+
+// LostNow says "Connection lost. The camera keeps working on its own. Plug the cable back in and the app will follow it."
+// in the language of msgs.
+func (msgs Messages) LostNow() string {
+	return Catalog.Format(msgs.locale, "lostNow", nil)
+}
+
+// StopWaiting says "Stop Waiting"
+// in the language the app shows.
+func StopWaiting() string { return In(i18n.Locale()).StopWaiting() }
+
+// StopWaiting says "Stop Waiting"
+// in the language of msgs.
+func (msgs Messages) StopWaiting() string {
+	return Catalog.Format(msgs.locale, "stopWaiting", nil)
+}
+
+// FNotStarted says "Couldn't Start"
+// in the language the app shows.
+func FNotStarted() string { return In(i18n.Locale()).FNotStarted() }
+
+// FNotStarted says "Couldn't Start"
+// in the language of msgs.
+func (msgs Messages) FNotStarted() string {
+	return Catalog.Format(msgs.locale, "fNotStarted", nil)
+}
+
+// FRefused says "Nothing Was Changed"
+// in the language the app shows.
+func FRefused() string { return In(i18n.Locale()).FRefused() }
+
+// FRefused says "Nothing Was Changed"
+// in the language of msgs.
+func (msgs Messages) FRefused() string {
+	return Catalog.Format(msgs.locale, "fRefused", nil)
+}
+
+// FInterrupted says "The Job Didn't Finish"
+// in the language the app shows.
+func FInterrupted() string { return In(i18n.Locale()).FInterrupted() }
+
+// FInterrupted says "The Job Didn't Finish"
+// in the language of msgs.
+func (msgs Messages) FInterrupted() string {
+	return Catalog.Format(msgs.locale, "fInterrupted", nil)
+}
+
+// FInterruptedBody says "The camera's firmware is partly written. Don't start the camera normally. Recover returns it to the original firmware."
+// in the language the app shows.
+func FInterruptedBody() string { return In(i18n.Locale()).FInterruptedBody() }
+
+// FInterruptedBody says "The camera's firmware is partly written. Don't start the camera normally. Recover returns it to the original firmware."
+// in the language of msgs.
+func (msgs Messages) FInterruptedBody() string {
+	return Catalog.Format(msgs.locale, "fInterruptedBody", nil)
+}
+
+// FFlashBroken says "The camera's firmware is partly written. Don't start the camera normally. Flash it again."
+// in the language the app shows.
+func FFlashBroken() string { return In(i18n.Locale()).FFlashBroken() }
+
+// FFlashBroken says "The camera's firmware is partly written. Don't start the camera normally. Flash it again."
+// in the language of msgs.
+func (msgs Messages) FFlashBroken() string {
+	return Catalog.Format(msgs.locale, "fFlashBroken", nil)
+}
+
+// FUnknown says "Outcome Unknown"
+// in the language the app shows.
+func FUnknown() string { return In(i18n.Locale()).FUnknown() }
+
+// FUnknown says "Outcome Unknown"
+// in the language of msgs.
+func (msgs Messages) FUnknown() string {
+	return Catalog.Format(msgs.locale, "fUnknown", nil)
+}
+
+// FUnknownBody says "The app lost the camera before the job ended. Connect the camera again: the app reads how the job ended and shows it …"
+// in the language the app shows.
+func FUnknownBody() string { return In(i18n.Locale()).FUnknownBody() }
+
+// FUnknownBody says "The app lost the camera before the job ended. Connect the camera again: the app reads how the job ended and shows it …"
+// in the language of msgs.
+func (msgs Messages) FUnknownBody() string {
+	return Catalog.Format(msgs.locale, "fUnknownBody", nil)
+}
+
+// FStopped says "Stopped"
+// in the language the app shows.
+func FStopped() string { return In(i18n.Locale()).FStopped() }
+
+// FStopped says "Stopped"
+// in the language of msgs.
+func (msgs Messages) FStopped() string {
+	return Catalog.Format(msgs.locale, "fStopped", nil)
+}
+
+// FStoppedBody says "The job was stopped before the camera wrote anything."
+// in the language the app shows.
+func FStoppedBody() string { return In(i18n.Locale()).FStoppedBody() }
+
+// FStoppedBody says "The job was stopped before the camera wrote anything."
+// in the language of msgs.
+func (msgs Messages) FStoppedBody() string {
+	return Catalog.Format(msgs.locale, "fStoppedBody", nil)
+}
+
+// FInternal says "Something Went Wrong in ZFlashKit"
+// in the language the app shows.
+func FInternal() string { return In(i18n.Locale()).FInternal() }
+
+// FInternal says "Something Went Wrong in ZFlashKit"
+// in the language of msgs.
+func (msgs Messages) FInternal() string {
+	return Catalog.Format(msgs.locale, "fInternal", nil)
+}
+
+// FInternalBody says "The app couldn't complete this. Use Report Bug on the Log page so it can be fixed."
+// in the language the app shows.
+func FInternalBody() string { return In(i18n.Locale()).FInternalBody() }
+
+// FInternalBody says "The app couldn't complete this. Use Report Bug on the Log page so it can be fixed."
+// in the language of msgs.
+func (msgs Messages) FInternalBody() string {
+	return Catalog.Format(msgs.locale, "fInternalBody", nil)
+}
+
+// RNoCamera says "The camera isn't connected. Nothing was sent to it."
+// in the language the app shows.
+func RNoCamera() string { return In(i18n.Locale()).RNoCamera() }
+
+// RNoCamera says "The camera isn't connected. Nothing was sent to it."
+// in the language of msgs.
+func (msgs Messages) RNoCamera() string {
+	return Catalog.Format(msgs.locale, "rNoCamera", nil)
+}
+
+// RBusy says "Another program is using the camera's port. Close it and try again. Nothing was sent to the camera."
+// in the language the app shows.
+func RBusy() string { return In(i18n.Locale()).RBusy() }
+
+// RBusy says "Another program is using the camera's port. Close it and try again. Nothing was sent to the camera."
+// in the language of msgs.
+func (msgs Messages) RBusy() string {
+	return Catalog.Format(msgs.locale, "rBusy", nil)
+}
+
+// RSilent says "The camera didn't answer. Nothing was changed."
+// in the language the app shows.
+func RSilent() string { return In(i18n.Locale()).RSilent() }
+
+// RSilent says "The camera didn't answer. Nothing was changed."
+// in the language of msgs.
+func (msgs Messages) RSilent() string {
+	return Catalog.Format(msgs.locale, "rSilent", nil)
+}
+
+// RFile says "The file couldn't be read on this computer."
+// in the language the app shows.
+func RFile() string { return In(i18n.Locale()).RFile() }
+
+// RFile says "The file couldn't be read on this computer."
+// in the language of msgs.
+func (msgs Messages) RFile() string {
+	return Catalog.Format(msgs.locale, "rFile", nil)
+}
+
+// RHelper says "This copy of ZFlashKit is missing the part that talks to the camera. Reinstall the app."
+// in the language the app shows.
+func RHelper() string { return In(i18n.Locale()).RHelper() }
+
+// RHelper says "This copy of ZFlashKit is missing the part that talks to the camera. Reinstall the app."
+// in the language of msgs.
+func (msgs Messages) RHelper() string {
+	return Catalog.Format(msgs.locale, "rHelper", nil)
+}
+
+// RTarget says "This file is made for a different camera or firmware version."
+// in the language the app shows.
+func RTarget() string { return In(i18n.Locale()).RTarget() }
+
+// RTarget says "This file is made for a different camera or firmware version."
+// in the language of msgs.
+func (msgs Messages) RTarget() string {
+	return Catalog.Format(msgs.locale, "rTarget", nil)
+}
+
+// RFormat says "This isn't a plugin file this ZFlashCore can read. It may be made in an older format."
+// in the language the app shows.
+func RFormat() string { return In(i18n.Locale()).RFormat() }
+
+// RFormat says "This isn't a plugin file this ZFlashCore can read. It may be made in an older format."
+// in the language of msgs.
+func (msgs Messages) RFormat() string {
+	return Catalog.Format(msgs.locale, "rFormat", nil)
+}
+
+// RDamaged says "The file was damaged on its way to the camera. Try again."
+// in the language the app shows.
+func RDamaged() string { return In(i18n.Locale()).RDamaged() }
+
+// RDamaged says "The file was damaged on its way to the camera. Try again."
+// in the language of msgs.
+func (msgs Messages) RDamaged() string {
+	return Catalog.Format(msgs.locale, "rDamaged", nil)
+}
+
+// RPreimage says "The camera's firmware isn't in the state this plugin expects. It may be modified already, or be another version."
+// in the language the app shows.
+func RPreimage() string { return In(i18n.Locale()).RPreimage() }
+
+// RPreimage says "The camera's firmware isn't in the state this plugin expects. It may be modified already, or be another version."
+// in the language of msgs.
+func (msgs Messages) RPreimage() string {
+	return Catalog.Format(msgs.locale, "rPreimage", nil)
+}
+
+// ROccupied says "A plugin is already installed on the camera. Revert it first."
+// in the language the app shows.
+func ROccupied() string { return In(i18n.Locale()).ROccupied() }
+
+// ROccupied says "A plugin is already installed on the camera. Revert it first."
+// in the language of msgs.
+func (msgs Messages) ROccupied() string {
+	return Catalog.Format(msgs.locale, "rOccupied", nil)
+}
+
+// RNothing says "There is no plugin on the camera to revert."
+// in the language the app shows.
+func RNothing() string { return In(i18n.Locale()).RNothing() }
+
+// RNothing says "There is no plugin on the camera to revert."
+// in the language of msgs.
+func (msgs Messages) RNothing() string {
+	return Catalog.Format(msgs.locale, "rNothing", nil)
+}
+
+// RSpace says "The camera doesn't have room to keep the original firmware for this plugin."
+// in the language the app shows.
+func RSpace() string { return In(i18n.Locale()).RSpace() }
+
+// RSpace says "The camera doesn't have room to keep the original firmware for this plugin."
+// in the language of msgs.
+func (msgs Messages) RSpace() string {
+	return Catalog.Format(msgs.locale, "rSpace", nil)
+}
+
+// RUnavailable says "This ZFlashCore build can't do this on this camera."
+// in the language the app shows.
+func RUnavailable() string { return In(i18n.Locale()).RUnavailable() }
+
+// RUnavailable says "This ZFlashCore build can't do this on this camera."
+// in the language of msgs.
+func (msgs Messages) RUnavailable() string {
+	return Catalog.Format(msgs.locale, "rUnavailable", nil)
+}
+
+// RCard says "The camera has no memory card it can use. Put the card with ZFlashCore back in and try again."
+// in the language the app shows.
+func RCard() string { return In(i18n.Locale()).RCard() }
+
+// RCard says "The camera has no memory card it can use. Put the card with ZFlashCore back in and try again."
+// in the language of msgs.
+func (msgs Messages) RCard() string {
+	return Catalog.Format(msgs.locale, "rCard", nil)
+}
+
+// RCardFile says "The camera couldn't read the file on its card."
+// in the language the app shows.
+func RCardFile() string { return In(i18n.Locale()).RCardFile() }
+
+// RCardFile says "The camera couldn't read the file on its card."
+// in the language of msgs.
+func (msgs Messages) RCardFile() string {
+	return Catalog.Format(msgs.locale, "rCardFile", nil)
+}
+
+// RImage says "The camera can't use this firmware image. It has to be an unpacked image for this camera."
+// in the language the app shows.
+func RImage() string { return In(i18n.Locale()).RImage() }
+
+// RImage says "The camera can't use this firmware image. It has to be an unpacked image for this camera."
+// in the language of msgs.
+func (msgs Messages) RImage() string {
+	return Catalog.Format(msgs.locale, "rImage", nil)
+}
+
+// RWorking says "The camera is busy with another job."
+// in the language the app shows.
+func RWorking() string { return In(i18n.Locale()).RWorking() }
+
+// RWorking says "The camera is busy with another job."
+// in the language of msgs.
+func (msgs Messages) RWorking() string {
+	return Catalog.Format(msgs.locale, "rWorking", nil)
+}
+
+// RLost says "The connection was lost before the camera started writing."
+// in the language the app shows.
+func RLost() string { return In(i18n.Locale()).RLost() }
+
+// RLost says "The connection was lost before the camera started writing."
+// in the language of msgs.
+func (msgs Messages) RLost() string {
+	return Catalog.Format(msgs.locale, "rLost", nil)
+}
+
+// RVerify says "What the camera wrote didn't read back correctly."
+// in the language the app shows.
+func RVerify() string { return In(i18n.Locale()).RVerify() }
+
+// RVerify says "What the camera wrote didn't read back correctly."
+// in the language of msgs.
+func (msgs Messages) RVerify() string {
+	return Catalog.Format(msgs.locale, "rVerify", nil)
+}
+
+// ROther says "The camera refused the job."
+// in the language the app shows.
+func ROther() string { return In(i18n.Locale()).ROther() }
+
+// ROther says "The camera refused the job."
+// in the language of msgs.
+func (msgs Messages) ROther() string {
+	return Catalog.Format(msgs.locale, "rOther", nil)
+}
+
+// GoRestore says "Go to Revert"
+// in the language the app shows.
+func GoRestore() string { return In(i18n.Locale()).GoRestore() }
+
+// GoRestore says "Go to Revert"
+// in the language of msgs.
+func (msgs Messages) GoRestore() string {
+	return Catalog.Format(msgs.locale, "goRestore", nil)
+}
+
+// GoFlash says "Go to Flash"
+// in the language the app shows.
+func GoFlash() string { return In(i18n.Locale()).GoFlash() }
+
+// GoFlash says "Go to Flash"
+// in the language of msgs.
+func (msgs Messages) GoFlash() string {
+	return Catalog.Format(msgs.locale, "goFlash", nil)
+}
+
+// HelperRow says "Camera link"
+// in the language the app shows.
+func HelperRow() string { return In(i18n.Locale()).HelperRow() }
+
+// HelperRow says "Camera link"
+// in the language of msgs.
+func (msgs Messages) HelperRow() string {
+	return Catalog.Format(msgs.locale, "helperRow", nil)
+}
+
+// QuitTitle says "A job is still running"
+// in the language the app shows.
+func QuitTitle() string { return In(i18n.Locale()).QuitTitle() }
+
+// QuitTitle says "A job is still running"
+// in the language of msgs.
+func (msgs Messages) QuitTitle() string {
+	return Catalog.Format(msgs.locale, "quitTitle", nil)
+}
+
+// QuitChecking says "If you quit now, the job is abandoned. The camera hasn't written anything yet."
+// in the language the app shows.
+func QuitChecking() string { return In(i18n.Locale()).QuitChecking() }
+
+// QuitChecking says "If you quit now, the job is abandoned. The camera hasn't written anything yet."
+// in the language of msgs.
+func (msgs Messages) QuitChecking() string {
+	return Catalog.Format(msgs.locale, "quitChecking", nil)
+}
+
+// QuitWriting says "The camera is writing its firmware and will go on by itself. If you quit now, the app won't be there to tell you how …"
+// in the language the app shows.
+func QuitWriting() string { return In(i18n.Locale()).QuitWriting() }
+
+// QuitWriting says "The camera is writing its firmware and will go on by itself. If you quit now, the app won't be there to tell you how …"
+// in the language of msgs.
+func (msgs Messages) QuitWriting() string {
+	return Catalog.Format(msgs.locale, "quitWriting", nil)
+}
+
+// QuitStay says "Keep Running"
+// in the language the app shows.
+func QuitStay() string { return In(i18n.Locale()).QuitStay() }
+
+// QuitStay says "Keep Running"
+// in the language of msgs.
+func (msgs Messages) QuitStay() string {
+	return Catalog.Format(msgs.locale, "quitStay", nil)
+}
+
+// QuitAnyway says "Quit Anyway"
+// in the language the app shows.
+func QuitAnyway() string { return In(i18n.Locale()).QuitAnyway() }
+
+// QuitAnyway says "Quit Anyway"
+// in the language of msgs.
+func (msgs Messages) QuitAnyway() string {
+	return Catalog.Format(msgs.locale, "quitAnyway", nil)
 }

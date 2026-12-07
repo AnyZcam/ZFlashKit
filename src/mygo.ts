@@ -17,17 +17,40 @@ export interface AppInfo {
   /** Models are the cameras setup offers. */
   models: string[];
   languages: Language[];
+  /**
+   * Helper is the program the app talks to the camera with, and its
+   * version, or "" for an app that has none it can use.
+   */
+  helper: string;
 }
 
-/** CameraState is the camera as the pages show it. */
+/**
+ * CameraState is the camera as the pages show it. Beside Link and Trouble,
+ * it is what the camera said last, which stays while it is away.
+ */
 export interface CameraState {
   link: Link;
-  /** The rest is what the camera said last, and stays while it is away. */
+  trouble: Trouble;
+  /**
+   * Model is the camera as ZFlashCore names it, and Camera the camera of
+   * the app's own list that it is, or "" for one the app does not know.
+   */
   model: string;
+  camera: string;
+  /** Firmware is the version of the camera's own firmware, as "1.10". */
   firmware: string;
-  battery: number;
-  patched: boolean;
-  writeProtection: boolean;
+  core: Core;
+  cardReady: boolean;
+  plugin: Plugin;
+  policy: Policy;
+  canFlash: boolean;
+  /** Busy is a job the camera runs that is not this app's own, or nil. */
+  busy: Job | null;
+}
+
+export interface CardFile {
+  name: string;
+  size: number;
 }
 
 export type CardKind = string;
@@ -49,6 +72,12 @@ export interface CardState {
    */
   found: string;
   copy: CopyStep;
+  /**
+   * Reason is why the download of ZFlashCore failed (Copy is
+   * CopyDownloadFailed): "offline", "none", "app", "damaged", "list",
+   * or "" where the app cannot tell.
+   */
+  reason: string;
   /** Percent is how far the download or the copy is. */
   percent: number;
   unmount: UnmountStep;
@@ -60,10 +89,31 @@ export type CardStep = "wait" | "reading" | "mbr" | "gpt" | "adding" | "added" |
 /** CopyStep is where the copy of ZFlashCore to the card is. */
 export type CopyStep = "idle" | "dl" | "dlfail" | "run" | "done";
 
-export interface Image {
+export interface Core {
+  version: string;
+  date: string;
+  id: string;
+  dev: boolean;
+  fit: Fit;
+  wants: string;
+}
+
+export type FailureClass = string;
+
+export type Fit = string;
+
+/** ImageFile is a firmware image of this computer the user chose. */
+export interface ImageFile {
+  path: string;
   name: string;
   size: number;
-  path?: string;
+}
+
+export interface Job {
+  op: Op;
+  stage: Stage;
+  done: number;
+  total: number;
 }
 
 /** JobPhase is where a firmware job is. */
@@ -73,15 +123,53 @@ export type JobPhase = "idle" | "run" | "done" | "failed";
 export interface JobState {
   op: Op;
   phase: JobPhase;
-  percent: number;
-  stage: Stage;
-  /** Image is the name of the file being written. */
-  image: string;
   /**
-   * BootloaderIncluded is whether the job writes the bootloader region:
-   * a flash with write protection off.
+   * Stages are the stages of the job, in the order they run, and Stage
+   * the one it is in.
    */
-  bootloaderIncluded: boolean;
+  stages: Stage[];
+  stage: Stage;
+  /** Percent is how far the whole job is. */
+  percent: number;
+  /**
+   * Done and Total count the work of the stage; Total is zero while the
+   * camera does not know it. Bytes is whether they count the bytes of a
+   * file, and not units of flash.
+   */
+  done: number;
+  total: number;
+  bytes: boolean;
+  /** Legs are the two regions of a flash that writes both. */
+  legs: Leg[];
+  /**
+   * File is the name of the file the job works from, or "" for a
+   * restore.
+   */
+  file: string;
+  /**
+   * CanStop is whether the job can still be stopped, and Stopping
+   * whether the user asked for it.
+   */
+  canStop: boolean;
+  stopping: boolean;
+  /**
+   * Lost is a job whose connection was lost: the camera goes on with
+   * it, and the app follows it once the camera is back.
+   */
+  lost: boolean;
+  /**
+   * StartedAt is when the job started, in milliseconds since 1970, and
+   * Took how long it ran, once it has ended.
+   */
+  startedAt: number;
+  took: number;
+  /**
+   * Class and Reason say how a job failed, and Detail what the camera
+   * said of it.
+   */
+  class: FailureClass;
+  reason: Reason;
+  detail: string;
 }
 
 /** Language is a language the app is written in. */
@@ -90,6 +178,13 @@ export interface Language {
   tag: string;
   /** Name is its name in itself, such as "简体中文". */
   name: string;
+}
+
+export interface Leg {
+  region: Region;
+  done: number;
+  total: number;
+  active: boolean;
 }
 
 /** Level is how a line of the log is drawn. */
@@ -112,6 +207,56 @@ export type Op = string;
 
 export type PartitionTable = string;
 
+export interface Plugin {
+  state: PluginState;
+  name: string;
+  revertable: boolean;
+  degraded: boolean;
+  units: number;
+  done: number;
+  appliedAt: number;
+  detail: string;
+}
+
+/**
+ * PluginFile is a plugin file of this computer the user chose, and what it
+ * says it is for.
+ */
+export interface PluginFile {
+  path: string;
+  name: string;
+  /** Size is in bytes. */
+  size: number;
+  /**
+   * Valid is whether the file is a plugin file ZFlashCore reads, and
+   * whole. Damaged is a plugin file whose contents are not what its own
+   * checksum says: a copy that was cut short, say. The rest is what the
+   * file says it is for.
+   */
+  valid: boolean;
+  damaged: boolean;
+  /**
+   * Model is the camera it is for, as the app's list names it, and
+   * Firmware the firmware version, as "1.10".
+   */
+  model: string;
+  firmware: string;
+  /**
+   * Fits is whether it is for the connected camera and its firmware:
+   * "yes", "no", or "unknown" where the app cannot tell.
+   */
+  fits: string;
+  /**
+   * NAND is whether it changes the firmware in NAND flash, which not
+   * every ZFlashCore writes.
+   */
+  nand: boolean;
+}
+
+export type PluginState = string;
+
+export type Policy = string;
+
 /** Preferences are the user's settings of the app. */
 export interface Preferences {
   theme: Theme;
@@ -122,22 +267,56 @@ export interface Preferences {
   language: string;
   /** SystemLanguage is the language "auto" shows. */
   systemLanguage: string;
+  /**
+   * CheckUpdates is whether the app looks for a newer version of itself
+   * when it starts.
+   */
+  checkUpdates: boolean;
+  /**
+   * Agreed is whether the user agreed to the disclaimer: the app shows
+   * it, and nothing else can be done, until they have.
+   */
+  agreed: boolean;
 }
+
+export type Reason = string;
+
+export type Region = string;
 
 /** Source is who wrote a line of the log. */
 export type Source = "app" | "os";
 
 export type Stage = string;
 
+/** StartRequest is what an operation works from. */
+export interface StartRequest {
+  /**
+   * Plugin is the path of a plugin file on this computer, and CardFile
+   * the name of one on the camera's card: one of them, for an install.
+   */
+  plugin: string;
+  cardFile: string;
+  /**
+   * Main and NAND are the paths of the firmware images of a flash:
+   * either, or both.
+   */
+  main: string;
+  nand: string;
+}
+
 export interface State {
+  realCamera: boolean;
   plugged: boolean;
-  restarting: boolean;
+  plugin: PluginState;
+  core: Fit;
+  fault: string;
   cardIn: boolean;
   cardKind: CardKind;
   table: PartitionTable;
   unreadable: boolean;
   wrongFormat: boolean;
-  downloadFails: boolean;
+  download: string;
+  realServer: boolean;
   updateAvailable: boolean;
   realCard: boolean;
 }
@@ -145,27 +324,85 @@ export interface State {
 /** Theme is the appearance the user chose. */
 export type Theme = "auto" | "light" | "dark";
 
+export type Trouble = string;
+
 /** UnmountStep is where the safe removal of the card is. */
 export type UnmountStep = "idle" | "run" | "done";
 
-/** UpdateState is whether a newer version of the app is out. */
+/** UpdatePhase is where the install of an update is. */
+export type UpdatePhase = "" | "downloading" | "ready" | "failed";
+
+/**
+ * UpdateState is whether a newer version of the app is out, and how far the
+ * app is with installing it.
+ */
 export interface UpdateState {
   available: boolean;
   version: string;
+  /** Notes are what the version brings, in Markdown, or "". */
+  notes: string;
+  /**
+   * Installs is whether the app can install the version itself. Where
+   * it cannot (a development build, an app that may not write where it
+   * is installed), the user is sent to the download page.
+   */
+  installs: boolean;
+  /** Phase is where the install is: UpdateIdle until it is asked for. */
+  phase: UpdatePhase;
+  /** Percent is how far the download is. */
+  percent: number;
 }
 
 // ---- Services ----
 
 /** App is the app itself: its version, the user's settings and updates. */
 export const App = {
-  /** CheckForUpdate asks the server for the newest version of the app. */
+  /**
+   * Agree keeps that the user agreed to the disclaimer: it is not shown
+   * again.
+   */
+  agree: bind<[], Preferences>("App.Agree", () => []),
+  /**
+   * CheckForUpdate looks for a newer version of the app. An app that can
+   * replace itself asks the framework's updater, which takes a version only
+   * when it is signed with the app's update key; any other asks the server
+   * which version is the newest, to send the user to its download page.
+   */
   checkForUpdate: bind<[], UpdateState>("App.CheckForUpdate", () => []),
   /** Info returns what does not change while the app runs. */
   info: bind<[], AppInfo>("App.Info", () => []),
-  /** OpenUpdate shows the user where to get the newer version. */
+  /**
+   * InstallUpdate downloads the newer version, checks it, and puts it in the
+   * app's place; the app then starts again as that version, unless it is at
+   * something a restart would cut short. It returns once the download has
+   * begun: UpdateChanged tells how it goes.
+   */
+  installUpdate: bind<[], void>("App.InstallUpdate", () => []),
+  /**
+   * OpenPlugins shows the user the page plugins are published on, in their
+   * browser: the app keeps no list of them and downloads none.
+   */
+  openPlugins: bind<[], void>("App.OpenPlugins", () => []),
+  /**
+   * OpenUpdate shows the user where to get the newer version: what an app
+   * that cannot install it itself offers.
+   */
   openUpdate: bind<[], void>("App.OpenUpdate", () => []),
   /** Preferences returns the user's settings. */
   preferences: bind<[], Preferences>("App.Preferences", () => []),
+  /** Quit ends the app: what the disclaimer offers to who does not agree. */
+  quit: bind<[], void>("App.Quit", () => []),
+  /**
+   * RestartForUpdate starts the app again, as the version that was
+   * installed. It does not while a job runs on the camera or a memory card is
+   * written.
+   */
+  restartForUpdate: bind<[], void>("App.RestartForUpdate", () => []),
+  /**
+   * SetCheckUpdates chooses whether the app looks for a newer version of
+   * itself when it starts, and keeps the choice. Turned on, it looks now.
+   */
+  setCheckUpdates: bind<[boolean], Preferences>("App.SetCheckUpdates", (on: boolean) => [on]),
   /**
    * SetLanguage chooses the language of the app, by its tag, or "auto" to
    * follow the computer's. MyGo keeps the choice.
@@ -212,6 +449,8 @@ export const Setup = {
   chooseOS: bind<[], boolean>("Setup.ChooseOS", () => []),
   /** Model returns the camera model chosen in setup, or "". */
   model: bind<[], string>("Setup.Model", () => []),
+  /** RetryDownload downloads ZFlashCore again after a download that failed. */
+  retryDownload: bind<[], void>("Setup.RetryDownload", () => []),
   /**
    * Scan starts the memory card step, or starts it over: it waits for a
    * card, checks its partition table, copies ZFlashCore to it and unmounts
@@ -227,28 +466,36 @@ export const Setup = {
 /** Camera is the camera on USB and the firmware jobs it runs. */
 export const Camera = {
   /**
-   * ChooseImage asks the user for a .bin file of this computer. It returns
-   * nil when they cancel.
+   * ChooseImage asks the user for a firmware image of this computer. It
+   * returns nil when they cancel.
    */
-  chooseImage: bind<[], Image | null>("Camera.ChooseImage", () => []),
+  chooseImage: bind<[], ImageFile | null>("Camera.ChooseImage", () => []),
+  /**
+   * ChoosePlugin asks the user for a plugin file of this computer, and reads
+   * what it is for. It returns nil when they cancel.
+   */
+  choosePlugin: bind<[], PluginFile | null>("Camera.ChoosePlugin", () => []),
   /** Dismiss puts away a job that is done or failed. */
   dismiss: bind<[], void>("Camera.Dismiss", () => []),
-  /** Images lists the firmware images an operation offers for the camera. */
-  images: bind<[Op], Image[]>("Camera.Images", (op: Op) => [op]),
   /** Job returns the firmware job that runs, or ran last. */
   job: bind<[], JobState>("Camera.Job", () => []),
+  /** Plugins lists the plugin files on the memory card in the camera. */
+  plugins: bind<[], CardFile[]>("Camera.Plugins", () => []),
+  /** Refresh reads the camera again. */
+  refresh: bind<[], void>("Camera.Refresh", () => []),
   /**
-   * SetWriteProtection turns the bootloader's write protection on or off.
-   * It is locked while a job runs.
+   * Start runs a firmware operation. It returns once the job has started:
+   * JobChanged tells how it goes.
    */
-  setWriteProtection: bind<[boolean], void>("Camera.SetWriteProtection", (on: boolean) => [on]),
-  /**
-   * Start runs a firmware operation with an image. It returns once the job
-   * has started: JobChanged tells how it goes.
-   */
-  start: bind<[Op, Image], void>("Camera.Start", (op: Op, image: Image) => [op, image]),
+  start: bind<[Op, StartRequest], void>("Camera.Start", (op: Op, request: StartRequest) => [op, request]),
   /** State returns the camera as it is now. */
   state: bind<[], CameraState>("Camera.State", () => []),
+  /**
+   * Stop asks the job that runs to stop. Once the camera has committed to
+   * the job it cannot be stopped; a job whose connection was lost is given up
+   * on instead, and goes on in the camera.
+   */
+  stop: bind<[], void>("Camera.Stop", () => []),
 } as const;
 
 /**
@@ -260,28 +507,62 @@ export const Simulator = {
   /** Enabled reports whether the app runs on the simulator. */
   enabled: bind<[], boolean>("Simulator.Enabled", () => []),
   /**
+   * RealCameraSupported reports whether the camera on this computer's USB
+   * can take the place of the simulated one.
+   */
+  realCameraSupported: bind<[], boolean>("Simulator.RealCameraSupported", () => []),
+  /**
    * RealCardSupported reports whether this computer's own card reader can
    * take the memory card step: on macOS and Windows.
    */
   realCardSupported: bind<[], boolean>("Simulator.RealCardSupported", () => []),
   /**
-   * RestartCamera makes the camera go away for a moment, as one that
-   * restarts does.
+   * RealServerSupported reports whether the app can ask the real server:
+   * whether it knows where one is.
    */
-  restartCamera: bind<[], void>("Simulator.RestartCamera", () => []),
+  realServerSupported: bind<[], boolean>("Simulator.RealServerSupported", () => []),
   /** SetCardIn inserts the card into the reader, or removes it. */
   setCardIn: bind<[boolean], void>("Simulator.SetCardIn", (in_: boolean) => [in_]),
   /** SetCardKind chooses the card that is inserted. */
   setCardKind: bind<[CardKind], void>("Simulator.SetCardKind", (kind: CardKind) => [kind]),
-  /** SetDownloadFails makes the download of ZFlashCore fail, or succeed. */
-  setDownloadFails: bind<[boolean], void>("Simulator.SetDownloadFails", (fails: boolean) => [fails]),
+  /**
+   * SetCore gives the simulated camera a ZFlashCore that fits the app ("ok"),
+   * one from before the app's ("old") or one from after it ("new").
+   */
+  setCore: bind<[Fit], void>("Simulator.SetCore", (fit: Fit) => [fit]),
+  /**
+   * SetDownload chooses how the download of ZFlashCore goes: "" for well,
+   * or the way it fails: "offline", "damaged", "none", "app" or "list".
+   */
+  setDownload: bind<[string], void>("Simulator.SetDownload", (outcome: string) => [outcome]),
+  /**
+   * SetFault chooses what goes wrong in the simulated camera's next job: ""
+   * for nothing, "refused", "interrupted" or "lost".
+   */
+  setFault: bind<[string], void>("Simulator.SetFault", (fault: string) => [fault]),
   /** SetPlugged plugs the camera in, or pulls its cable. */
   setPlugged: bind<[boolean], void>("Simulator.SetPlugged", (plugged: boolean) => [plugged]),
+  /**
+   * SetPlugin puts the simulated camera in a state of its plugin: "none",
+   * "installed", "interrupted" or "unavailable".
+   */
+  setPlugin: bind<[PluginState], void>("Simulator.SetPlugin", (state: PluginState) => [state]),
+  /**
+   * SetRealCamera hands the camera to the one on this computer's USB, or
+   * back to the simulated one. It does nothing while a job runs.
+   */
+  setRealCamera: bind<[boolean], void>("Simulator.SetRealCamera", (real: boolean) => [real]),
   /**
    * SetRealCard hands the memory card step to this computer's card reader,
    * which then acts on the card that is in it, or back to the simulated one.
    */
   setRealCard: bind<[boolean], void>("Simulator.SetRealCard", (real: boolean) => [real]),
+  /**
+   * SetRealServer hands the server's part (the list of ZFlashCore builds,
+   * their download, the newest version of the app) to the real server, or
+   * back to the simulated one.
+   */
+  setRealServer: bind<[boolean], void>("Simulator.SetRealServer", (real: boolean) => [real]),
   /** SetTable chooses the partition table of the card. */
   setTable: bind<[PartitionTable], void>("Simulator.SetTable", (table: PartitionTable) => [table]),
   /** SetUnreadable makes the card's file system unreadable, or readable. */

@@ -1,6 +1,7 @@
 {
   "id": "Z8",
   "name": "Z8",
+  "core": "M2",
   "chip": "EXPEED 7",
   "support": "verified",
   "sources": [

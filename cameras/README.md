@@ -57,8 +57,11 @@ offers, give its folder everything below and move it from `"planned"` to
 
 ```jsonc
 {
-  "id": "Z8",              // what the camera calls itself over USB
+  "id": "Z8",              // what the app knows it by, and what its patch files name
   "name": "Z8",            // as Nikon writes it ("Zf" for the ID "ZF")
+  "core": "M2",            // optional: the name ZFlashCore's released builds
+                           // for this camera report (M1 ZR, M2 Z8, M3 Z6III,
+                           // M4 Zf, M5 Z5II, M7 Z9: ZFlashCli's table)
   "chip": "EXPEED 7",      // its image processor: the group it is shown in
   "support": "verified",   // verified: started this way on a real camera
                            // unverified: read from the firmware, not tried

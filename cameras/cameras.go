@@ -18,6 +18,7 @@ import (
 	"fmt"
 	"path"
 	"slices"
+	"strings"
 	"sync"
 )
 
@@ -201,11 +202,15 @@ type USB struct {
 
 // Camera is a camera model.
 type Camera struct {
-	// ID is what the camera calls itself over USB, and what the rest of
-	// the app knows it by.
+	// ID is what the rest of the app knows the camera by, and the model
+	// its patch files are made for.
 	ID string `json:"id"`
 	// Name is the model as Nikon writes it.
 	Name string `json:"name"`
+	// Core is the model as ZFlashCore names it in what it reports of
+	// itself, where that is not the ID: its builds have names of their
+	// own, as "M1" for the ZR. Patch files name the camera by its ID.
+	Core string `json:"core,omitempty"`
 	// Chip is the camera's image processor, as Nikon names it: "EXPEED 7".
 	// Setup groups the cameras by it.
 	Chip string `json:"chip"`
@@ -292,6 +297,25 @@ func IDs() []string {
 func Find(id string) (Camera, bool) {
 	for _, c := range load() {
 		if c.ID == id {
+			return c, true
+		}
+	}
+	return Camera{}, false
+}
+
+// ByModel returns the camera ZFlashCore means by a model name: the one
+// whose builds report that name, or whose ID it is.
+func ByModel(model string) (Camera, bool) {
+	if model == "" {
+		return Camera{}, false
+	}
+	for _, c := range load() {
+		if c.Core != "" && strings.EqualFold(c.Core, model) {
+			return c, true
+		}
+	}
+	for _, c := range load() {
+		if strings.EqualFold(c.ID, model) {
 			return c, true
 		}
 	}

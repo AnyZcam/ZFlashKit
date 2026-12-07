@@ -1,10 +1,10 @@
 // The pages beside setup and the operations: the camera's overview, what
 // shows when it is unplugged, the log, and the settings.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { setPrefs, type Backend, type Op } from "./backend";
 import { t } from "./i18n";
-import { App, Log, type CameraState, type LogLine, type Theme } from "./mygo";
-import { Icon, type IconName } from "./ui";
+import { App, Log, type CameraState, type LogLine, type Theme, type UpdateState } from "./mygo";
+import { Bar, Icon, Status, type IconName } from "./ui";
 
 /** The camera went away after it had connected. */
 export function Gone({ onSetup }: { onSetup: () => void }) {
@@ -29,23 +29,54 @@ export function Gone({ onSetup }: { onSetup: () => void }) {
 interface OverviewProps {
   camera: CameraState;
   model: string;
-  nav: (op: Op) => { disabled: boolean; onClick: () => void };
+  /** The button of an operation: whether it can be started, and why not. */
+  nav: (op: Op) => { disabled: boolean; title?: string; onClick: () => void };
+  onRefresh: () => void;
+  /** Starts setup again: how a newer ZFlashCore gets on the memory card. */
+  onSetup: () => void;
+}
+
+/** Why a camera that is on the cable is not connected, in a sentence. */
+export function troubleText(camera: CameraState): string {
+  return camera.trouble === "busy" ? t.usbBusy() : camera.trouble === "silent" ? t.usbSilent() : camera.trouble === "helper" ? t.usbHelper() : t.usbReading();
 }
 
 /** The camera: what it reports, and the operations to start. */
-export function Overview({ camera, model, nav }: OverviewProps) {
+export function Overview({ camera, model, nav, onRefresh, onSetup }: OverviewProps) {
   const connected = camera.link === "connected";
+  const plugin = camera.plugin;
+  const bad = "var(--bad)";
+  const core = [camera.core.version || camera.core.id, camera.core.date, camera.core.dev ? t.coreDev() : ""].filter(Boolean).join(" · ");
+  const patchValue: [string, string?] =
+    plugin.state === "installed"
+      ? [(plugin.name ? plugin.name + " · " : "") + t.applied()]
+      : plugin.state === "interrupted"
+        ? [t.interrupted(), bad]
+        : plugin.state === "unavailable"
+          ? [t.unavailable(), bad]
+          : [t.none()];
   const rows: [string, string, string?][] = [
-    [t.firmware(), camera.firmware],
-    [t.battery(), camera.battery + "%"],
-    [t.patchLabel(), camera.patched ? t.applied() : t.none()],
-    [t.wp(), camera.writeProtection ? t.on() : t.off(), camera.writeProtection ? undefined : "var(--bad)"],
+    [t.firmware(), camera.firmware || t.unknown()],
+    [t.core(), core || t.unknown()],
+    [t.cardRow(), camera.cardReady ? t.cardReady() : t.cardMissing(), camera.cardReady ? undefined : bad],
+    [t.patchLabel(), ...patchValue],
   ];
   const ops: [Op, IconName, string][] = [
-    ["patch", "patch", t.patch()],
-    ["revert", "revert", t.revert()],
+    ["install", "patch", t.patch()],
+    ["revert", "revert", plugin.state === "interrupted" ? t.recover() : t.revert()],
     ["flash", "flash", t.flash()],
   ];
+  // What needs the user's eye before anything else: a write that was cut
+  // short, a job the camera runs on its own, storage that cannot be used, a
+  // ZFlashCore that is not of the app's own versions.
+  const banners: { title: string; body: string; action?: { label: string; op?: Op; onClick?: () => void } }[] = [];
+  const wants = camera.core.wants + ".x";
+  if (connected && camera.core.fit === "old") banners.push({ title: t.bnCoreOldTitle(), body: t.bnCoreOldBody(camera.core.version, wants), action: { label: t.setupAgain(), onClick: onSetup } });
+  if (connected && camera.core.fit === "new") banners.push({ title: t.bnCoreNewTitle(), body: t.bnCoreNewBody(camera.core.version, wants) });
+  if (connected && camera.busy) banners.push({ title: t.bnBusyTitle(), body: t.bnBusyBody() + (camera.busy.total > 0 ? " " + t.unitsOf(String(camera.busy.done), String(camera.busy.total)) : "") });
+  if (connected && !camera.busy && plugin.state === "interrupted") banners.push({ title: t.bnIntTitle(), body: t.bnIntBody(), action: { label: t.recoverNow(), op: "revert" } });
+  if (connected && plugin.state === "unavailable") banners.push({ title: t.bnUnTitle(), body: t.bnUnBody(), action: camera.canFlash ? { label: t.goFlash(), op: "flash" } : undefined });
+  if (connected && camera.policy === "none") banners.push({ title: t.bnPolicy(), body: "" });
   return (
     <div className="page">
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
@@ -57,22 +88,44 @@ export function Overview({ camera, model, nav }: OverviewProps) {
         </span>
         <div className="col">
           <span style={{ fontSize: 27, fontWeight: 700, lineHeight: 1.2 }}>{model}</span>
-          <span className="dim">{connected ? t.overUsb() : t.restartLine()}</span>
+          <span className="dim">{connected ? t.overUsb() : t.found()}</span>
         </div>
       </div>
+      {!connected && (
+        <div className="card row tall" role="status">
+          <Status kind={camera.trouble ? "warn" : "spin"} />
+          <span>{troubleText(camera)}</span>
+        </div>
+      )}
       {connected && (
         <>
+          {banners.map((b) => (
+            <div key={b.title} className="note" role="status">
+              <span className="col" style={{ gap: 4 }}>
+                <span style={{ fontWeight: 600 }}>{b.title}</span>
+                {b.body && <span>{b.body}</span>}
+              </span>
+              {b.action && (
+                <button type="button" className="btn small" style={{ boxShadow: "none" }} {...(b.action.op ? nav(b.action.op) : { onClick: b.action.onClick })}>
+                  {b.action.label}
+                </button>
+              )}
+            </div>
+          ))}
           <div className="col" style={{ gap: 24 }}>
             <div className="group">
               {rows.map(([key, value, color]) => (
                 <div key={key} className="row tall between">
                   <span>{key}</span>
-                  <span style={{ color: color ?? "var(--dim)" }}>{value}</span>
+                  <span style={{ color: color ?? "var(--dim)", overflowWrap: "anywhere", textAlign: "end" }}>{value}</span>
                 </div>
               ))}
             </div>
-            <div className="small dim" style={{ padding: "0 2px" }}>
-              {t.ovHint()}
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "8px 16px", padding: "0 2px" }}>
+              <span className="small dim">{t.ovHint()}</span>
+              <button type="button" className="btn small" onClick={onRefresh}>
+                {t.refresh()}
+              </button>
             </div>
           </div>
           <div className="grow" />
@@ -146,15 +199,10 @@ export function LogPage({ lines }: { lines: LogLine[] }) {
 
 interface SettingsProps {
   backend: Backend;
-  /** The camera's settings cannot change: no camera, or a job is running. */
-  locked: boolean;
-  running: boolean;
-  onProtection: () => void;
 }
 
-export function Settings({ backend, locked, running, onProtection }: SettingsProps) {
-  const { camera, prefs, info } = backend;
-  const connected = camera.link === "connected";
+export function Settings({ backend }: SettingsProps) {
+  const { prefs, info } = backend;
   const themes: [Theme, string][] = [
     ["auto", t.auto()],
     ["light", t.light()],
@@ -164,26 +212,6 @@ export function Settings({ backend, locked, running, onProtection }: SettingsPro
 
   return (
     <div className="page">
-      <div className="col" style={{ gap: 12 }}>
-        <div className="section-head">{t.camera()}</div>
-        <div className="group">
-          <div className="setting" style={{ flexWrap: "nowrap", gap: 16 }}>
-            <div className="col">
-              <span>{t.wp()}</span>
-              <span className="small dim">{t.wpDesc()}</span>
-            </div>
-            <button type="button" role="switch" className="switch" aria-checked={camera.writeProtection} aria-label={t.wp()} disabled={locked} onClick={onProtection}>
-              <span aria-hidden="true" className="track">
-                <span className="thumb" />
-              </span>
-            </button>
-          </div>
-        </div>
-        <div className="small dim" style={{ padding: "0 2px" }}>
-          {connected ? (running ? t.noteLocked() : t.noteStored()) : t.noteConnect()}
-        </div>
-      </div>
-
       <div className="col" style={{ gap: 12 }}>
         <div className="section-head">{t.general()}</div>
         <div className="card setting">
@@ -222,13 +250,39 @@ export function Settings({ backend, locked, running, onProtection }: SettingsPro
             </span>
           </span>
         </div>
+        <div className="card setting">
+          <div className="col">
+            <span id="check-updates">{t.checkUpdates()}</span>
+            <span className="small dim">{t.checkUpdatesDesc()}</span>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            className="switch"
+            aria-checked={prefs.checkUpdates}
+            aria-labelledby="check-updates"
+            onClick={() => App.setCheckUpdates(!prefs.checkUpdates).then(setPrefs)}
+          >
+            <span aria-hidden="true" className="track">
+              <span className="thumb" />
+            </span>
+          </button>
+        </div>
         <div className="card setting plain">
           <span>{t.version()}</span>
           <span className="dim nums">ZFlashKit {info.version}</span>
         </div>
+        {info.helper && (
+          <div className="card setting plain">
+            <span>{t.helperRow()}</span>
+            <span className="dim nums" style={{ overflowWrap: "anywhere", textAlign: "end" }}>
+              {info.helper}
+            </span>
+          </div>
+        )}
         <div className="card setting plain">
           <span>{t.license()}</span>
-          <span className="dim">GNU GPL v3.0</span>
+          <span className="dim">CC BY-NC-SA 4.0</span>
         </div>
       </div>
 
@@ -239,6 +293,136 @@ export function Settings({ backend, locked, running, onProtection }: SettingsPro
         <p className="small dim" style={{ margin: 0 }}>
           {t.disclaimerBody()}
         </p>
+        <p className="small dim" style={{ margin: 0 }}>
+          {t.riskBody()}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * What the app shows when it is first started, over everything else: the
+ * disclaimer, to agree to or to leave the app by.
+ */
+export function Agreement({ onAgree, onExit }: { onAgree: () => void; onExit: () => void }) {
+  const [agreed, setAgreed] = useState(false);
+  return (
+    <div className="scrim">
+      <div role="dialog" aria-modal="true" aria-labelledby="agreement-title" className="alert agreement">
+        <Icon name="warn" size={44} stroke="var(--warn)" width={1.6} cap={false} />
+        <span id="agreement-title" className="alert-title">
+          {t.disclaimer()}
+        </span>
+        <p>{t.disclaimerBody()}</p>
+        <p>{t.riskBody()}</p>
+        <label className="ack">
+          <input type="checkbox" checked={agreed} autoFocus onChange={(e) => setAgreed(e.target.checked)} />
+          <span>{t.agreeLine()}</span>
+        </label>
+        <div className="alert-buttons">
+          <button type="button" className="keep" disabled={!agreed} onClick={onAgree}>
+            {t.agree()}
+          </button>
+          <button type="button" className="plain" onClick={onExit}>
+            {t.exit()}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Markdown's marks for bold, code and links, taken off: the words stay. */
+function plain(text: string): string {
+  return text
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/(\*\*|__|`)/g, "")
+    .trim();
+}
+
+/** Release notes, which are Markdown, set as text with its headings and lists. */
+function Notes({ text }: { text: string }) {
+  const out: ReactNode[] = [];
+  let items: string[] = [];
+  const list = () => {
+    if (!items.length) return;
+    out.push(
+      <ul key={out.length}>
+        {items.map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
+      </ul>,
+    );
+    items = [];
+  };
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    const item = /^[-*+]\s+(.*)$/.exec(line);
+    if (item) {
+      items.push(plain(item[1]!));
+      continue;
+    }
+    list();
+    if (!line) continue;
+    const head = /^#{1,6}\s+(.*)$/.exec(line);
+    out.push(head ? <strong key={out.length}>{plain(head[1]!)}</strong> : <span key={out.length}>{plain(line)}</span>);
+  }
+  list();
+  return <div className="notes">{out}</div>;
+}
+
+/**
+ * A newer version of the app: what it brings, and the way to it. An app
+ * that can replace itself installs it and restarts; one that cannot sends
+ * the user to the download page.
+ */
+export function UpdateSheet({ update, busy, onClose }: { update: UpdateState; busy: boolean; onClose: () => void }) {
+  const downloading = update.phase === "downloading";
+  const ready = update.phase === "ready";
+  const progress = t.updProgress(String(update.percent));
+  return (
+    <div className="scrim">
+      <div role="dialog" aria-modal="true" aria-labelledby="update-title" className="alert update-sheet">
+        <Icon name="update" size={40} stroke="var(--acc)" width={1.6} />
+        <span id="update-title" className="alert-title">
+          {t.updTitle(update.version)}
+        </span>
+        {update.notes && <Notes text={update.notes} />}
+        {downloading && (
+          <div role="status" className="update-progress">
+            <Bar percent={update.percent} label={progress} />
+            <span className="small dim nums">{progress}</span>
+          </div>
+        )}
+        {update.phase === "failed" && <p role="alert">{t.updFailed()}</p>}
+        {ready && <p role="status">{busy ? t.updBusy() : t.updReady()}</p>}
+        <div className="alert-buttons">
+          {!update.installs ? (
+            <button
+              type="button"
+              className="keep"
+              autoFocus
+              onClick={() => {
+                App.openUpdate();
+                onClose();
+              }}
+            >
+              {t.updPage()}
+            </button>
+          ) : ready ? (
+            <button type="button" className="keep" disabled={busy} onClick={() => App.restartForUpdate().catch(() => {})}>
+              {t.updRestart()}
+            </button>
+          ) : (
+            <button type="button" className="keep" autoFocus disabled={downloading} onClick={() => App.installUpdate().catch(() => {})}>
+              {update.phase === "failed" ? t.tryAgain() : t.updInstall()}
+            </button>
+          )}
+          <button type="button" className="plain" onClick={onClose}>
+            {t.updLater()}
+          </button>
+        </div>
       </div>
     </div>
   );

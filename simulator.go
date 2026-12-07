@@ -19,6 +19,13 @@ var SimulatorChanged = mygo.NewEvent[sim.State]("simulator")
 // real ones it does nothing.
 type Simulator struct {
 	world *sim.World // nil with the real backends
+	// realCamera is whether the camera on this computer's USB can be
+	// reached: the program that talks to it is there.
+	realCamera bool
+	// realServer is whether the app knows where the real server is.
+	realServer bool
+	// locked reports whether a job runs: the camera is not swapped then.
+	locked func() bool
 
 	mu   sync.Mutex
 	win  *mygo.Window
@@ -43,11 +50,39 @@ func (s *Simulator) SetPlugged(plugged bool) {
 	}
 }
 
-// RestartCamera makes the camera go away for a moment, as one that
-// restarts does.
-func (s *Simulator) RestartCamera() {
+// RealCameraSupported reports whether the camera on this computer's USB
+// can take the place of the simulated one.
+func (s *Simulator) RealCameraSupported() bool { return s.realCamera }
+
+// SetRealCamera hands the camera to the one on this computer's USB, or
+// back to the simulated one. It does nothing while a job runs.
+func (s *Simulator) SetRealCamera(real bool) {
+	if s.world != nil && !(s.locked != nil && s.locked()) {
+		s.world.SetRealCamera(real && s.realCamera)
+	}
+}
+
+// SetPlugin puts the simulated camera in a state of its plugin: "none",
+// "installed", "interrupted" or "unavailable".
+func (s *Simulator) SetPlugin(state backend.PluginState) {
 	if s.world != nil {
-		s.world.Restart()
+		s.world.SetPlugin(state)
+	}
+}
+
+// SetCore gives the simulated camera a ZFlashCore that fits the app ("ok"),
+// one from before the app's ("old") or one from after it ("new").
+func (s *Simulator) SetCore(fit backend.Fit) {
+	if s.world != nil {
+		s.world.SetCore(fit)
+	}
+}
+
+// SetFault chooses what goes wrong in the simulated camera's next job: ""
+// for nothing, "refused", "interrupted" or "lost".
+func (s *Simulator) SetFault(fault string) {
+	if s.world != nil {
+		s.world.SetFault(fault)
 	}
 }
 
@@ -99,10 +134,24 @@ func (s *Simulator) SetRealCard(real bool) {
 	}
 }
 
-// SetDownloadFails makes the download of ZFlashCore fail, or succeed.
-func (s *Simulator) SetDownloadFails(fails bool) {
+// SetDownload chooses how the download of ZFlashCore goes: "" for well,
+// or the way it fails: "offline", "damaged", "none", "app" or "list".
+func (s *Simulator) SetDownload(outcome string) {
 	if s.world != nil {
-		s.world.SetDownloadFails(fails)
+		s.world.SetDownload(outcome)
+	}
+}
+
+// RealServerSupported reports whether the app can ask the real server:
+// whether it knows where one is.
+func (s *Simulator) RealServerSupported() bool { return s.realServer }
+
+// SetRealServer hands the server's part (the list of ZFlashCore builds,
+// their download, the newest version of the app) to the real server, or
+// back to the simulated one.
+func (s *Simulator) SetRealServer(real bool) {
+	if s.world != nil {
+		s.world.SetRealServer(real && s.realServer)
 	}
 }
 
@@ -132,7 +181,7 @@ func (s *Simulator) show() {
 		Title:             "Simulator",
 		URL:               "/?view=simulator",
 		Width:             320,
-		Height:            664,
+		Height:            820,
 		UseContentSize:    true,
 		DisableResize:     true,
 		DisableMaximize:   true,

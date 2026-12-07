@@ -64,6 +64,10 @@ type CardState struct {
 	// is CardFormat), as "NTFS", or "" where the reader cannot tell.
 	Found string   `json:"found"`
 	Copy  CopyStep `json:"copy"`
+	// Reason is why the download of ZFlashCore failed (Copy is
+	// CopyDownloadFailed): "offline", "none", "app", "damaged", "list",
+	// or "" where the app cannot tell.
+	Reason string `json:"reason"`
 	// Percent is how far the download or the copy is.
 	Percent int         `json:"percent"`
 	Unmount UnmountStep `json:"unmount"`
@@ -375,7 +379,7 @@ func (s *Setup) copyOS(ctx context.Context, reader backend.CardReader, local str
 	}
 	path := local
 	if path == "" {
-		if !s.set(ctx, func(st *CardState) { st.Copy, st.Percent = CopyDownloading, 0 }) {
+		if !s.set(ctx, func(st *CardState) { st.Copy, st.Reason, st.Percent = CopyDownloading, "", 0 }) {
 			return
 		}
 		s.log.app("downloading zflashcore")
@@ -385,8 +389,8 @@ func (s *Setup) copyOS(ctx context.Context, reader backend.CardReader, local str
 			return
 		}
 		if err != nil {
-			if s.set(ctx, func(st *CardState) { st.Copy = CopyDownloadFailed }) {
-				s.log.warn("zflashcore download failed")
+			if s.set(ctx, func(st *CardState) { st.Copy, st.Reason = CopyDownloadFailed, downloadReason(err) }) {
+				s.log.warn("zflashcore download failed: " + err.Error())
 			}
 			return
 		}
@@ -458,6 +462,35 @@ func (s *Setup) unmount(ctx context.Context, reader backend.CardReader) error {
 	}
 	return err
 }
+
+// writing reports whether the memory card is being changed: a restart of
+// the app would cut that short.
+func (s *Setup) writing() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.state.Card == CardAdding || s.state.Copy == CopyRunning || s.state.Unmount == UnmountRun
+}
+
+// downloadReason is why the download of ZFlashCore failed, as the pages
+// tell it apart.
+func downloadReason(err error) string {
+	switch {
+	case errors.Is(err, backend.ErrOffline):
+		return "offline"
+	case errors.Is(err, backend.ErrNoBuild):
+		return "none"
+	case errors.Is(err, backend.ErrAppOld):
+		return "app"
+	case errors.Is(err, backend.ErrDamaged):
+		return "damaged"
+	case errors.Is(err, backend.ErrUntrusted):
+		return "list"
+	}
+	return ""
+}
+
+// RetryDownload downloads ZFlashCore again after a download that failed.
+func (s *Setup) RetryDownload() { s.retryDownload() }
 
 // retryDownload downloads ZFlashCore again after a download that failed.
 func (s *Setup) retryDownload() {

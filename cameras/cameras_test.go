@@ -269,7 +269,7 @@ func spelling(t *testing.T, data []byte) {
 	door := func(what string, raw json.RawMessage) {
 		object(t, what, raw, []string{"view", "part", "from"})
 	}
-	top := object(t, "camera.json", data, []string{"id", "name", "chip", "support", "sources", "card", "battery", "chord", "power", "lamp", "usb"}, "prepare")
+	top := object(t, "camera.json", data, []string{"id", "name", "chip", "support", "sources", "card", "battery", "chord", "power", "lamp", "usb"}, "prepare", "core")
 	if raw, ok := top["prepare"]; ok {
 		for i, p := range list(t, "prepare", raw) {
 			what := fmt.Sprintf("prepare[%d]", i)
@@ -636,5 +636,39 @@ func TestLoad(t *testing.T) {
 	}
 	if got := IDs(); len(got) != len(all) || got[0] != all[0].ID {
 		t.Errorf("IDs() = %v", got)
+	}
+}
+
+// ZFlashCore names its builds after names of its own: the camera a name
+// means is found by it, and else by the camera's ID.
+func TestByModel(t *testing.T) {
+	for model, want := range map[string]string{
+		// The names of the released builds, and the models' own, as
+		// ZFlashCli lists the six it is made for.
+		"M1": "ZR", "M2": "Z8", "M3": "Z6III", "M4": "ZF", "M5": "Z5II", "M7": "Z9",
+		"ZR": "ZR", "Z8": "Z8", "Z6III": "Z6III", "Zf": "ZF", "Z5II": "Z5II", "Z9": "Z9",
+		"m1": "ZR", "z6iii": "Z6III",
+	} {
+		if c, ok := ByModel(model); !ok || c.ID != want {
+			t.Errorf("ByModel(%q) = %q %v, want %q", model, c.ID, ok, want)
+		}
+	}
+	for _, model := range []string{"", "M6", "M8", "Z"} {
+		if c, ok := ByModel(model); ok {
+			t.Errorf("ByModel(%q) = %q, want none", model, c.ID)
+		}
+	}
+	seen := map[string]string{}
+	for _, c := range All() {
+		if c.Core == "" {
+			continue
+		}
+		if other, ok := seen[strings.ToLower(c.Core)]; ok {
+			t.Errorf("%s and %s are both ZFlashCore's %q", other, c.ID, c.Core)
+		}
+		seen[strings.ToLower(c.Core)] = c.ID
+		if other, ok := Find(c.Core); ok && other.ID != c.ID {
+			t.Errorf("%s: ZFlashCore's name %q is the ID of another camera", c.ID, c.Core)
+		}
 	}
 }

@@ -12,15 +12,15 @@ export interface Messages {
    */
   firmware(): string;
   /**
-   * `Write`
+   * `Install`
    */
   patch(): string;
   /**
-   * `Restore`
+   * `Revert`
    */
   revert(): string;
   /**
-   * `Patch`
+   * `Plugin`
    */
   patchLabel(): string;
   /**
@@ -48,10 +48,6 @@ export interface Messages {
    */
   connected(m: string): string;
   /**
-   * `Camera restarting…`
-   */
-  restarting(): string;
-  /**
    * `Firmware {v}`
    */
   fwVer(v: string): string;
@@ -72,21 +68,13 @@ export interface Messages {
    */
   ok(): string;
   /**
-   * `Applied`
+   * `Installed`
    */
   applied(): string;
   /**
    * `None`
    */
   none(): string;
-  /**
-   * `On`
-   */
-  on(): string;
-  /**
-   * `Off`
-   */
-  off(): string;
   /**
    * `Set Up Camera · Step {n} of 6`
    */
@@ -100,7 +88,7 @@ export interface Messages {
    */
   s1Body(): string;
   /**
-   * `Not available yet, need your help`
+   * `Coming Soon`
    */
   soonTip(): string;
   /**
@@ -400,7 +388,7 @@ export interface Messages {
    */
   goneTitle(): string;
   /**
-   * `Plug the USB cable back in and the camera will reappear here. If it doesn't, switch the camera off and run setup again.`
+   * `Plug the USB cable back in and the camera will reappear here. A camera that was restarted into its own firmware is no longer on USB, which is expected. To connect again, start it in firmware mode, or run setup again.`
    */
   goneBody(): string;
   /**
@@ -412,41 +400,21 @@ export interface Messages {
    */
   overUsb(): string;
   /**
-   * `Restarting. It will reconnect on its own.`
-   */
-  restartLine(): string;
-  /**
-   * `Battery`
-   */
-  battery(): string;
-  /**
-   * `Bootloader write protection`
-   */
-  wp(): string;
-  /**
    * `Pick an operation below. Nothing is written to the camera until you click Start.`
    */
   ovHint(): string;
   /**
-   * `Apply a patch file on top of the firmware already on the camera.`
+   * `Install a plugin on top of the firmware already on the camera.`
    */
   patchDesc(): string;
   /**
-   * `Remove the applied patch and go back to the previous firmware.`
+   * `Remove the installed plugin and return the camera to its original firmware.`
    */
   revertDesc(): string;
   /**
-   * `Write a complete firmware image to the camera.`
+   * `Write complete firmware images to the camera.`
    */
   flashDesc(): string;
-  /**
-   * `Firmware Image`
-   */
-  fwImage(): string;
-  /**
-   * `Or use a .bin file from this computer`
-   */
-  orBin(): string;
   /**
    * `Choose File…`
    */
@@ -460,35 +428,15 @@ export interface Messages {
    */
   ckUsb(): string;
   /**
-   * `File chosen by hand. Make sure it is meant for the {m}.`
-   */
-  ckHand(m: string): string;
-  /**
-   * `Image is built for the {m}`
-   */
-  ckBuilt(m: string): string;
-  /**
-   * `Battery level is high enough`
-   */
-  ckBatt(): string;
-  /**
-   * `Bootloader is write-protected`
-   */
-  ckWp(): string;
-  /**
-   * `Bootloader write protection is off`
-   */
-  ckWpOff(): string;
-  /**
-   * `I'll keep the camera connected and powered on`
+   * `The battery is charged, and I'll keep the camera connected and powered on`
    */
   ack(): string;
   /**
-   * `Start Write`
+   * `Start Install`
    */
   patchStart(): string;
   /**
-   * `Start Restore`
+   * `Start Revert`
    */
   revertStart(): string;
   /**
@@ -496,11 +444,11 @@ export interface Messages {
    */
   flashStart(): string;
   /**
-   * `Writing…`
+   * `Installing…`
    */
   patchIng(): string;
   /**
-   * `Restoring…`
+   * `Reverting…`
    */
   revertIng(): string;
   /**
@@ -512,55 +460,23 @@ export interface Messages {
    */
   progress(): string;
   /**
-   * `Check battery`
-   */
-  stBatt(): string;
-  /**
-   * `Verify image checksum`
-   */
-  stSum(): string;
-  /**
-   * `Upload image to camera`
+   * `Send the file to the camera's card`
    */
   stUp(): string;
   /**
-   * `Erase target region`
-   */
-  stErase(): string;
-  /**
-   * `Verify write`
+   * `Verify`
    */
   stVerify(): string;
-  /**
-   * `Apply patch`
-   */
-  patchVerb(): string;
-  /**
-   * `Restore backup`
-   */
-  revertVerb(): string;
-  /**
-   * `Write image`
-   */
-  flashVerb(): string;
-  /**
-   * `(bootloader region skipped)`
-   */
-  blSkip(): string;
-  /**
-   * `(including bootloader region)`
-   */
-  blIncl(): string;
   /**
    * `Don't disconnect or turn off the camera.`
    */
   dontDisc(): string;
   /**
-   * `Patch Applied`
+   * `Plugin Installed`
    */
   patchDone(): string;
   /**
-   * `Patch Reverted`
+   * `Plugin Reverted`
    */
   revertDone(): string;
   /**
@@ -568,25 +484,17 @@ export interface Messages {
    */
   flashDone(): string;
   /**
-   * `Take the battery out and put it back in, then press the power button to restart the camera with the patched firmware.`
+   * `Take the battery out and put it back in, then press the power button to restart the camera with the plugin installed.`
    */
   patchDoneBody(): string;
   /**
-   * `The camera is back on its previous firmware.`
+   * `The camera is back on its original firmware. Restart it to use it normally.`
    */
   revertDoneBody(): string;
   /**
-   * `Reboot the camera to start the new firmware.`
+   * `Restart the camera to start the new firmware.`
    */
   flashDoneBody(): string;
-  /**
-   * `Connection Lost`
-   */
-  lostTitle(): string;
-  /**
-   * `The camera was disconnected while firmware was being written. Reconnect the camera, then run {op} again.`
-   */
-  lostBody(op: string): string;
   /**
    * `Everything ZFlashKit and ZFlashCore have done in this session, newest last.`
    */
@@ -624,41 +532,17 @@ export interface Messages {
    */
   langDesc(): string;
   /**
+   * `Check for updates on startup`
+   */
+  checkUpdates(): string;
+  /**
+   * `ZFlashKit looks for a newer version each time it starts.`
+   */
+  checkUpdatesDesc(): string;
+  /**
    * `Version`
    */
   version(): string;
-  /**
-   * `Blocks every write to the bootloader region.`
-   */
-  wpDesc(): string;
-  /**
-   * `This is stored on the camera.`
-   */
-  noteStored(): string;
-  /**
-   * `Locked while a job is running.`
-   */
-  noteLocked(): string;
-  /**
-   * `Connect a camera to change this.`
-   */
-  noteConnect(): string;
-  /**
-   * `Turn off bootloader write protection?`
-   */
-  mTitle(): string;
-  /**
-   * `Writes to the bootloader region will no longer be blocked. A bad write there can brick the camera, and it cannot be recovered through software.`
-   */
-  mBody(): string;
-  /**
-   * `Keep On`
-   */
-  keepOn(): string;
-  /**
-   * `Turn Off`
-   */
-  turnOff(): string;
   /**
    * `Use an empty or backed-up card to avoid a small risk of data loss.`
    */
@@ -668,9 +552,29 @@ export interface Messages {
    */
   rzDl(): string;
   /**
-   * `Couldn't download ZFlashCore. Choose your own copy instead.`
+   * `Couldn't download ZFlashCore. Try again, or choose your own copy.`
    */
   rzFail(): string;
+  /**
+   * `Couldn't reach the ZFlashKit server. Check the internet connection and try again, or choose your own copy of ZFlashCore.`
+   */
+  rzOffline(): string;
+  /**
+   * `The server has no ZFlashCore for this camera yet. Choose your own copy instead.`
+   */
+  rzNone(): string;
+  /**
+   * `The ZFlashCore for this camera needs a newer ZFlashKit. Update ZFlashKit, or choose your own copy.`
+   */
+  rzApp(): string;
+  /**
+   * `The download wasn't the file the server lists, so it wasn't used. Try again, or choose your own copy.`
+   */
+  rzDamaged(): string;
+  /**
+   * `The server's list of ZFlashCore builds couldn't be verified, so nothing was downloaded. Try again later, or choose your own copy.`
+   */
+  rzList(): string;
   /**
    * `Copy`
    */
@@ -696,9 +600,577 @@ export interface Messages {
    */
   update(v: string): string;
   /**
+   * `ZFlashKit {v} is available`
+   */
+  updTitle(v: string): string;
+  /**
+   * `Install and Restart`
+   */
+  updInstall(): string;
+  /**
+   * `Later`
+   */
+  updLater(): string;
+  /**
+   * `Open Download Page`
+   */
+  updPage(): string;
+  /**
+   * `Downloading the update… {p}%`
+   */
+  updProgress(p: string): string;
+  /**
+   * `The update couldn't be installed. Try again later.`
+   */
+  updFailed(): string;
+  /**
+   * `The update is downloaded. ZFlashKit installs it when it restarts.`
+   */
+  updReady(): string;
+  /**
+   * `Restart Now`
+   */
+  updRestart(): string;
+  /**
+   * `Finish the job on the camera first`
+   */
+  updBusy(): string;
+  /**
    * `ZFlashKit is an independent project. It is not affiliated with, endorsed by or supported by Nikon. It is provided for experimental and educational use only. You take full responsibility for any damage to your camera caused by using the ZFlashKit app or ZFlashCore.`
    */
   disclaimerBody(): string;
+  /**
+   * `Writing firmware can permanently damage a camera, and may void its warranty. The software is provided as is, with no warranty.`
+   */
+  riskBody(): string;
+  /**
+   * `I'm willing to sacrifice my camera, and take full responsibility for any damage to the camera.`
+   */
+  agreeLine(): string;
+  /**
+   * `Agree`
+   */
+  agree(): string;
+  /**
+   * `Exit`
+   */
+  exit(): string;
+  /**
+   * `Camera found…`
+   */
+  found(): string;
+  /**
+   * `Camera port in use`
+   */
+  foundBusy(): string;
+  /**
+   * `Camera not answering`
+   */
+  foundSilent(): string;
+  /**
+   * `Camera found. Reading it…`
+   */
+  usbReading(): string;
+  /**
+   * `The camera is on USB, but another program is using its port. Close that program and the app will connect on its own.`
+   */
+  usbBusy(): string;
+  /**
+   * `The camera is on USB but doesn't answer. Check that its lamp is blinking, or switch it off and start it in firmware mode again.`
+   */
+  usbSilent(): string;
+  /**
+   * `A camera is on USB, but this copy of ZFlashKit is missing the part that talks to it. Reinstall the app.`
+   */
+  usbHelper(): string;
+  /**
+   * `If macOS asks whether to allow the accessory to connect, choose Allow.`
+   */
+  usbHintMac(): string;
+  /**
+   * `The first time, Windows needs a few seconds to set up the connection.`
+   */
+  usbHintWin(): string;
+  /**
+   * `ZFlashCore`
+   */
+  core(): string;
+  /**
+   * `development build`
+   */
+  coreDev(): string;
+  /**
+   * `Memory card in camera`
+   */
+  cardRow(): string;
+  /**
+   * `Ready`
+   */
+  cardReady(): string;
+  /**
+   * `Not found`
+   */
+  cardMissing(): string;
+  /**
+   * `Interrupted`
+   */
+  interrupted(): string;
+  /**
+   * `Unavailable`
+   */
+  unavailable(): string;
+  /**
+   * `Unknown`
+   */
+  unknown(): string;
+  /**
+   * `Refresh`
+   */
+  refresh(): string;
+  /**
+   * `A plugin job was interrupted`
+   */
+  bnIntTitle(): string;
+  /**
+   * `The camera's firmware is partly written. Don't start the camera normally until it is recovered.`
+   */
+  bnIntBody(): string;
+  /**
+   * `The camera is working`
+   */
+  bnBusyTitle(): string;
+  /**
+   * `It is running a job this app didn't start. The app follows it and shows the result here.`
+   */
+  bnBusyBody(): string;
+  /**
+   * `Plugin storage unavailable`
+   */
+  bnUnTitle(): string;
+  /**
+   * `The camera can't read the storage where it keeps the original firmware, so plugins can't be installed or reverted. Flash complete firmware images to recover.`
+   */
+  bnUnBody(): string;
+  /**
+   * `This ZFlashCore build doesn't write to this camera or firmware version.`
+   */
+  bnPolicy(): string;
+  /**
+   * `ZFlashCore on the memory card is out of date`
+   */
+  bnCoreOldTitle(): string;
+  /**
+   * `The camera runs ZFlashCore {have}. This version of ZFlashKit works with ZFlashCore {want}. Run setup again to put the matching ZFlashCore on the memory card.`
+   */
+  bnCoreOldBody(have: string, want: string): string;
+  /**
+   * `ZFlashKit is out of date`
+   */
+  bnCoreNewTitle(): string;
+  /**
+   * `The camera runs ZFlashCore {have}. This version of ZFlashKit works with ZFlashCore {want}. Install the newest ZFlashKit.`
+   */
+  bnCoreNewBody(have: string, want: string): string;
+  /**
+   * `Recover…`
+   */
+  recoverNow(): string;
+  /**
+   * `Revert the installed plugin first`
+   */
+  offPatched(): string;
+  /**
+   * `There is no plugin to revert`
+   */
+  offNoPatch(): string;
+  /**
+   * `The camera is running a job`
+   */
+  offBusy(): string;
+  /**
+   * `The camera's plugin storage is unavailable`
+   */
+  offUnavailable(): string;
+  /**
+   * `This ZFlashCore build doesn't write to this camera`
+   */
+  offPolicy(): string;
+  /**
+   * `ZFlashCore on the camera doesn't match this version of ZFlashKit`
+   */
+  offCore(): string;
+  /**
+   * `This ZFlashCore build doesn't write firmware images`
+   */
+  offNoFlash(): string;
+  /**
+   * `Plugin File`
+   */
+  patchFile(): string;
+  /**
+   * `On the camera's card`
+   */
+  onCard(): string;
+  /**
+   * `Reading the camera's card…`
+   */
+  listing(): string;
+  /**
+   * `Or use a .zplugin file from this computer`
+   */
+  orPatch(): string;
+  /**
+   * `Get plugins from the release page`
+   */
+  pluginsRow(): string;
+  /**
+   * `Open Page`
+   */
+  pluginsOpen(): string;
+  /**
+   * `Memory card in the camera is ready`
+   */
+  ckCard(): string;
+  /**
+   * `No memory card found in the camera. The file is sent to it first.`
+   */
+  ckCardNo(): string;
+  /**
+   * `Plugin is made for the {m}, firmware {v}`
+   */
+  ckFits(m: string, v: string): string;
+  /**
+   * `This plugin is made for the {m}, firmware {v}. The camera will refuse it.`
+   */
+  ckFitsNo(m: string, v: string): string;
+  /**
+   * `Plugin is made for the {m}, firmware {v}. The camera checks it before writing.`
+   */
+  ckFitsUnknown(m: string, v: string): string;
+  /**
+   * `This isn't a plugin file ZFlashCore can read.`
+   */
+  ckInvalid(): string;
+  /**
+   * `This plugin file is damaged: its contents don't match its own checksum. Get a fresh copy of it.`
+   */
+  ckDamaged(): string;
+  /**
+   * `The camera checks this file before writing`
+   */
+  ckOnCard(): string;
+  /**
+   * `No plugin is installed yet`
+   */
+  ckNoPatch(): string;
+  /**
+   * `This plugin changes the NAND firmware, which this ZFlashCore build doesn't write. The camera will refuse it.`
+   */
+  ckNand(): string;
+  /**
+   * `Recover`
+   */
+  recover(): string;
+  /**
+   * `An install or a revert was interrupted. Recover returns the camera to its original firmware from the copy it kept.`
+   */
+  recoverDesc(): string;
+  /**
+   * `Start Recovery`
+   */
+  recoverStart(): string;
+  /**
+   * `Recovering…`
+   */
+  recoverIng(): string;
+  /**
+   * `Plugin on the Camera`
+   */
+  installed(): string;
+  /**
+   * `Size`
+   */
+  rowSize(): string;
+  /**
+   * `Written before it stopped`
+   */
+  rowWritten(): string;
+  /**
+   * `{n} units of flash`
+   */
+  unitsN(n: string): string;
+  /**
+   * `{d} of {n} units`
+   */
+  unitsOf(d: string, n: string): string;
+  /**
+   * `The camera kept the original firmware`
+   */
+  ckRevertable(): string;
+  /**
+   * `This ZFlashCore build can't revert this plugin.`
+   */
+  ckNotRevertable(): string;
+  /**
+   * `One of the camera's two records of this plugin is damaged. Reverting still works. Do it soon.`
+   */
+  degradedNote(): string;
+  /**
+   * `Firmware Images`
+   */
+  flashImages(): string;
+  /**
+   * `Main firmware (EG)`
+   */
+  imgMain(): string;
+  /**
+   * `NAND firmware (LI)`
+   */
+  imgNand(): string;
+  /**
+   * `No file chosen`
+   */
+  imgNone(): string;
+  /**
+   * `This ZFlashCore build doesn't write the NAND firmware.`
+   */
+  imgNandOff(): string;
+  /**
+   * `Choose the separate EG and LI files of an unpacked firmware. The firmware file Nikon publishes is packed and encrypted, and can't be written as it is.`
+   */
+  flashNote(): string;
+  /**
+   * `The boot loader is never written.`
+   */
+  flashBoot(): string;
+  /**
+   * `Unpacked firmware only.`
+   */
+  flashOnly(): string;
+  /**
+   * `No plugin is installed`
+   */
+  ckNoPatchFlash(): string;
+  /**
+   * `The camera checks the images before writing`
+   */
+  ckImages(): string;
+  /**
+   * `Flashing both images takes about five minutes.`
+   */
+  flashTime(): string;
+  /**
+   * `Check against the camera's firmware`
+   */
+  stCheck(): string;
+  /**
+   * `Prepare`
+   */
+  stPrepare(): string;
+  /**
+   * `Back up the original`
+   */
+  stBackup(): string;
+  /**
+   * `Write the plugin`
+   */
+  stWritePatch(): string;
+  /**
+   * `Restore the original`
+   */
+  stRestore(): string;
+  /**
+   * `Write the images`
+   */
+  stWriteImages(): string;
+  /**
+   * `Clean up`
+   */
+  stCleanup(): string;
+  /**
+   * `{d} of {n}`
+   */
+  bytesOf(d: string, n: string): string;
+  /**
+   * `Main firmware`
+   */
+  legMain(): string;
+  /**
+   * `NAND firmware`
+   */
+  legNand(): string;
+  /**
+   * `Stop`
+   */
+  stop(): string;
+  /**
+   * `Stopping…`
+   */
+  stopping(): string;
+  /**
+   * `Connection lost. The camera keeps working on its own. Plug the cable back in and the app will follow it.`
+   */
+  lostNow(): string;
+  /**
+   * `Stop Waiting`
+   */
+  stopWaiting(): string;
+  /**
+   * `Couldn't Start`
+   */
+  fNotStarted(): string;
+  /**
+   * `Nothing Was Changed`
+   */
+  fRefused(): string;
+  /**
+   * `The Job Didn't Finish`
+   */
+  fInterrupted(): string;
+  /**
+   * `The camera's firmware is partly written. Don't start the camera normally. Recover returns it to the original firmware.`
+   */
+  fInterruptedBody(): string;
+  /**
+   * `The camera's firmware is partly written. Don't start the camera normally. Flash it again.`
+   */
+  fFlashBroken(): string;
+  /**
+   * `Outcome Unknown`
+   */
+  fUnknown(): string;
+  /**
+   * `The app lost the camera before the job ended. Connect the camera again: the app reads how the job ended and shows it on the Camera page.`
+   */
+  fUnknownBody(): string;
+  /**
+   * `Stopped`
+   */
+  fStopped(): string;
+  /**
+   * `The job was stopped before the camera wrote anything.`
+   */
+  fStoppedBody(): string;
+  /**
+   * `Something Went Wrong in ZFlashKit`
+   */
+  fInternal(): string;
+  /**
+   * `The app couldn't complete this. Use Report Bug on the Log page so it can be fixed.`
+   */
+  fInternalBody(): string;
+  /**
+   * `The camera isn't connected. Nothing was sent to it.`
+   */
+  rNoCamera(): string;
+  /**
+   * `Another program is using the camera's port. Close it and try again. Nothing was sent to the camera.`
+   */
+  rBusy(): string;
+  /**
+   * `The camera didn't answer. Nothing was changed.`
+   */
+  rSilent(): string;
+  /**
+   * `The file couldn't be read on this computer.`
+   */
+  rFile(): string;
+  /**
+   * `This copy of ZFlashKit is missing the part that talks to the camera. Reinstall the app.`
+   */
+  rHelper(): string;
+  /**
+   * `This file is made for a different camera or firmware version.`
+   */
+  rTarget(): string;
+  /**
+   * `This isn't a plugin file this ZFlashCore can read. It may be made in an older format.`
+   */
+  rFormat(): string;
+  /**
+   * `The file was damaged on its way to the camera. Try again.`
+   */
+  rDamaged(): string;
+  /**
+   * `The camera's firmware isn't in the state this plugin expects. It may be modified already, or be another version.`
+   */
+  rPreimage(): string;
+  /**
+   * `A plugin is already installed on the camera. Revert it first.`
+   */
+  rOccupied(): string;
+  /**
+   * `There is no plugin on the camera to revert.`
+   */
+  rNothing(): string;
+  /**
+   * `The camera doesn't have room to keep the original firmware for this plugin.`
+   */
+  rSpace(): string;
+  /**
+   * `This ZFlashCore build can't do this on this camera.`
+   */
+  rUnavailable(): string;
+  /**
+   * `The camera has no memory card it can use. Put the card with ZFlashCore back in and try again.`
+   */
+  rCard(): string;
+  /**
+   * `The camera couldn't read the file on its card.`
+   */
+  rCardFile(): string;
+  /**
+   * `The camera can't use this firmware image. It has to be an unpacked image for this camera.`
+   */
+  rImage(): string;
+  /**
+   * `The camera is busy with another job.`
+   */
+  rWorking(): string;
+  /**
+   * `The connection was lost before the camera started writing.`
+   */
+  rLost(): string;
+  /**
+   * `What the camera wrote didn't read back correctly.`
+   */
+  rVerify(): string;
+  /**
+   * `The camera refused the job.`
+   */
+  rOther(): string;
+  /**
+   * `Go to Revert`
+   */
+  goRestore(): string;
+  /**
+   * `Go to Flash`
+   */
+  goFlash(): string;
+  /**
+   * `Camera link`
+   */
+  helperRow(): string;
+  /**
+   * `A job is still running`
+   */
+  quitTitle(): string;
+  /**
+   * `If you quit now, the job is abandoned. The camera hasn't written anything yet.`
+   */
+  quitChecking(): string;
+  /**
+   * `The camera is writing its firmware and will go on by itself. If you quit now, the app won't be there to tell you how it ended. Don't switch the camera off.`
+   */
+  quitWriting(): string;
+  /**
+   * `Keep Running`
+   */
+  quitStay(): string;
+  /**
+   * `Quit Anyway`
+   */
+  quitAnyway(): string;
 }
 
 const catalog = createCatalog<Messages>({
@@ -730,7 +1202,6 @@ const catalog = createCatalog<Messages>({
     "settings": [],
     "noCamera": [],
     "connected": ["m"],
-    "restarting": [],
     "fwVer": ["v"],
     "cont": [],
     "back": [],
@@ -738,8 +1209,6 @@ const catalog = createCatalog<Messages>({
     "ok": [],
     "applied": [],
     "none": [],
-    "on": [],
-    "off": [],
     "obHead": ["n"],
     "s1Title": [],
     "s1Body": [],
@@ -821,23 +1290,13 @@ const catalog = createCatalog<Messages>({
     "goneBody": [],
     "setupAgain": [],
     "overUsb": [],
-    "restartLine": [],
-    "battery": [],
-    "wp": [],
     "ovHint": [],
     "patchDesc": [],
     "revertDesc": [],
     "flashDesc": [],
-    "fwImage": [],
-    "orBin": [],
     "chooseFile": [],
     "beforeStart": [],
     "ckUsb": [],
-    "ckHand": ["m"],
-    "ckBuilt": ["m"],
-    "ckBatt": [],
-    "ckWp": [],
-    "ckWpOff": [],
     "ack": [],
     "patchStart": [],
     "revertStart": [],
@@ -846,16 +1305,8 @@ const catalog = createCatalog<Messages>({
     "revertIng": [],
     "flashIng": [],
     "progress": [],
-    "stBatt": [],
-    "stSum": [],
     "stUp": [],
-    "stErase": [],
     "stVerify": [],
-    "patchVerb": [],
-    "revertVerb": [],
-    "flashVerb": [],
-    "blSkip": [],
-    "blIncl": [],
     "dontDisc": [],
     "patchDone": [],
     "revertDone": [],
@@ -863,8 +1314,6 @@ const catalog = createCatalog<Messages>({
     "patchDoneBody": [],
     "revertDoneBody": [],
     "flashDoneBody": [],
-    "lostTitle": [],
-    "lostBody": ["op"],
     "logNote": [],
     "general": [],
     "appearance": [],
@@ -874,53 +1323,191 @@ const catalog = createCatalog<Messages>({
     "dark": [],
     "language": [],
     "langDesc": [],
+    "checkUpdates": [],
+    "checkUpdatesDesc": [],
     "version": [],
-    "wpDesc": [],
-    "noteStored": [],
-    "noteLocked": [],
-    "noteConnect": [],
-    "mTitle": [],
-    "mBody": [],
-    "keepOn": [],
-    "turnOff": [],
     "s2Card": [],
     "rzDl": [],
     "rzFail": [],
+    "rzOffline": [],
+    "rzNone": [],
+    "rzApp": [],
+    "rzDamaged": [],
+    "rzList": [],
     "copy": [],
     "copied": [],
     "reportBug": [],
     "license": [],
     "disclaimer": [],
     "update": ["v"],
+    "updTitle": ["v"],
+    "updInstall": [],
+    "updLater": [],
+    "updPage": [],
+    "updProgress": ["p"],
+    "updFailed": [],
+    "updReady": [],
+    "updRestart": [],
+    "updBusy": [],
     "disclaimerBody": [],
+    "riskBody": [],
+    "agreeLine": [],
+    "agree": [],
+    "exit": [],
+    "found": [],
+    "foundBusy": [],
+    "foundSilent": [],
+    "usbReading": [],
+    "usbBusy": [],
+    "usbSilent": [],
+    "usbHelper": [],
+    "usbHintMac": [],
+    "usbHintWin": [],
+    "core": [],
+    "coreDev": [],
+    "cardRow": [],
+    "cardReady": [],
+    "cardMissing": [],
+    "interrupted": [],
+    "unavailable": [],
+    "unknown": [],
+    "refresh": [],
+    "bnIntTitle": [],
+    "bnIntBody": [],
+    "bnBusyTitle": [],
+    "bnBusyBody": [],
+    "bnUnTitle": [],
+    "bnUnBody": [],
+    "bnPolicy": [],
+    "bnCoreOldTitle": [],
+    "bnCoreOldBody": ["have", "want"],
+    "bnCoreNewTitle": [],
+    "bnCoreNewBody": ["have", "want"],
+    "recoverNow": [],
+    "offPatched": [],
+    "offNoPatch": [],
+    "offBusy": [],
+    "offUnavailable": [],
+    "offPolicy": [],
+    "offCore": [],
+    "offNoFlash": [],
+    "patchFile": [],
+    "onCard": [],
+    "listing": [],
+    "orPatch": [],
+    "pluginsRow": [],
+    "pluginsOpen": [],
+    "ckCard": [],
+    "ckCardNo": [],
+    "ckFits": ["m", "v"],
+    "ckFitsNo": ["m", "v"],
+    "ckFitsUnknown": ["m", "v"],
+    "ckInvalid": [],
+    "ckDamaged": [],
+    "ckOnCard": [],
+    "ckNoPatch": [],
+    "ckNand": [],
+    "recover": [],
+    "recoverDesc": [],
+    "recoverStart": [],
+    "recoverIng": [],
+    "installed": [],
+    "rowSize": [],
+    "rowWritten": [],
+    "unitsN": ["n"],
+    "unitsOf": ["d", "n"],
+    "ckRevertable": [],
+    "ckNotRevertable": [],
+    "degradedNote": [],
+    "flashImages": [],
+    "imgMain": [],
+    "imgNand": [],
+    "imgNone": [],
+    "imgNandOff": [],
+    "flashNote": [],
+    "flashBoot": [],
+    "flashOnly": [],
+    "ckNoPatchFlash": [],
+    "ckImages": [],
+    "flashTime": [],
+    "stCheck": [],
+    "stPrepare": [],
+    "stBackup": [],
+    "stWritePatch": [],
+    "stRestore": [],
+    "stWriteImages": [],
+    "stCleanup": [],
+    "bytesOf": ["d", "n"],
+    "legMain": [],
+    "legNand": [],
+    "stop": [],
+    "stopping": [],
+    "lostNow": [],
+    "stopWaiting": [],
+    "fNotStarted": [],
+    "fRefused": [],
+    "fInterrupted": [],
+    "fInterruptedBody": [],
+    "fFlashBroken": [],
+    "fUnknown": [],
+    "fUnknownBody": [],
+    "fStopped": [],
+    "fStoppedBody": [],
+    "fInternal": [],
+    "fInternalBody": [],
+    "rNoCamera": [],
+    "rBusy": [],
+    "rSilent": [],
+    "rFile": [],
+    "rHelper": [],
+    "rTarget": [],
+    "rFormat": [],
+    "rDamaged": [],
+    "rPreimage": [],
+    "rOccupied": [],
+    "rNothing": [],
+    "rSpace": [],
+    "rUnavailable": [],
+    "rCard": [],
+    "rCardFile": [],
+    "rImage": [],
+    "rWorking": [],
+    "rLost": [],
+    "rVerify": [],
+    "rOther": [],
+    "goRestore": [],
+    "goFlash": [],
+    "helperRow": [],
+    "quitTitle": [],
+    "quitChecking": [],
+    "quitWriting": [],
+    "quitStay": [],
+    "quitAnyway": [],
   },
   messages: {
     "en": {
       "camera": "Camera",
       "firmware": "Firmware",
-      "patch": "Write",
-      "revert": "Restore",
-      "patchLabel": "Patch",
+      "patch": "Install",
+      "revert": "Revert",
+      "patchLabel": "Plugin",
       "flash": "Flash",
       "advanced": "Advanced",
       "log": "Log",
       "settings": "Settings",
       "noCamera": "No camera",
       "connected": "{m} connected",
-      "restarting": "Camera restarting…",
       "fwVer": "Firmware {v}",
       "cont": "Continue",
       "back": "Go Back",
       "tryAgain": "Try Again",
       "ok": "OK",
-      "applied": "Applied",
+      "applied": "Installed",
       "none": "None",
-      "on": "On",
-      "off": "Off",
       "obHead": "Set Up Camera · Step {n} of 6",
       "s1Title": "Choose Your Camera",
       "s1Body": "Pick the camera you want to set up. The steps and firmware files that follow are matched to this model.",
-      "soonTip": "Not available yet, need your help",
+      "soonTip": "Coming Soon",
       "s2Title": "Connect the {c} Card to This Computer",
       "s2Body": "Connect a card reader to this computer, then insert the {c} card you will use in the {m}. The app checks that the camera will be able to read it.",
       "s2TitleOut": "Remove the Card from the Card Reader",
@@ -995,53 +1582,33 @@ const catalog = createCatalog<Messages>({
       "usbFound": "Camera connected: {m}",
       "tip": "Tip: next time you can skip this setup. Just start the camera in ZFlashCore with the button combination, then connect it to this computer.",
       "goneTitle": "Camera Disconnected",
-      "goneBody": "Plug the USB cable back in and the camera will reappear here. If it doesn't, switch the camera off and run setup again.",
+      "goneBody": "Plug the USB cable back in and the camera will reappear here. A camera that was restarted into its own firmware is no longer on USB, which is expected. To connect again, start it in firmware mode, or run setup again.",
       "setupAgain": "Run Setup Again…",
       "overUsb": "Connected over USB",
-      "restartLine": "Restarting. It will reconnect on its own.",
-      "battery": "Battery",
-      "wp": "Bootloader write protection",
       "ovHint": "Pick an operation below. Nothing is written to the camera until you click Start.",
-      "patchDesc": "Apply a patch file on top of the firmware already on the camera.",
-      "revertDesc": "Remove the applied patch and go back to the previous firmware.",
-      "flashDesc": "Write a complete firmware image to the camera.",
-      "fwImage": "Firmware Image",
-      "orBin": "Or use a .bin file from this computer",
+      "patchDesc": "Install a plugin on top of the firmware already on the camera.",
+      "revertDesc": "Remove the installed plugin and return the camera to its original firmware.",
+      "flashDesc": "Write complete firmware images to the camera.",
       "chooseFile": "Choose File…",
       "beforeStart": "Before You Start",
       "ckUsb": "Camera connected over USB",
-      "ckHand": "File chosen by hand. Make sure it is meant for the {m}.",
-      "ckBuilt": "Image is built for the {m}",
-      "ckBatt": "Battery level is high enough",
-      "ckWp": "Bootloader is write-protected",
-      "ckWpOff": "Bootloader write protection is off",
-      "ack": "I'll keep the camera connected and powered on",
-      "patchStart": "Start Write",
-      "revertStart": "Start Restore",
+      "ack": "The battery is charged, and I'll keep the camera connected and powered on",
+      "patchStart": "Start Install",
+      "revertStart": "Start Revert",
       "flashStart": "Start Flash",
-      "patchIng": "Writing…",
-      "revertIng": "Restoring…",
+      "patchIng": "Installing…",
+      "revertIng": "Reverting…",
       "flashIng": "Flashing…",
       "progress": "Progress",
-      "stBatt": "Check battery",
-      "stSum": "Verify image checksum",
-      "stUp": "Upload image to camera",
-      "stErase": "Erase target region",
-      "stVerify": "Verify write",
-      "patchVerb": "Apply patch",
-      "revertVerb": "Restore backup",
-      "flashVerb": "Write image",
-      "blSkip": "(bootloader region skipped)",
-      "blIncl": "(including bootloader region)",
+      "stUp": "Send the file to the camera's card",
+      "stVerify": "Verify",
       "dontDisc": "Don't disconnect or turn off the camera.",
-      "patchDone": "Patch Applied",
-      "revertDone": "Patch Reverted",
+      "patchDone": "Plugin Installed",
+      "revertDone": "Plugin Reverted",
       "flashDone": "Firmware Written",
-      "patchDoneBody": "Take the battery out and put it back in, then press the power button to restart the camera with the patched firmware.",
-      "revertDoneBody": "The camera is back on its previous firmware.",
-      "flashDoneBody": "Reboot the camera to start the new firmware.",
-      "lostTitle": "Connection Lost",
-      "lostBody": "The camera was disconnected while firmware was being written. Reconnect the camera, then run {op} again.",
+      "patchDoneBody": "Take the battery out and put it back in, then press the power button to restart the camera with the plugin installed.",
+      "revertDoneBody": "The camera is back on its original firmware. Restart it to use it normally.",
+      "flashDoneBody": "Restart the camera to start the new firmware.",
       "logNote": "Everything ZFlashKit and ZFlashCore have done in this session, newest last.",
       "general": "General",
       "appearance": "Appearance",
@@ -1051,52 +1618,190 @@ const catalog = createCatalog<Messages>({
       "dark": "Dark",
       "language": "Language",
       "langDesc": "Auto follows this computer's language.",
+      "checkUpdates": "Check for updates on startup",
+      "checkUpdatesDesc": "ZFlashKit looks for a newer version each time it starts.",
       "version": "Version",
-      "wpDesc": "Blocks every write to the bootloader region.",
-      "noteStored": "This is stored on the camera.",
-      "noteLocked": "Locked while a job is running.",
-      "noteConnect": "Connect a camera to change this.",
-      "mTitle": "Turn off bootloader write protection?",
-      "mBody": "Writes to the bootloader region will no longer be blocked. A bad write there can brick the camera, and it cannot be recovered through software.",
-      "keepOn": "Keep On",
-      "turnOff": "Turn Off",
       "s2Card": "Use an empty or backed-up card to avoid a small risk of data loss.",
       "rzDl": "Downloading ZFlashCore…",
-      "rzFail": "Couldn't download ZFlashCore. Choose your own copy instead.",
+      "rzFail": "Couldn't download ZFlashCore. Try again, or choose your own copy.",
+      "rzOffline": "Couldn't reach the ZFlashKit server. Check the internet connection and try again, or choose your own copy of ZFlashCore.",
+      "rzNone": "The server has no ZFlashCore for this camera yet. Choose your own copy instead.",
+      "rzApp": "The ZFlashCore for this camera needs a newer ZFlashKit. Update ZFlashKit, or choose your own copy.",
+      "rzDamaged": "The download wasn't the file the server lists, so it wasn't used. Try again, or choose your own copy.",
+      "rzList": "The server's list of ZFlashCore builds couldn't be verified, so nothing was downloaded. Try again later, or choose your own copy.",
       "copy": "Copy",
       "copied": "Copied",
       "reportBug": "Report Bug",
       "license": "License",
       "disclaimer": "Disclaimer",
       "update": "New version {v} available",
+      "updTitle": "ZFlashKit {v} is available",
+      "updInstall": "Install and Restart",
+      "updLater": "Later",
+      "updPage": "Open Download Page",
+      "updProgress": "Downloading the update… {p}%",
+      "updFailed": "The update couldn't be installed. Try again later.",
+      "updReady": "The update is downloaded. ZFlashKit installs it when it restarts.",
+      "updRestart": "Restart Now",
+      "updBusy": "Finish the job on the camera first",
       "disclaimerBody": "ZFlashKit is an independent project. It is not affiliated with, endorsed by or supported by Nikon. It is provided for experimental and educational use only. You take full responsibility for any damage to your camera caused by using the ZFlashKit app or ZFlashCore.",
+      "riskBody": "Writing firmware can permanently damage a camera, and may void its warranty. The software is provided as is, with no warranty.",
+      "agreeLine": "I'm willing to sacrifice my camera, and take full responsibility for any damage to the camera.",
+      "agree": "Agree",
+      "exit": "Exit",
+      "found": "Camera found…",
+      "foundBusy": "Camera port in use",
+      "foundSilent": "Camera not answering",
+      "usbReading": "Camera found. Reading it…",
+      "usbBusy": "The camera is on USB, but another program is using its port. Close that program and the app will connect on its own.",
+      "usbSilent": "The camera is on USB but doesn't answer. Check that its lamp is blinking, or switch it off and start it in firmware mode again.",
+      "usbHelper": "A camera is on USB, but this copy of ZFlashKit is missing the part that talks to it. Reinstall the app.",
+      "usbHintMac": "If macOS asks whether to allow the accessory to connect, choose Allow.",
+      "usbHintWin": "The first time, Windows needs a few seconds to set up the connection.",
+      "core": "ZFlashCore",
+      "coreDev": "development build",
+      "cardRow": "Memory card in camera",
+      "cardReady": "Ready",
+      "cardMissing": "Not found",
+      "interrupted": "Interrupted",
+      "unavailable": "Unavailable",
+      "unknown": "Unknown",
+      "refresh": "Refresh",
+      "bnIntTitle": "A plugin job was interrupted",
+      "bnIntBody": "The camera's firmware is partly written. Don't start the camera normally until it is recovered.",
+      "bnBusyTitle": "The camera is working",
+      "bnBusyBody": "It is running a job this app didn't start. The app follows it and shows the result here.",
+      "bnUnTitle": "Plugin storage unavailable",
+      "bnUnBody": "The camera can't read the storage where it keeps the original firmware, so plugins can't be installed or reverted. Flash complete firmware images to recover.",
+      "bnPolicy": "This ZFlashCore build doesn't write to this camera or firmware version.",
+      "bnCoreOldTitle": "ZFlashCore on the memory card is out of date",
+      "bnCoreOldBody": "The camera runs ZFlashCore {have}. This version of ZFlashKit works with ZFlashCore {want}. Run setup again to put the matching ZFlashCore on the memory card.",
+      "bnCoreNewTitle": "ZFlashKit is out of date",
+      "bnCoreNewBody": "The camera runs ZFlashCore {have}. This version of ZFlashKit works with ZFlashCore {want}. Install the newest ZFlashKit.",
+      "recoverNow": "Recover…",
+      "offPatched": "Revert the installed plugin first",
+      "offNoPatch": "There is no plugin to revert",
+      "offBusy": "The camera is running a job",
+      "offUnavailable": "The camera's plugin storage is unavailable",
+      "offPolicy": "This ZFlashCore build doesn't write to this camera",
+      "offCore": "ZFlashCore on the camera doesn't match this version of ZFlashKit",
+      "offNoFlash": "This ZFlashCore build doesn't write firmware images",
+      "patchFile": "Plugin File",
+      "onCard": "On the camera's card",
+      "listing": "Reading the camera's card…",
+      "orPatch": "Or use a .zplugin file from this computer",
+      "pluginsRow": "Get plugins from the release page",
+      "pluginsOpen": "Open Page",
+      "ckCard": "Memory card in the camera is ready",
+      "ckCardNo": "No memory card found in the camera. The file is sent to it first.",
+      "ckFits": "Plugin is made for the {m}, firmware {v}",
+      "ckFitsNo": "This plugin is made for the {m}, firmware {v}. The camera will refuse it.",
+      "ckFitsUnknown": "Plugin is made for the {m}, firmware {v}. The camera checks it before writing.",
+      "ckInvalid": "This isn't a plugin file ZFlashCore can read.",
+      "ckDamaged": "This plugin file is damaged: its contents don't match its own checksum. Get a fresh copy of it.",
+      "ckOnCard": "The camera checks this file before writing",
+      "ckNoPatch": "No plugin is installed yet",
+      "ckNand": "This plugin changes the NAND firmware, which this ZFlashCore build doesn't write. The camera will refuse it.",
+      "recover": "Recover",
+      "recoverDesc": "An install or a revert was interrupted. Recover returns the camera to its original firmware from the copy it kept.",
+      "recoverStart": "Start Recovery",
+      "recoverIng": "Recovering…",
+      "installed": "Plugin on the Camera",
+      "rowSize": "Size",
+      "rowWritten": "Written before it stopped",
+      "unitsN": "{n} units of flash",
+      "unitsOf": "{d} of {n} units",
+      "ckRevertable": "The camera kept the original firmware",
+      "ckNotRevertable": "This ZFlashCore build can't revert this plugin.",
+      "degradedNote": "One of the camera's two records of this plugin is damaged. Reverting still works. Do it soon.",
+      "flashImages": "Firmware Images",
+      "imgMain": "Main firmware (EG)",
+      "imgNand": "NAND firmware (LI)",
+      "imgNone": "No file chosen",
+      "imgNandOff": "This ZFlashCore build doesn't write the NAND firmware.",
+      "flashNote": "Choose the separate EG and LI files of an unpacked firmware. The firmware file Nikon publishes is packed and encrypted, and can't be written as it is.",
+      "flashBoot": "The boot loader is never written.",
+      "flashOnly": "Unpacked firmware only.",
+      "ckNoPatchFlash": "No plugin is installed",
+      "ckImages": "The camera checks the images before writing",
+      "flashTime": "Flashing both images takes about five minutes.",
+      "stCheck": "Check against the camera's firmware",
+      "stPrepare": "Prepare",
+      "stBackup": "Back up the original",
+      "stWritePatch": "Write the plugin",
+      "stRestore": "Restore the original",
+      "stWriteImages": "Write the images",
+      "stCleanup": "Clean up",
+      "bytesOf": "{d} of {n}",
+      "legMain": "Main firmware",
+      "legNand": "NAND firmware",
+      "stop": "Stop",
+      "stopping": "Stopping…",
+      "lostNow": "Connection lost. The camera keeps working on its own. Plug the cable back in and the app will follow it.",
+      "stopWaiting": "Stop Waiting",
+      "fNotStarted": "Couldn't Start",
+      "fRefused": "Nothing Was Changed",
+      "fInterrupted": "The Job Didn't Finish",
+      "fInterruptedBody": "The camera's firmware is partly written. Don't start the camera normally. Recover returns it to the original firmware.",
+      "fFlashBroken": "The camera's firmware is partly written. Don't start the camera normally. Flash it again.",
+      "fUnknown": "Outcome Unknown",
+      "fUnknownBody": "The app lost the camera before the job ended. Connect the camera again: the app reads how the job ended and shows it on the Camera page.",
+      "fStopped": "Stopped",
+      "fStoppedBody": "The job was stopped before the camera wrote anything.",
+      "fInternal": "Something Went Wrong in ZFlashKit",
+      "fInternalBody": "The app couldn't complete this. Use Report Bug on the Log page so it can be fixed.",
+      "rNoCamera": "The camera isn't connected. Nothing was sent to it.",
+      "rBusy": "Another program is using the camera's port. Close it and try again. Nothing was sent to the camera.",
+      "rSilent": "The camera didn't answer. Nothing was changed.",
+      "rFile": "The file couldn't be read on this computer.",
+      "rHelper": "This copy of ZFlashKit is missing the part that talks to the camera. Reinstall the app.",
+      "rTarget": "This file is made for a different camera or firmware version.",
+      "rFormat": "This isn't a plugin file this ZFlashCore can read. It may be made in an older format.",
+      "rDamaged": "The file was damaged on its way to the camera. Try again.",
+      "rPreimage": "The camera's firmware isn't in the state this plugin expects. It may be modified already, or be another version.",
+      "rOccupied": "A plugin is already installed on the camera. Revert it first.",
+      "rNothing": "There is no plugin on the camera to revert.",
+      "rSpace": "The camera doesn't have room to keep the original firmware for this plugin.",
+      "rUnavailable": "This ZFlashCore build can't do this on this camera.",
+      "rCard": "The camera has no memory card it can use. Put the card with ZFlashCore back in and try again.",
+      "rCardFile": "The camera couldn't read the file on its card.",
+      "rImage": "The camera can't use this firmware image. It has to be an unpacked image for this camera.",
+      "rWorking": "The camera is busy with another job.",
+      "rLost": "The connection was lost before the camera started writing.",
+      "rVerify": "What the camera wrote didn't read back correctly.",
+      "rOther": "The camera refused the job.",
+      "goRestore": "Go to Revert",
+      "goFlash": "Go to Flash",
+      "helperRow": "Camera link",
+      "quitTitle": "A job is still running",
+      "quitChecking": "If you quit now, the job is abandoned. The camera hasn't written anything yet.",
+      "quitWriting": "The camera is writing its firmware and will go on by itself. If you quit now, the app won't be there to tell you how it ended. Don't switch the camera off.",
+      "quitStay": "Keep Running",
+      "quitAnyway": "Quit Anyway",
     },
     "ar": {
       "camera": "الكاميرا",
       "firmware": "البرنامج الثابت",
-      "patch": "الكتابة",
-      "revert": "الاستعادة",
-      "patchLabel": "الرقعة",
+      "patch": "التنصيب",
+      "revert": "التراجع",
+      "patchLabel": "الإضافة",
       "flash": "التثبيت الكامل",
       "advanced": "متقدم",
       "log": "السجل",
       "settings": "الإعدادات",
       "noCamera": "لا توجد كاميرا",
       "connected": "{m} متصلة",
-      "restarting": "جارٍ إعادة تشغيل الكاميرا…",
       "fwVer": "البرنامج الثابت {v}",
       "cont": "متابعة",
       "back": "رجوع",
       "tryAgain": "إعادة المحاولة",
       "ok": "موافق",
-      "applied": "مُطبَّقة",
+      "applied": "مُنصَّبة",
       "none": "لا توجد",
-      "on": "مفعّلة",
-      "off": "معطّلة",
       "obHead": "إعداد الكاميرا · الخطوة {n} من 6",
       "s1Title": "اختر كاميرتك",
       "s1Body": "اختر الكاميرا التي تريد إعدادها. الخطوات وملفات البرنامج الثابت التالية مخصّصة لهذا الطراز.",
-      "soonTip": "غير متاحة بعد، نحتاج إلى مساعدتك",
+      "soonTip": "قريبًا",
       "s2Title": "وصّل بطاقة {c} بهذا الكمبيوتر",
       "s2Body": "وصّل قارئ بطاقات بهذا الكمبيوتر، ثم أدخل بطاقة {c} التي ستستخدمها في {m}. يتحقق التطبيق من أن الكاميرا ستتمكن من قراءتها.",
       "s2TitleOut": "أخرج البطاقة من قارئ البطاقات",
@@ -1171,53 +1876,33 @@ const catalog = createCatalog<Messages>({
       "usbFound": "تم توصيل الكاميرا: {m}",
       "tip": "تلميح: في المرة القادمة يمكنك تخطي هذا الإعداد. شغّل الكاميرا على ZFlashCore بتركيبة الأزرار، ثم وصّلها بهذا الكمبيوتر.",
       "goneTitle": "انقطع اتصال الكاميرا",
-      "goneBody": "أعد توصيل كابل USB وستظهر الكاميرا هنا من جديد. إذا لم تظهر، أطفئ الكاميرا وأعد تشغيل الإعداد.",
+      "goneBody": "أعد توصيل كابل USB وستظهر الكاميرا هنا من جديد. الكاميرا التي أُعيد تشغيلها ببرنامجها الثابت الخاص لا تظهر على USB بعد ذلك، وهذا متوقع. للاتصال مجددًا، شغّلها في وضع البرنامج الثابت، أو أعد تشغيل الإعداد.",
       "setupAgain": "إعادة تشغيل الإعداد…",
       "overUsb": "متصلة عبر USB",
-      "restartLine": "جارٍ إعادة التشغيل. ستعاود الاتصال تلقائيًا.",
-      "battery": "البطارية",
-      "wp": "حماية محمّل الإقلاع من الكتابة",
       "ovHint": "اختر عملية من الأسفل. لن يُكتب أي شيء على الكاميرا حتى تنقر على «بدء».",
-      "patchDesc": "يطبّق ملف رقعة فوق البرنامج الثابت الموجود على الكاميرا.",
-      "revertDesc": "يزيل الرقعة المطبّقة ويعود إلى البرنامج الثابت السابق.",
-      "flashDesc": "يكتب صورة برنامج ثابت كاملة على الكاميرا.",
-      "fwImage": "صورة البرنامج الثابت",
-      "orBin": "أو استخدم ملف BIN من هذا الكمبيوتر",
+      "patchDesc": "ينصّب إضافة فوق البرنامج الثابت الموجود على الكاميرا.",
+      "revertDesc": "يزيل الإضافة المنصّبة ويعيد الكاميرا إلى برنامجها الثابت الأصلي.",
+      "flashDesc": "يكتب صور برنامج ثابت كاملة على الكاميرا.",
       "chooseFile": "اختيار ملف…",
       "beforeStart": "قبل أن تبدأ",
       "ckUsb": "الكاميرا متصلة عبر USB",
-      "ckHand": "تم اختيار الملف يدويًا. تأكد من أنه مخصّص للكاميرا {m}.",
-      "ckBuilt": "الصورة مخصّصة للكاميرا {m}",
-      "ckBatt": "مستوى البطارية كافٍ",
-      "ckWp": "محمّل الإقلاع محمي من الكتابة",
-      "ckWpOff": "حماية محمّل الإقلاع من الكتابة معطّلة",
-      "ack": "سأُبقي الكاميرا متصلة وقيد التشغيل",
-      "patchStart": "بدء الكتابة",
-      "revertStart": "بدء الاستعادة",
+      "ack": "البطارية مشحونة، وسأُبقي الكاميرا متصلة وقيد التشغيل",
+      "patchStart": "بدء التنصيب",
+      "revertStart": "بدء التراجع",
       "flashStart": "بدء التثبيت",
-      "patchIng": "جارٍ الكتابة…",
-      "revertIng": "جارٍ الاستعادة…",
+      "patchIng": "جارٍ التنصيب…",
+      "revertIng": "جارٍ التراجع…",
       "flashIng": "جارٍ التثبيت…",
       "progress": "التقدّم",
-      "stBatt": "فحص البطارية",
-      "stSum": "التحقق من المجموع الاختباري للصورة",
-      "stUp": "رفع الصورة إلى الكاميرا",
-      "stErase": "مسح المنطقة المستهدفة",
-      "stVerify": "التحقق من الكتابة",
-      "patchVerb": "تطبيق الرقعة",
-      "revertVerb": "استعادة النسخة الاحتياطية",
-      "flashVerb": "كتابة الصورة",
-      "blSkip": "(تم تخطي منطقة محمّل الإقلاع)",
-      "blIncl": "(بما فيها منطقة محمّل الإقلاع)",
+      "stUp": "إرسال الملف إلى بطاقة الكاميرا",
+      "stVerify": "التحقق",
       "dontDisc": "لا تفصل الكاميرا ولا تطفئها.",
-      "patchDone": "تم تطبيق الرقعة",
-      "revertDone": "تم التراجع عن الرقعة",
+      "patchDone": "تم تنصيب الإضافة",
+      "revertDone": "تم التراجع عن الإضافة",
       "flashDone": "تمت كتابة البرنامج الثابت",
-      "patchDoneBody": "أخرج البطارية ثم أعد إدخالها، ثم اضغط زر التشغيل لإعادة تشغيل الكاميرا بالبرنامج الثابت المرقّع.",
-      "revertDoneBody": "عادت الكاميرا إلى برنامجها الثابت السابق.",
+      "patchDoneBody": "أخرج البطارية ثم أعد إدخالها، ثم اضغط زر التشغيل لإعادة تشغيل الكاميرا والإضافة منصّبة عليها.",
+      "revertDoneBody": "عادت الكاميرا إلى برنامجها الثابت الأصلي. أعد تشغيلها لاستخدامها بشكل طبيعي.",
       "flashDoneBody": "أعد تشغيل الكاميرا لبدء البرنامج الثابت الجديد.",
-      "lostTitle": "انقطع الاتصال",
-      "lostBody": "انفصلت الكاميرا أثناء كتابة البرنامج الثابت. أعد توصيل الكاميرا، ثم نفّذ «{op}» مرة أخرى.",
       "logNote": "كل ما قام به ZFlashKit و ZFlashCore في هذه الجلسة، والأحدث في الأسفل.",
       "general": "عام",
       "appearance": "المظهر",
@@ -1227,52 +1912,190 @@ const catalog = createCatalog<Messages>({
       "dark": "داكن",
       "language": "اللغة",
       "langDesc": "«تلقائي» يتبع لغة هذا الكمبيوتر.",
+      "checkUpdates": "البحث عن التحديثات عند بدء التشغيل",
+      "checkUpdatesDesc": "يبحث ZFlashKit عن إصدار أحدث في كل مرة يبدأ فيها.",
       "version": "الإصدار",
-      "wpDesc": "تمنع أي كتابة في منطقة محمّل الإقلاع.",
-      "noteStored": "يُحفظ هذا الإعداد في الكاميرا.",
-      "noteLocked": "مقفل أثناء تنفيذ مهمة.",
-      "noteConnect": "وصّل كاميرا لتغيير هذا الإعداد.",
-      "mTitle": "هل تريد تعطيل حماية محمّل الإقلاع من الكتابة؟",
-      "mBody": "لن تُمنع بعد الآن الكتابة في منطقة محمّل الإقلاع. أي كتابة خاطئة هناك قد تعطّل الكاميرا تمامًا، ولا يمكن إصلاح ذلك برمجيًا.",
-      "keepOn": "إبقاؤها مفعّلة",
-      "turnOff": "تعطيل",
       "s2Card": "استخدم بطاقة فارغة أو منسوخة احتياطيًا لتجنّب احتمال ضئيل لفقدان البيانات.",
       "rzDl": "جارٍ تنزيل ZFlashCore…",
-      "rzFail": "تعذّر تنزيل ZFlashCore. اختر نسختك الخاصة بدلًا من ذلك.",
+      "rzFail": "تعذّر تنزيل ZFlashCore. أعد المحاولة أو اختر نسختك الخاصة.",
+      "rzOffline": "تعذّر الوصول إلى خادم ZFlashKit. تحقّق من اتصال الإنترنت وأعد المحاولة، أو اختر نسختك الخاصة من ZFlashCore.",
+      "rzNone": "لا يوجد على الخادم ZFlashCore لهذه الكاميرا بعد. اختر نسختك الخاصة بدلًا من ذلك.",
+      "rzApp": "يحتاج ZFlashCore الخاص بهذه الكاميرا إلى إصدار أحدث من ZFlashKit. حدّث ZFlashKit أو اختر نسختك الخاصة.",
+      "rzDamaged": "الملف الذي تم تنزيله ليس الملف المدرج لدى الخادم، ولذلك لم يُستخدم. أعد المحاولة أو اختر نسختك الخاصة.",
+      "rzList": "تعذّر التحقق من قائمة إصدارات ZFlashCore لدى الخادم، ولذلك لم يُنزَّل شيء. أعد المحاولة لاحقًا أو اختر نسختك الخاصة.",
       "copy": "نسخ",
       "copied": "تم النسخ",
       "reportBug": "الإبلاغ عن خطأ",
       "license": "الترخيص",
       "disclaimer": "إخلاء المسؤولية",
       "update": "يتوفر إصدار جديد {v}",
+      "updTitle": "ZFlashKit {v} متوفر",
+      "updInstall": "تثبيت وإعادة التشغيل",
+      "updLater": "لاحقًا",
+      "updPage": "فتح صفحة التنزيل",
+      "updProgress": "جارٍ تنزيل التحديث… {p}%",
+      "updFailed": "تعذّر تثبيت التحديث. أعد المحاولة لاحقًا.",
+      "updReady": "تم تنزيل التحديث. يثبّته ZFlashKit عند إعادة التشغيل.",
+      "updRestart": "إعادة التشغيل الآن",
+      "updBusy": "أنهِ المهمة الجارية على الكاميرا أولًا",
       "disclaimerBody": "ZFlashKit مشروع مستقل، ولا تربطه أي علاقة بشركة Nikon، وهو غير معتمد أو مدعوم منها. يُقدَّم هذا التطبيق لأغراض تجريبية وتعليمية فقط. أنت تتحمل المسؤولية الكاملة عن أي ضرر يلحق بالكاميرا نتيجة استخدام تطبيق ZFlashKit أو ZFlashCore.",
+      "riskBody": "قد تؤدي كتابة البرنامج الثابت إلى إتلاف الكاميرا بشكل دائم وإلى إبطال ضمانها. البرنامج مقدَّم كما هو، دون أي ضمان.",
+      "agreeLine": "أنا على استعداد للتضحية بكاميرتي، وأتحمّل المسؤولية الكاملة عن أي ضرر يلحق بها.",
+      "agree": "موافقة",
+      "exit": "إنهاء",
+      "found": "تم العثور على الكاميرا…",
+      "foundBusy": "منفذ الكاميرا قيد الاستخدام",
+      "foundSilent": "الكاميرا لا تستجيب",
+      "usbReading": "تم العثور على الكاميرا. جارٍ قراءتها…",
+      "usbBusy": "الكاميرا موصولة عبر USB، لكن برنامجًا آخر يستخدم منفذها. أغلق ذلك البرنامج وسيتصل التطبيق تلقائيًا.",
+      "usbSilent": "الكاميرا موصولة عبر USB لكنها لا تستجيب. تأكد من أن مصباحها يومض، أو أطفئها ثم شغّلها في وضع البرنامج الثابت مرة أخرى.",
+      "usbHelper": "توجد كاميرا موصولة عبر USB، لكن هذه النسخة من ZFlashKit ينقصها الجزء الذي يتواصل معها. أعد تثبيت التطبيق.",
+      "usbHintMac": "إذا سألك macOS عن السماح للملحق بالاتصال، فاختر «السماح».",
+      "usbHintWin": "في المرة الأولى، يحتاج Windows إلى بضع ثوانٍ لإعداد الاتصال.",
+      "core": "ZFlashCore",
+      "coreDev": "إصدار تطويري",
+      "cardRow": "بطاقة الذاكرة في الكاميرا",
+      "cardReady": "جاهزة",
+      "cardMissing": "غير موجودة",
+      "interrupted": "تمت المقاطعة",
+      "unavailable": "غير متاحة",
+      "unknown": "غير معروف",
+      "refresh": "تحديث البيانات",
+      "bnIntTitle": "تمت مقاطعة مهمة تخص الإضافة",
+      "bnIntBody": "البرنامج الثابت للكاميرا مكتوب جزئيًا. لا تشغّل الكاميرا بالطريقة العادية قبل إتمام الاسترداد.",
+      "bnBusyTitle": "الكاميرا مشغولة بالعمل",
+      "bnBusyBody": "تنفّذ مهمة لم يبدأها هذا التطبيق. يتابعها التطبيق ويعرض النتيجة هنا.",
+      "bnUnTitle": "مساحة تخزين الإضافات غير متاحة",
+      "bnUnBody": "لا تستطيع الكاميرا قراءة مساحة التخزين التي تحتفظ فيها بالبرنامج الثابت الأصلي، لذا لا يمكن تنصيب الإضافات ولا التراجع عنها. نفّذ «التثبيت الكامل» بصور برنامج ثابت كاملة لاسترداد الكاميرا.",
+      "bnPolicy": "هذا الإصدار من ZFlashCore لا يكتب على هذه الكاميرا أو على هذا الإصدار من البرنامج الثابت.",
+      "bnCoreOldTitle": "ZFlashCore على بطاقة الذاكرة قديم",
+      "bnCoreOldBody": "الكاميرا تعمل بـ ZFlashCore {have}. هذا الإصدار من ZFlashKit يعمل مع ZFlashCore {want}. أعد تشغيل الإعداد لوضع ZFlashCore المطابق على بطاقة الذاكرة.",
+      "bnCoreNewTitle": "ZFlashKit قديم",
+      "bnCoreNewBody": "الكاميرا تعمل بـ ZFlashCore {have}. هذا الإصدار من ZFlashKit يعمل مع ZFlashCore {want}. ثبّت أحدث إصدار من ZFlashKit.",
+      "recoverNow": "استرداد…",
+      "offPatched": "تراجع أولًا عن الإضافة المنصّبة",
+      "offNoPatch": "لا توجد إضافة للتراجع عنها",
+      "offBusy": "الكاميرا تنفّذ مهمة",
+      "offUnavailable": "مساحة تخزين الإضافات في الكاميرا غير متاحة",
+      "offPolicy": "هذا الإصدار من ZFlashCore لا يكتب على هذه الكاميرا",
+      "offCore": "ZFlashCore على الكاميرا لا يطابق هذا الإصدار من ZFlashKit",
+      "offNoFlash": "هذا الإصدار من ZFlashCore لا يكتب صور البرنامج الثابت",
+      "patchFile": "ملف الإضافة",
+      "onCard": "على بطاقة الكاميرا",
+      "listing": "جارٍ قراءة بطاقة الكاميرا…",
+      "orPatch": "أو استخدم ملف ‎.zplugin من هذا الكمبيوتر",
+      "pluginsRow": "احصل على الإضافات من صفحة الإصدارات",
+      "pluginsOpen": "فتح الصفحة",
+      "ckCard": "بطاقة الذاكرة في الكاميرا جاهزة",
+      "ckCardNo": "لم يُعثر على بطاقة ذاكرة في الكاميرا. يُرسَل الملف إلى البطاقة أولًا.",
+      "ckFits": "الإضافة مخصّصة للكاميرا {m}، البرنامج الثابت {v}",
+      "ckFitsNo": "هذه الإضافة مخصّصة للكاميرا {m}، البرنامج الثابت {v}. سترفضها الكاميرا.",
+      "ckFitsUnknown": "الإضافة مخصّصة للكاميرا {m}، البرنامج الثابت {v}. تتحقق منها الكاميرا قبل الكتابة.",
+      "ckInvalid": "هذا ليس ملف إضافة يستطيع ZFlashCore قراءته.",
+      "ckDamaged": "ملف الإضافة هذا تالف: محتواه لا يطابق مجموعه الاختباري. احصل على نسخة جديدة منه.",
+      "ckOnCard": "تتحقق الكاميرا من هذا الملف قبل الكتابة",
+      "ckNoPatch": "لم تُنصَّب أي إضافة بعد",
+      "ckNand": "هذه الإضافة تغيّر برنامج NAND الثابت، وهذا الإصدار من ZFlashCore لا يكتبه. سترفضها الكاميرا.",
+      "recover": "الاسترداد",
+      "recoverDesc": "تمت مقاطعة عملية تنصيب أو تراجع. يعيد «الاسترداد» الكاميرا إلى برنامجها الثابت الأصلي من النسخة التي احتفظت بها.",
+      "recoverStart": "بدء الاسترداد",
+      "recoverIng": "جارٍ الاسترداد…",
+      "installed": "الإضافة على الكاميرا",
+      "rowSize": "الحجم",
+      "rowWritten": "ما كُتب قبل التوقف",
+      "unitsN": "وحدات ذاكرة الفلاش: {n}",
+      "unitsOf": "الوحدات: {d} من {n}",
+      "ckRevertable": "احتفظت الكاميرا بالبرنامج الثابت الأصلي",
+      "ckNotRevertable": "هذا الإصدار من ZFlashCore لا يستطيع التراجع عن هذه الإضافة.",
+      "degradedNote": "أحد سجلَّي الكاميرا لهذه الإضافة تالف. ما زال التراجع ممكنًا. نفّذه قريبًا.",
+      "flashImages": "صور البرنامج الثابت",
+      "imgMain": "البرنامج الثابت الرئيسي (EG)",
+      "imgNand": "برنامج NAND الثابت (LI)",
+      "imgNone": "لم يُختر أي ملف",
+      "imgNandOff": "هذا الإصدار من ZFlashCore لا يكتب برنامج NAND الثابت.",
+      "flashNote": "اختر ملفَّي EG و LI المنفصلين من برنامج ثابت مفكوك الحزمة. ملف البرنامج الثابت الذي تنشره Nikon محزوم ومشفّر ولا يمكن كتابته كما هو.",
+      "flashBoot": "محمّل الإقلاع لا يُكتب أبدًا.",
+      "flashOnly": "برنامج ثابت مفكوك الحزمة فقط.",
+      "ckNoPatchFlash": "لا توجد إضافة منصّبة",
+      "ckImages": "تتحقق الكاميرا من الصور قبل الكتابة",
+      "flashTime": "يستغرق التثبيت الكامل للصورتين معًا نحو خمس دقائق.",
+      "stCheck": "التحقق بالمقارنة مع البرنامج الثابت للكاميرا",
+      "stPrepare": "التحضير",
+      "stBackup": "نسخ الأصل احتياطيًا",
+      "stWritePatch": "كتابة الإضافة",
+      "stRestore": "استعادة الأصل",
+      "stWriteImages": "كتابة الصور",
+      "stCleanup": "التنظيف",
+      "bytesOf": "{d} من {n}",
+      "legMain": "البرنامج الثابت الرئيسي",
+      "legNand": "برنامج NAND الثابت",
+      "stop": "إيقاف",
+      "stopping": "جارٍ الإيقاف…",
+      "lostNow": "انقطع الاتصال. تواصل الكاميرا العمل من تلقاء نفسها. أعد توصيل الكابل وسيتابعها التطبيق.",
+      "stopWaiting": "إيقاف الانتظار",
+      "fNotStarted": "تعذّر البدء",
+      "fRefused": "لم يتغيّر شيء",
+      "fInterrupted": "لم تكتمل المهمة",
+      "fInterruptedBody": "البرنامج الثابت للكاميرا مكتوب جزئيًا. لا تشغّل الكاميرا بالطريقة العادية. يعيدها «الاسترداد» إلى البرنامج الثابت الأصلي.",
+      "fFlashBroken": "البرنامج الثابت للكاميرا مكتوب جزئيًا. لا تشغّل الكاميرا بالطريقة العادية. أعد التثبيت الكامل.",
+      "fUnknown": "النتيجة غير معروفة",
+      "fUnknownBody": "فقد التطبيق الاتصال بالكاميرا قبل انتهاء المهمة. أعد توصيل الكاميرا: يقرأ التطبيق كيف انتهت المهمة ويعرض ذلك في صفحة «الكاميرا».",
+      "fStopped": "تم الإيقاف",
+      "fStoppedBody": "أُوقفت المهمة قبل أن تكتب الكاميرا أي شيء.",
+      "fInternal": "حدث خطأ ما في ZFlashKit",
+      "fInternalBody": "لم يتمكن التطبيق من إكمال هذا. استخدم «الإبلاغ عن خطأ» في صفحة «السجل» ليتسنّى إصلاحه.",
+      "rNoCamera": "الكاميرا غير متصلة. لم يُرسَل إليها أي شيء.",
+      "rBusy": "برنامج آخر يستخدم منفذ الكاميرا. أغلقه وحاول مرة أخرى. لم يُرسَل أي شيء إلى الكاميرا.",
+      "rSilent": "لم تستجب الكاميرا. لم يتغيّر شيء.",
+      "rFile": "تعذّرت قراءة الملف على هذا الكمبيوتر.",
+      "rHelper": "هذه النسخة من ZFlashKit ينقصها الجزء الذي يتواصل مع الكاميرا. أعد تثبيت التطبيق.",
+      "rTarget": "هذا الملف مخصّص لكاميرا أخرى أو لإصدار آخر من البرنامج الثابت.",
+      "rFormat": "هذا ليس ملف إضافة يستطيع ZFlashCore هذا قراءته. ربما أُنشئ بتنسيق أقدم.",
+      "rDamaged": "تلف الملف في طريقه إلى الكاميرا. حاول مرة أخرى.",
+      "rPreimage": "البرنامج الثابت للكاميرا ليس في الحالة التي تتوقعها هذه الإضافة. ربما سبق تعديله، أو أنه إصدار آخر.",
+      "rOccupied": "توجد إضافة منصّبة على الكاميرا بالفعل. تراجع عنها أولًا.",
+      "rNothing": "لا توجد على الكاميرا إضافة للتراجع عنها.",
+      "rSpace": "لا تتوفر في الكاميرا مساحة للاحتفاظ بالبرنامج الثابت الأصلي لهذه الإضافة.",
+      "rUnavailable": "هذا الإصدار من ZFlashCore لا يستطيع فعل ذلك على هذه الكاميرا.",
+      "rCard": "لا توجد في الكاميرا بطاقة ذاكرة يمكنها استخدامها. أعد إدخال البطاقة التي عليها ZFlashCore وحاول مرة أخرى.",
+      "rCardFile": "لم تتمكن الكاميرا من قراءة الملف على بطاقتها.",
+      "rImage": "لا تستطيع الكاميرا استخدام صورة البرنامج الثابت هذه. يجب أن تكون صورة مفكوكة الحزمة لهذه الكاميرا.",
+      "rWorking": "الكاميرا مشغولة بمهمة أخرى.",
+      "rLost": "انقطع الاتصال قبل أن تبدأ الكاميرا الكتابة.",
+      "rVerify": "ما كتبته الكاميرا لم يُقرأ مجددًا بشكل صحيح.",
+      "rOther": "رفضت الكاميرا المهمة.",
+      "goRestore": "الانتقال إلى «التراجع»",
+      "goFlash": "الانتقال إلى «التثبيت الكامل»",
+      "helperRow": "وصلة الكاميرا",
+      "quitTitle": "ما زالت هناك مهمة قيد التنفيذ",
+      "quitChecking": "إذا أنهيت التطبيق الآن، فسيُتخلّى عن المهمة. لم تكتب الكاميرا أي شيء بعد.",
+      "quitWriting": "الكاميرا تكتب برنامجها الثابت وستواصل من تلقاء نفسها. إذا أنهيت التطبيق الآن، فلن يكون موجودًا ليخبرك كيف انتهى الأمر. لا تطفئ الكاميرا.",
+      "quitStay": "مواصلة التشغيل",
+      "quitAnyway": "إنهاء على أي حال",
     },
     "de": {
       "camera": "Kamera",
       "firmware": "Firmware",
-      "patch": "Schreiben",
-      "revert": "Wiederherstellen",
-      "patchLabel": "Patchen",
+      "patch": "Installieren",
+      "revert": "Zurücknehmen",
+      "patchLabel": "Plug-in",
       "flash": "Flashen",
       "advanced": "Erweitert",
       "log": "Protokoll",
       "settings": "Einstellungen",
       "noCamera": "Keine Kamera",
       "connected": "{m} verbunden",
-      "restarting": "Kamera startet neu …",
       "fwVer": "Firmware {v}",
       "cont": "Weiter",
       "back": "Zurück",
       "tryAgain": "Erneut versuchen",
       "ok": "OK",
-      "applied": "Angewendet",
-      "none": "Keiner",
-      "on": "Ein",
-      "off": "Aus",
+      "applied": "Installiert",
+      "none": "Keines",
       "obHead": "Kamera einrichten · Schritt {n} von 6",
       "s1Title": "Kamera auswählen",
       "s1Body": "Wähle die Kamera aus, die du einrichten möchtest. Die folgenden Schritte und Firmware-Dateien sind auf dieses Modell abgestimmt.",
-      "soonTip": "Noch nicht verfügbar, wir brauchen deine Hilfe",
+      "soonTip": "Demnächst verfügbar",
       "s2Title": "{c}-Karte mit diesem Computer verbinden",
       "s2Body": "Schließe ein Kartenlesegerät an diesen Computer an und setze die {c}-Karte ein, die du in der {m} verwenden wirst. Die App prüft, ob die Kamera sie lesen kann.",
       "s2TitleOut": "Karte aus dem Kartenlesegerät nehmen",
@@ -1347,53 +2170,33 @@ const catalog = createCatalog<Messages>({
       "usbFound": "Kamera verbunden: {m}",
       "tip": "Tipp: Beim nächsten Mal kannst du diese Einrichtung überspringen. Starte die Kamera einfach mit der Tastenkombination in ZFlashCore und verbinde sie dann mit diesem Computer.",
       "goneTitle": "Kamera getrennt",
-      "goneBody": "Stecke das USB-Kabel wieder ein, dann erscheint die Kamera hier erneut. Falls nicht, schalte die Kamera aus und führe die Einrichtung noch einmal durch.",
+      "goneBody": "Stecke das USB-Kabel wieder ein, dann erscheint die Kamera hier erneut. Eine Kamera, die mit ihrer eigenen Firmware neu gestartet wurde, ist wie erwartet nicht mehr über USB erreichbar. Um sie wieder zu verbinden, starte sie im Firmware-Modus oder führe die Einrichtung noch einmal durch.",
       "setupAgain": "Einrichtung erneut ausführen …",
       "overUsb": "Über USB verbunden",
-      "restartLine": "Neustart läuft. Die Verbindung wird automatisch wiederhergestellt.",
-      "battery": "Akku",
-      "wp": "Bootloader-Schreibschutz",
       "ovHint": "Wähle unten einen Vorgang aus. Es wird nichts auf die Kamera geschrieben, bevor du auf „Starten“ klickst.",
-      "patchDesc": "Wendet eine Patch-Datei auf die Firmware an, die sich bereits auf der Kamera befindet.",
-      "revertDesc": "Entfernt den angewendeten Patch und kehrt zur vorherigen Firmware zurück.",
-      "flashDesc": "Schreibt ein vollständiges Firmware-Image auf die Kamera.",
-      "fwImage": "Firmware-Image",
-      "orBin": "Oder eine .bin-Datei von diesem Computer verwenden",
+      "patchDesc": "Installiert ein Plug-in zusätzlich zur Firmware, die sich bereits auf der Kamera befindet.",
+      "revertDesc": "Entfernt das installierte Plug-in und bringt die Kamera zu ihrer ursprünglichen Firmware zurück.",
+      "flashDesc": "Schreibt vollständige Firmware-Images auf die Kamera.",
       "chooseFile": "Datei auswählen …",
       "beforeStart": "Bevor du startest",
       "ckUsb": "Kamera über USB verbunden",
-      "ckHand": "Datei von Hand ausgewählt. Stelle sicher, dass sie für die {m} bestimmt ist.",
-      "ckBuilt": "Image ist für die {m} erstellt",
-      "ckBatt": "Akkustand ist ausreichend",
-      "ckWp": "Bootloader ist schreibgeschützt",
-      "ckWpOff": "Bootloader-Schreibschutz ist aus",
-      "ack": "Ich lasse die Kamera verbunden und eingeschaltet",
-      "patchStart": "Schreiben starten",
-      "revertStart": "Wiederherstellen starten",
+      "ack": "Der Akku ist geladen, und ich lasse die Kamera verbunden und eingeschaltet",
+      "patchStart": "Installation starten",
+      "revertStart": "Rücknahme starten",
       "flashStart": "Flashen starten",
-      "patchIng": "Wird geschrieben …",
-      "revertIng": "Wird wiederhergestellt …",
+      "patchIng": "Wird installiert …",
+      "revertIng": "Wird zurückgenommen …",
       "flashIng": "Wird geflasht …",
       "progress": "Fortschritt",
-      "stBatt": "Akku prüfen",
-      "stSum": "Prüfsumme des Images prüfen",
-      "stUp": "Image auf die Kamera laden",
-      "stErase": "Zielbereich löschen",
-      "stVerify": "Schreibvorgang überprüfen",
-      "patchVerb": "Patch anwenden",
-      "revertVerb": "Backup wiederherstellen",
-      "flashVerb": "Image schreiben",
-      "blSkip": "(Bootloader-Bereich übersprungen)",
-      "blIncl": "(einschließlich Bootloader-Bereich)",
+      "stUp": "Datei auf die Karte der Kamera senden",
+      "stVerify": "Überprüfen",
       "dontDisc": "Kamera nicht trennen oder ausschalten.",
-      "patchDone": "Patch angewendet",
-      "revertDone": "Patch zurückgenommen",
+      "patchDone": "Plug-in installiert",
+      "revertDone": "Plug-in zurückgenommen",
       "flashDone": "Firmware geschrieben",
-      "patchDoneBody": "Nimm den Akku heraus und setze ihn wieder ein. Drücke dann die Ein/Aus-Taste, um die Kamera mit der gepatchten Firmware neu zu starten.",
-      "revertDoneBody": "Die Kamera läuft wieder mit ihrer vorherigen Firmware.",
+      "patchDoneBody": "Nimm den Akku heraus und setze ihn wieder ein. Drücke dann die Ein/Aus-Taste, um die Kamera mit dem installierten Plug-in neu zu starten.",
+      "revertDoneBody": "Die Kamera hat wieder ihre ursprüngliche Firmware. Starte sie neu, um sie normal zu verwenden.",
       "flashDoneBody": "Starte die Kamera neu, um die neue Firmware zu laden.",
-      "lostTitle": "Verbindung verloren",
-      "lostBody": "Die Kamera wurde getrennt, während Firmware geschrieben wurde. Verbinde die Kamera erneut und führe „{op}“ dann noch einmal aus.",
       "logNote": "Alles, was ZFlashKit und ZFlashCore in dieser Sitzung getan haben, das Neueste zuletzt.",
       "general": "Allgemein",
       "appearance": "Erscheinungsbild",
@@ -1403,52 +2206,190 @@ const catalog = createCatalog<Messages>({
       "dark": "Dunkel",
       "language": "Sprache",
       "langDesc": "„Automatisch“ folgt der Sprache dieses Computers.",
+      "checkUpdates": "Beim Start nach Updates suchen",
+      "checkUpdatesDesc": "ZFlashKit sucht bei jedem Start nach einer neueren Version.",
       "version": "Version",
-      "wpDesc": "Blockiert jeden Schreibzugriff auf den Bootloader-Bereich.",
-      "noteStored": "Dies wird in der Kamera gespeichert.",
-      "noteLocked": "Gesperrt, solange ein Vorgang läuft.",
-      "noteConnect": "Verbinde eine Kamera, um dies zu ändern.",
-      "mTitle": "Bootloader-Schreibschutz ausschalten?",
-      "mBody": "Schreibzugriffe auf den Bootloader-Bereich werden nicht mehr blockiert. Ein fehlerhafter Schreibvorgang dort kann die Kamera unbrauchbar machen, und das lässt sich per Software nicht beheben.",
-      "keepOn": "Eingeschaltet lassen",
-      "turnOff": "Ausschalten",
       "s2Card": "Nutze eine leere oder gesicherte Karte, um das geringe Risiko eines Datenverlusts zu vermeiden.",
       "rzDl": "ZFlashCore wird heruntergeladen …",
-      "rzFail": "ZFlashCore konnte nicht geladen werden. Wähle stattdessen deine eigene Kopie aus.",
+      "rzFail": "ZFlashCore konnte nicht geladen werden. Versuche es erneut oder wähle deine eigene Kopie aus.",
+      "rzOffline": "Der ZFlashKit-Server ist nicht erreichbar. Prüfe die Internetverbindung und versuche es erneut, oder wähle deine eigene Kopie von ZFlashCore aus.",
+      "rzNone": "Auf dem Server gibt es noch kein ZFlashCore für diese Kamera. Wähle stattdessen deine eigene Kopie aus.",
+      "rzApp": "Das ZFlashCore für diese Kamera braucht ein neueres ZFlashKit. Aktualisiere ZFlashKit oder wähle deine eigene Kopie aus.",
+      "rzDamaged": "Der Download war nicht die Datei, die der Server aufführt, und wurde deshalb nicht verwendet. Versuche es erneut oder wähle deine eigene Kopie aus.",
+      "rzList": "Die Liste der ZFlashCore-Versionen des Servers ließ sich nicht überprüfen, deshalb wurde nichts geladen. Versuche es später erneut oder wähle deine eigene Kopie aus.",
       "copy": "Kopieren",
       "copied": "Kopiert",
       "reportBug": "Fehler melden",
       "license": "Lizenz",
       "disclaimer": "Haftungsausschluss",
       "update": "Neue Version {v} verfügbar",
+      "updTitle": "ZFlashKit {v} ist verfügbar",
+      "updInstall": "Installieren und neu starten",
+      "updLater": "Später",
+      "updPage": "Download-Seite öffnen",
+      "updProgress": "Update wird geladen … {p} %",
+      "updFailed": "Das Update konnte nicht installiert werden. Versuche es später erneut.",
+      "updReady": "Das Update ist geladen. ZFlashKit installiert es beim Neustart.",
+      "updRestart": "Jetzt neu starten",
+      "updBusy": "Schließe zuerst den Vorgang an der Kamera ab",
       "disclaimerBody": "ZFlashKit ist ein unabhängiges Projekt. Es steht in keiner Verbindung zu Nikon und wird von Nikon weder unterstützt noch gebilligt. Die App ist ausschließlich für Experimente und zu Lernzwecken gedacht. Für alle Schäden an deiner Kamera, die durch die Nutzung der ZFlashKit-App oder von ZFlashCore entstehen, trägst du die volle Verantwortung.",
+      "riskBody": "Das Schreiben von Firmware kann eine Kamera dauerhaft beschädigen und ihre Garantie erlöschen lassen. Die Software wird ohne jede Gewährleistung so bereitgestellt, wie sie ist.",
+      "agreeLine": "Ich bin bereit, meine Kamera zu opfern, und übernehme die volle Verantwortung für jeden Schaden an der Kamera.",
+      "agree": "Zustimmen",
+      "exit": "Beenden",
+      "found": "Kamera gefunden …",
+      "foundBusy": "Anschluss der Kamera belegt",
+      "foundSilent": "Kamera antwortet nicht",
+      "usbReading": "Kamera gefunden. Wird ausgelesen …",
+      "usbBusy": "Die Kamera ist über USB angeschlossen, aber ein anderes Programm verwendet ihren Anschluss. Schließe dieses Programm, dann verbindet sich die App von selbst.",
+      "usbSilent": "Die Kamera ist über USB angeschlossen, antwortet aber nicht. Prüfe, ob ihre Leuchte blinkt, oder schalte sie aus und starte sie erneut im Firmware-Modus.",
+      "usbHelper": "Eine Kamera ist über USB angeschlossen, aber dieser Kopie von ZFlashKit fehlt der Teil, der mit ihr kommuniziert. Installiere die App neu.",
+      "usbHintMac": "Wenn macOS fragt, ob das Zubehör verbunden werden darf, wähle „Erlauben“.",
+      "usbHintWin": "Beim ersten Mal braucht Windows ein paar Sekunden, um die Verbindung einzurichten.",
+      "core": "ZFlashCore",
+      "coreDev": "Entwicklungsversion",
+      "cardRow": "Speicherkarte in der Kamera",
+      "cardReady": "Bereit",
+      "cardMissing": "Nicht gefunden",
+      "interrupted": "Unterbrochen",
+      "unavailable": "Nicht verfügbar",
+      "unknown": "Unbekannt",
+      "refresh": "Neu laden",
+      "bnIntTitle": "Ein Plug-in-Vorgang wurde unterbrochen",
+      "bnIntBody": "Die Firmware der Kamera ist nur teilweise geschrieben. Starte die Kamera nicht normal, solange sie nicht gerettet wurde.",
+      "bnBusyTitle": "Die Kamera arbeitet",
+      "bnBusyBody": "Sie führt einen Vorgang aus, den diese App nicht gestartet hat. Die App verfolgt ihn und zeigt das Ergebnis hier an.",
+      "bnUnTitle": "Plug-in-Speicher nicht verfügbar",
+      "bnUnBody": "Die Kamera kann den Speicher nicht lesen, in dem sie die ursprüngliche Firmware aufbewahrt, daher können Plug-ins weder installiert noch zurückgenommen werden. Flashe vollständige Firmware-Images, um die Kamera zu retten.",
+      "bnPolicy": "Diese ZFlashCore-Version schreibt nicht auf diese Kamera oder diese Firmware-Version.",
+      "bnCoreOldTitle": "ZFlashCore auf der Speicherkarte ist veraltet",
+      "bnCoreOldBody": "Die Kamera läuft mit ZFlashCore {have}. Diese Version von ZFlashKit arbeitet mit ZFlashCore {want}. Führe die Einrichtung erneut aus, um das passende ZFlashCore auf die Speicherkarte zu bringen.",
+      "bnCoreNewTitle": "ZFlashKit ist veraltet",
+      "bnCoreNewBody": "Die Kamera läuft mit ZFlashCore {have}. Diese Version von ZFlashKit arbeitet mit ZFlashCore {want}. Installiere die neueste Version von ZFlashKit.",
+      "recoverNow": "Retten …",
+      "offPatched": "Nimm zuerst das installierte Plug-in zurück",
+      "offNoPatch": "Es gibt kein Plug-in, das zurückgenommen werden kann",
+      "offBusy": "Die Kamera führt gerade einen Vorgang aus",
+      "offUnavailable": "Der Plug-in-Speicher der Kamera ist nicht verfügbar",
+      "offPolicy": "Diese ZFlashCore-Version schreibt nicht auf diese Kamera",
+      "offCore": "ZFlashCore auf der Kamera passt nicht zu dieser Version von ZFlashKit",
+      "offNoFlash": "Diese ZFlashCore-Version schreibt keine Firmware-Images",
+      "patchFile": "Plug-in-Datei",
+      "onCard": "Auf der Karte in der Kamera",
+      "listing": "Karte der Kamera wird gelesen …",
+      "orPatch": "Oder eine .zplugin-Datei von diesem Computer verwenden",
+      "pluginsRow": "Plug-ins von der Release-Seite holen",
+      "pluginsOpen": "Seite öffnen",
+      "ckCard": "Speicherkarte in der Kamera ist bereit",
+      "ckCardNo": "Keine Speicherkarte in der Kamera gefunden. Die Datei wird zuerst auf die Karte gesendet.",
+      "ckFits": "Plug-in ist für die {m} mit Firmware {v} erstellt",
+      "ckFitsNo": "Dieses Plug-in ist für die {m} mit Firmware {v} erstellt. Die Kamera wird es ablehnen.",
+      "ckFitsUnknown": "Plug-in ist für die {m} mit Firmware {v} erstellt. Die Kamera prüft es vor dem Schreiben.",
+      "ckInvalid": "Das ist keine Plug-in-Datei, die ZFlashCore lesen kann.",
+      "ckDamaged": "Diese Plug-in-Datei ist beschädigt: Ihr Inhalt stimmt nicht mit ihrer eigenen Prüfsumme überein. Besorge dir eine neue Kopie davon.",
+      "ckOnCard": "Die Kamera prüft diese Datei vor dem Schreiben",
+      "ckNoPatch": "Noch kein Plug-in installiert",
+      "ckNand": "Dieses Plug-in ändert die NAND-Firmware, die diese ZFlashCore-Version nicht schreibt. Die Kamera wird es ablehnen.",
+      "recover": "Retten",
+      "recoverDesc": "Eine Installation oder eine Rücknahme wurde unterbrochen. „Retten“ bringt die Kamera mit der Kopie, die sie aufbewahrt hat, zu ihrer ursprünglichen Firmware zurück.",
+      "recoverStart": "Rettung starten",
+      "recoverIng": "Wird gerettet …",
+      "installed": "Plug-in auf der Kamera",
+      "rowSize": "Größe",
+      "rowWritten": "Bis zum Stopp geschrieben",
+      "unitsN": "{n} Blöcke Flash-Speicher",
+      "unitsOf": "{d} von {n} Blöcken",
+      "ckRevertable": "Die Kamera hat die ursprüngliche Firmware aufbewahrt",
+      "ckNotRevertable": "Diese ZFlashCore-Version kann dieses Plug-in nicht zurücknehmen.",
+      "degradedNote": "Einer der beiden Einträge der Kamera zu diesem Plug-in ist beschädigt. Die Rücknahme funktioniert noch. Führe sie bald aus.",
+      "flashImages": "Firmware-Images",
+      "imgMain": "Haupt-Firmware (EG)",
+      "imgNand": "NAND-Firmware (LI)",
+      "imgNone": "Keine Datei ausgewählt",
+      "imgNandOff": "Diese ZFlashCore-Version schreibt die NAND-Firmware nicht.",
+      "flashNote": "Wähle die einzelnen EG- und LI-Dateien einer entpackten Firmware. Die Firmware-Datei, die Nikon veröffentlicht, ist gepackt und verschlüsselt und kann so nicht geschrieben werden.",
+      "flashBoot": "Der Bootloader wird nie geschrieben.",
+      "flashOnly": "Nur entpackte Firmware.",
+      "ckNoPatchFlash": "Kein Plug-in installiert",
+      "ckImages": "Die Kamera prüft die Images vor dem Schreiben",
+      "flashTime": "Das Flashen beider Images dauert etwa fünf Minuten.",
+      "stCheck": "Mit der Firmware der Kamera abgleichen",
+      "stPrepare": "Vorbereiten",
+      "stBackup": "Original sichern",
+      "stWritePatch": "Plug-in schreiben",
+      "stRestore": "Original wiederherstellen",
+      "stWriteImages": "Images schreiben",
+      "stCleanup": "Aufräumen",
+      "bytesOf": "{d} von {n}",
+      "legMain": "Haupt-Firmware",
+      "legNand": "NAND-Firmware",
+      "stop": "Stoppen",
+      "stopping": "Wird gestoppt …",
+      "lostNow": "Verbindung verloren. Die Kamera arbeitet von selbst weiter. Stecke das Kabel wieder ein, dann verfolgt die App den Vorgang wieder.",
+      "stopWaiting": "Warten beenden",
+      "fNotStarted": "Konnte nicht gestartet werden",
+      "fRefused": "Es wurde nichts geändert",
+      "fInterrupted": "Der Vorgang wurde nicht abgeschlossen",
+      "fInterruptedBody": "Die Firmware der Kamera ist nur teilweise geschrieben. Starte die Kamera nicht normal. „Retten“ bringt sie zur ursprünglichen Firmware zurück.",
+      "fFlashBroken": "Die Firmware der Kamera ist nur teilweise geschrieben. Starte die Kamera nicht normal. Flashe sie erneut.",
+      "fUnknown": "Ergebnis unbekannt",
+      "fUnknownBody": "Die App hat die Kamera verloren, bevor der Vorgang beendet war. Verbinde die Kamera erneut: Die App liest aus, wie der Vorgang ausgegangen ist, und zeigt es auf der Seite „Kamera“ an.",
+      "fStopped": "Gestoppt",
+      "fStoppedBody": "Der Vorgang wurde gestoppt, bevor die Kamera etwas geschrieben hat.",
+      "fInternal": "In ZFlashKit ist etwas schiefgelaufen",
+      "fInternalBody": "Die App konnte dies nicht abschließen. Nutze „Fehler melden“ auf der Seite „Protokoll“, damit es behoben werden kann.",
+      "rNoCamera": "Die Kamera ist nicht verbunden. Es wurde nichts an sie gesendet.",
+      "rBusy": "Ein anderes Programm verwendet den Anschluss der Kamera. Schließe es und versuche es erneut. Es wurde nichts an die Kamera gesendet.",
+      "rSilent": "Die Kamera hat nicht geantwortet. Es wurde nichts geändert.",
+      "rFile": "Die Datei konnte auf diesem Computer nicht gelesen werden.",
+      "rHelper": "Dieser Kopie von ZFlashKit fehlt der Teil, der mit der Kamera kommuniziert. Installiere die App neu.",
+      "rTarget": "Diese Datei ist für eine andere Kamera oder eine andere Firmware-Version erstellt.",
+      "rFormat": "Das ist keine Plug-in-Datei, die dieses ZFlashCore lesen kann. Möglicherweise wurde sie in einem älteren Format erstellt.",
+      "rDamaged": "Die Datei wurde auf dem Weg zur Kamera beschädigt. Versuche es erneut.",
+      "rPreimage": "Die Firmware der Kamera ist nicht in dem Zustand, den dieses Plug-in erwartet. Vielleicht wurde sie bereits verändert, oder es ist eine andere Version.",
+      "rOccupied": "Auf der Kamera ist bereits ein Plug-in installiert. Nimm es zuerst zurück.",
+      "rNothing": "Auf der Kamera ist kein Plug-in, das zurückgenommen werden kann.",
+      "rSpace": "Die Kamera hat nicht genug Platz, um die ursprüngliche Firmware für dieses Plug-in aufzubewahren.",
+      "rUnavailable": "Diese ZFlashCore-Version kann das auf dieser Kamera nicht tun.",
+      "rCard": "Die Kamera hat keine Speicherkarte, die sie verwenden kann. Setze die Karte mit ZFlashCore wieder ein und versuche es erneut.",
+      "rCardFile": "Die Kamera konnte die Datei auf ihrer Karte nicht lesen.",
+      "rImage": "Die Kamera kann dieses Firmware-Image nicht verwenden. Es muss ein entpacktes Image für diese Kamera sein.",
+      "rWorking": "Die Kamera ist mit einem anderen Vorgang beschäftigt.",
+      "rLost": "Die Verbindung ging verloren, bevor die Kamera mit dem Schreiben begonnen hat.",
+      "rVerify": "Was die Kamera geschrieben hat, ließ sich nicht korrekt zurücklesen.",
+      "rOther": "Die Kamera hat den Vorgang abgelehnt.",
+      "goRestore": "Zu „Zurücknehmen“ wechseln",
+      "goFlash": "Zu „Flashen“ wechseln",
+      "helperRow": "Kamera-Anbindung",
+      "quitTitle": "Ein Vorgang läuft noch",
+      "quitChecking": "Wenn du die App jetzt beendest, wird der Vorgang abgebrochen. Die Kamera hat noch nichts geschrieben.",
+      "quitWriting": "Die Kamera schreibt ihre Firmware und macht von selbst weiter. Wenn du die App jetzt beendest, kann sie dir nicht mehr sagen, wie es ausgegangen ist. Schalte die Kamera nicht aus.",
+      "quitStay": "Weiterlaufen lassen",
+      "quitAnyway": "Trotzdem beenden",
     },
     "es": {
       "camera": "Cámara",
       "firmware": "Firmware",
-      "patch": "Escribir",
-      "revert": "Restaurar",
-      "patchLabel": "Parchear",
+      "patch": "Instalar",
+      "revert": "Revertir",
+      "patchLabel": "Plugin",
       "flash": "Flashear",
       "advanced": "Avanzado",
       "log": "Registro",
       "settings": "Ajustes",
       "noCamera": "Sin cámara",
       "connected": "{m} conectada",
-      "restarting": "Reiniciando la cámara…",
       "fwVer": "Firmware {v}",
       "cont": "Continuar",
       "back": "Atrás",
       "tryAgain": "Reintentar",
       "ok": "Aceptar",
-      "applied": "Aplicado",
+      "applied": "Instalado",
       "none": "Ninguno",
-      "on": "Activada",
-      "off": "Desactivada",
       "obHead": "Configurar la cámara · Paso {n} de 6",
       "s1Title": "Elige tu cámara",
       "s1Body": "Selecciona la cámara que quieres configurar. Los pasos y los archivos de firmware siguientes se adaptan a este modelo.",
-      "soonTip": "Aún no disponible, necesitamos tu ayuda",
+      "soonTip": "Próximamente",
       "s2Title": "Conecta la tarjeta {c} a este ordenador",
       "s2Body": "Conecta un lector de tarjetas a este ordenador e inserta la tarjeta {c} que vas a usar en la {m}. La app comprueba que la cámara podrá leerla.",
       "s2TitleOut": "Saca la tarjeta del lector de tarjetas",
@@ -1523,53 +2464,33 @@ const catalog = createCatalog<Messages>({
       "usbFound": "Cámara conectada: {m}",
       "tip": "Consejo: la próxima vez puedes saltarte esta configuración. Solo tienes que iniciar la cámara en ZFlashCore con la combinación de botones y conectarla a este ordenador.",
       "goneTitle": "Cámara desconectada",
-      "goneBody": "Vuelve a conectar el cable USB y la cámara reaparecerá aquí. Si no aparece, apaga la cámara y ejecuta de nuevo la configuración.",
+      "goneBody": "Vuelve a conectar el cable USB y la cámara reaparecerá aquí. Una cámara que se ha reiniciado con su propio firmware ya no aparece por USB, lo cual es normal. Para volver a conectarla, iníciala en modo firmware o ejecuta de nuevo la configuración.",
       "setupAgain": "Repetir la configuración…",
       "overUsb": "Conectada por USB",
-      "restartLine": "Reiniciando. Se volverá a conectar sola.",
-      "battery": "Batería",
-      "wp": "Protección contra escritura del bootloader",
       "ovHint": "Elige una operación abajo. No se escribe nada en la cámara hasta que hagas clic en Iniciar.",
-      "patchDesc": "Aplica un archivo de parche sobre el firmware que ya tiene la cámara.",
-      "revertDesc": "Quita el parche aplicado y vuelve al firmware anterior.",
-      "flashDesc": "Escribe una imagen de firmware completa en la cámara.",
-      "fwImage": "Imagen de firmware",
-      "orBin": "O usa un archivo .bin de este ordenador",
+      "patchDesc": "Instala un plugin sobre el firmware que ya tiene la cámara.",
+      "revertDesc": "Quita el plugin instalado y devuelve la cámara a su firmware original.",
+      "flashDesc": "Escribe imágenes de firmware completas en la cámara.",
       "chooseFile": "Elegir archivo…",
       "beforeStart": "Antes de empezar",
       "ckUsb": "Cámara conectada por USB",
-      "ckHand": "Archivo elegido a mano. Asegúrate de que es para la {m}.",
-      "ckBuilt": "La imagen está hecha para la {m}",
-      "ckBatt": "El nivel de batería es suficiente",
-      "ckWp": "El bootloader está protegido contra escritura",
-      "ckWpOff": "La protección contra escritura del bootloader está desactivada",
-      "ack": "Mantendré la cámara conectada y encendida",
-      "patchStart": "Iniciar escritura",
-      "revertStart": "Iniciar restauración",
+      "ack": "La batería está cargada, y mantendré la cámara conectada y encendida",
+      "patchStart": "Iniciar instalación",
+      "revertStart": "Iniciar reversión",
       "flashStart": "Iniciar flasheo",
-      "patchIng": "Escribiendo…",
-      "revertIng": "Restaurando…",
+      "patchIng": "Instalando…",
+      "revertIng": "Revirtiendo…",
       "flashIng": "Flasheando…",
       "progress": "Progreso",
-      "stBatt": "Comprobar la batería",
-      "stSum": "Verificar la suma de comprobación de la imagen",
-      "stUp": "Subir la imagen a la cámara",
-      "stErase": "Borrar la región de destino",
-      "stVerify": "Verificar la escritura",
-      "patchVerb": "Aplicar el parche",
-      "revertVerb": "Restaurar la copia de seguridad",
-      "flashVerb": "Escribir la imagen",
-      "blSkip": "(región del bootloader omitida)",
-      "blIncl": "(incluida la región del bootloader)",
+      "stUp": "Enviar el archivo a la tarjeta de la cámara",
+      "stVerify": "Verificar",
       "dontDisc": "No desconectes ni apagues la cámara.",
-      "patchDone": "Parche aplicado",
-      "revertDone": "Parche revertido",
+      "patchDone": "Plugin instalado",
+      "revertDone": "Plugin revertido",
       "flashDone": "Firmware escrito",
-      "patchDoneBody": "Saca la batería y vuelve a ponerla; después pulsa el botón de encendido para reiniciar la cámara con el firmware parcheado.",
-      "revertDoneBody": "La cámara ha vuelto a su firmware anterior.",
+      "patchDoneBody": "Saca la batería y vuelve a ponerla; después pulsa el botón de encendido para reiniciar la cámara con el plugin instalado.",
+      "revertDoneBody": "La cámara ha vuelto a su firmware original. Reiníciala para usarla con normalidad.",
       "flashDoneBody": "Reinicia la cámara para arrancar el nuevo firmware.",
-      "lostTitle": "Conexión perdida",
-      "lostBody": "La cámara se desconectó mientras se escribía el firmware. Vuelve a conectarla y ejecuta «{op}» de nuevo.",
       "logNote": "Todo lo que ZFlashKit y ZFlashCore han hecho en esta sesión, lo más reciente al final.",
       "general": "General",
       "appearance": "Apariencia",
@@ -1579,52 +2500,190 @@ const catalog = createCatalog<Messages>({
       "dark": "Oscuro",
       "language": "Idioma",
       "langDesc": "«Auto» sigue el idioma de este ordenador.",
+      "checkUpdates": "Buscar actualizaciones al iniciar",
+      "checkUpdatesDesc": "ZFlashKit busca una versión más reciente cada vez que se inicia.",
       "version": "Versión",
-      "wpDesc": "Bloquea cualquier escritura en la región del bootloader.",
-      "noteStored": "Este ajuste se guarda en la cámara.",
-      "noteLocked": "Bloqueado mientras se ejecuta una tarea.",
-      "noteConnect": "Conecta una cámara para cambiar este ajuste.",
-      "mTitle": "¿Desactivar la protección contra escritura del bootloader?",
-      "mBody": "Las escrituras en la región del bootloader dejarán de bloquearse. Una escritura incorrecta ahí puede inutilizar la cámara, y no se puede recuperar por software.",
-      "keepOn": "Mantener activada",
-      "turnOff": "Desactivar",
       "s2Card": "Usa una tarjeta vacía o con copia de seguridad para evitar el pequeño riesgo de perder datos.",
       "rzDl": "Descargando ZFlashCore…",
-      "rzFail": "No se pudo descargar ZFlashCore. Elige tu propia copia en su lugar.",
+      "rzFail": "No se pudo descargar ZFlashCore. Inténtalo de nuevo o elige tu propia copia.",
+      "rzOffline": "No se pudo conectar con el servidor de ZFlashKit. Comprueba la conexión a internet e inténtalo de nuevo, o elige tu propia copia de ZFlashCore.",
+      "rzNone": "El servidor aún no tiene ZFlashCore para esta cámara. Elige tu propia copia en su lugar.",
+      "rzApp": "El ZFlashCore de esta cámara necesita una versión más reciente de ZFlashKit. Actualiza ZFlashKit o elige tu propia copia.",
+      "rzDamaged": "La descarga no era el archivo que indica el servidor, así que no se usó. Inténtalo de nuevo o elige tu propia copia.",
+      "rzList": "No se pudo verificar la lista de versiones de ZFlashCore del servidor, así que no se descargó nada. Inténtalo más tarde o elige tu propia copia.",
       "copy": "Copiar",
       "copied": "Copiado",
       "reportBug": "Informar de un error",
       "license": "Licencia",
       "disclaimer": "Aviso legal",
       "update": "Nueva versión {v} disponible",
+      "updTitle": "ZFlashKit {v} está disponible",
+      "updInstall": "Instalar y reiniciar",
+      "updLater": "Más tarde",
+      "updPage": "Abrir la página de descarga",
+      "updProgress": "Descargando la actualización… {p} %",
+      "updFailed": "No se pudo instalar la actualización. Inténtalo más tarde.",
+      "updReady": "La actualización está descargada. ZFlashKit la instala al reiniciarse.",
+      "updRestart": "Reiniciar ahora",
+      "updBusy": "Termina primero la tarea en la cámara",
       "disclaimerBody": "ZFlashKit es un proyecto independiente. No está afiliado a Nikon ni cuenta con su aprobación o soporte. Se ofrece únicamente con fines experimentales y educativos. Asumes toda la responsabilidad por cualquier daño que sufra tu cámara por el uso de la app ZFlashKit o de ZFlashCore.",
+      "riskBody": "Escribir firmware puede dañar una cámara de forma permanente y anular su garantía. El software se ofrece tal cual, sin ninguna garantía.",
+      "agreeLine": "Acepto sacrificar mi cámara y asumo toda la responsabilidad por cualquier daño que sufra.",
+      "agree": "Aceptar",
+      "exit": "Salir",
+      "found": "Cámara encontrada…",
+      "foundBusy": "Puerto de la cámara en uso",
+      "foundSilent": "La cámara no responde",
+      "usbReading": "Cámara encontrada. Leyéndola…",
+      "usbBusy": "La cámara está conectada por USB, pero otro programa está usando su puerto. Cierra ese programa y la app se conectará por sí sola.",
+      "usbSilent": "La cámara está conectada por USB, pero no responde. Comprueba que su luz parpadea, o apágala e iníciala de nuevo en modo firmware.",
+      "usbHelper": "Hay una cámara conectada por USB, pero a esta copia de ZFlashKit le falta la parte que se comunica con ella. Reinstala la app.",
+      "usbHintMac": "Si macOS pregunta si quieres permitir que el accesorio se conecte, elige Permitir.",
+      "usbHintWin": "La primera vez, Windows necesita unos segundos para configurar la conexión.",
+      "core": "ZFlashCore",
+      "coreDev": "versión de desarrollo",
+      "cardRow": "Tarjeta de memoria en la cámara",
+      "cardReady": "Lista",
+      "cardMissing": "No encontrada",
+      "interrupted": "Interrumpido",
+      "unavailable": "No disponible",
+      "unknown": "Desconocido",
+      "refresh": "Actualizar datos",
+      "bnIntTitle": "Se interrumpió una tarea de plugin",
+      "bnIntBody": "El firmware de la cámara está escrito solo en parte. No inicies la cámara de forma normal hasta que se haya recuperado.",
+      "bnBusyTitle": "La cámara está trabajando",
+      "bnBusyBody": "Está ejecutando una tarea que esta app no inició. La app la sigue y muestra aquí el resultado.",
+      "bnUnTitle": "Almacenamiento de plugins no disponible",
+      "bnUnBody": "La cámara no puede leer el almacenamiento donde guarda el firmware original, así que no se pueden instalar ni revertir plugins. Flashea imágenes de firmware completas para recuperarla.",
+      "bnPolicy": "Esta versión de ZFlashCore no escribe en esta cámara o versión de firmware.",
+      "bnCoreOldTitle": "ZFlashCore de la tarjeta de memoria está desactualizado",
+      "bnCoreOldBody": "La cámara ejecuta ZFlashCore {have}. Esta versión de ZFlashKit funciona con ZFlashCore {want}. Ejecuta de nuevo la configuración para poner el ZFlashCore correspondiente en la tarjeta de memoria.",
+      "bnCoreNewTitle": "ZFlashKit está desactualizado",
+      "bnCoreNewBody": "La cámara ejecuta ZFlashCore {have}. Esta versión de ZFlashKit funciona con ZFlashCore {want}. Instala la versión más reciente de ZFlashKit.",
+      "recoverNow": "Recuperar…",
+      "offPatched": "Revierte primero el plugin instalado",
+      "offNoPatch": "No hay ningún plugin que revertir",
+      "offBusy": "La cámara está ejecutando una tarea",
+      "offUnavailable": "El almacenamiento de plugins de la cámara no está disponible",
+      "offPolicy": "Esta versión de ZFlashCore no escribe en esta cámara",
+      "offCore": "El ZFlashCore de la cámara no corresponde a esta versión de ZFlashKit",
+      "offNoFlash": "Esta versión de ZFlashCore no escribe imágenes de firmware",
+      "patchFile": "Archivo de plugin",
+      "onCard": "En la tarjeta de la cámara",
+      "listing": "Leyendo la tarjeta de la cámara…",
+      "orPatch": "O usa un archivo .zplugin de este ordenador",
+      "pluginsRow": "Obtén plugins en la página de versiones",
+      "pluginsOpen": "Abrir página",
+      "ckCard": "La tarjeta de memoria de la cámara está lista",
+      "ckCardNo": "No se encontró ninguna tarjeta de memoria en la cámara. El archivo se envía primero a la tarjeta.",
+      "ckFits": "El plugin está hecho para la {m}, firmware {v}",
+      "ckFitsNo": "Este plugin está hecho para la {m}, firmware {v}. La cámara lo rechazará.",
+      "ckFitsUnknown": "El plugin está hecho para la {m}, firmware {v}. La cámara lo comprueba antes de escribir.",
+      "ckInvalid": "Este no es un archivo de plugin que ZFlashCore pueda leer.",
+      "ckDamaged": "Este archivo de plugin está dañado: su contenido no coincide con su propia suma de comprobación. Consigue una copia nueva.",
+      "ckOnCard": "La cámara comprueba este archivo antes de escribir",
+      "ckNoPatch": "Aún no hay ningún plugin instalado",
+      "ckNand": "Este plugin modifica el firmware NAND, que esta versión de ZFlashCore no escribe. La cámara lo rechazará.",
+      "recover": "Recuperar",
+      "recoverDesc": "Se interrumpió una instalación o una reversión. «Recuperar» devuelve la cámara a su firmware original a partir de la copia que conservó.",
+      "recoverStart": "Iniciar recuperación",
+      "recoverIng": "Recuperando…",
+      "installed": "Plugin en la cámara",
+      "rowSize": "Tamaño",
+      "rowWritten": "Escrito antes de detenerse",
+      "unitsN": "{n} bloques de memoria flash",
+      "unitsOf": "{d} de {n} bloques",
+      "ckRevertable": "La cámara conservó el firmware original",
+      "ckNotRevertable": "Esta versión de ZFlashCore no puede revertir este plugin.",
+      "degradedNote": "Uno de los dos registros que la cámara guarda de este plugin está dañado. La reversión sigue funcionando. Hazla pronto.",
+      "flashImages": "Imágenes de firmware",
+      "imgMain": "Firmware principal (EG)",
+      "imgNand": "Firmware NAND (LI)",
+      "imgNone": "Ningún archivo elegido",
+      "imgNandOff": "Esta versión de ZFlashCore no escribe el firmware NAND.",
+      "flashNote": "Elige los archivos EG y LI por separado de un firmware desempaquetado. El archivo de firmware que publica Nikon está empaquetado y cifrado, y no se puede escribir tal cual.",
+      "flashBoot": "El bootloader no se escribe nunca.",
+      "flashOnly": "Solo firmware desempaquetado.",
+      "ckNoPatchFlash": "No hay ningún plugin instalado",
+      "ckImages": "La cámara comprueba las imágenes antes de escribir",
+      "flashTime": "Flashear las dos imágenes lleva unos cinco minutos.",
+      "stCheck": "Comprobar con el firmware de la cámara",
+      "stPrepare": "Preparar",
+      "stBackup": "Hacer copia de seguridad del original",
+      "stWritePatch": "Escribir el plugin",
+      "stRestore": "Restaurar el original",
+      "stWriteImages": "Escribir las imágenes",
+      "stCleanup": "Limpiar",
+      "bytesOf": "{d} de {n}",
+      "legMain": "Firmware principal",
+      "legNand": "Firmware NAND",
+      "stop": "Detener",
+      "stopping": "Deteniendo…",
+      "lostNow": "Conexión perdida. La cámara sigue trabajando por sí sola. Vuelve a conectar el cable y la app la seguirá.",
+      "stopWaiting": "Dejar de esperar",
+      "fNotStarted": "No se pudo iniciar",
+      "fRefused": "No se cambió nada",
+      "fInterrupted": "La tarea no terminó",
+      "fInterruptedBody": "El firmware de la cámara está escrito solo en parte. No inicies la cámara de forma normal. «Recuperar» la devuelve al firmware original.",
+      "fFlashBroken": "El firmware de la cámara está escrito solo en parte. No inicies la cámara de forma normal. Flashéala de nuevo.",
+      "fUnknown": "Resultado desconocido",
+      "fUnknownBody": "La app perdió la cámara antes de que terminara la tarea. Vuelve a conectar la cámara: la app lee cómo terminó la tarea y lo muestra en la página Cámara.",
+      "fStopped": "Detenido",
+      "fStoppedBody": "La tarea se detuvo antes de que la cámara escribiera nada.",
+      "fInternal": "Algo ha ido mal en ZFlashKit",
+      "fInternalBody": "La app no pudo completar esto. Usa «Informar de un error» en la página Registro para que se pueda corregir.",
+      "rNoCamera": "La cámara no está conectada. No se le envió nada.",
+      "rBusy": "Otro programa está usando el puerto de la cámara. Ciérralo e inténtalo de nuevo. No se envió nada a la cámara.",
+      "rSilent": "La cámara no respondió. No se cambió nada.",
+      "rFile": "No se pudo leer el archivo en este ordenador.",
+      "rHelper": "A esta copia de ZFlashKit le falta la parte que se comunica con la cámara. Reinstala la app.",
+      "rTarget": "Este archivo está hecho para otra cámara u otra versión de firmware.",
+      "rFormat": "Este no es un archivo de plugin que este ZFlashCore pueda leer. Puede que esté hecho en un formato más antiguo.",
+      "rDamaged": "El archivo se dañó de camino a la cámara. Inténtalo de nuevo.",
+      "rPreimage": "El firmware de la cámara no está en el estado que espera este plugin. Puede que ya esté modificado o que sea otra versión.",
+      "rOccupied": "Ya hay un plugin instalado en la cámara. Reviértelo primero.",
+      "rNothing": "No hay ningún plugin en la cámara que revertir.",
+      "rSpace": "La cámara no tiene espacio para guardar el firmware original para este plugin.",
+      "rUnavailable": "Esta versión de ZFlashCore no puede hacer esto en esta cámara.",
+      "rCard": "La cámara no tiene ninguna tarjeta de memoria que pueda usar. Vuelve a poner la tarjeta con ZFlashCore e inténtalo de nuevo.",
+      "rCardFile": "La cámara no pudo leer el archivo de su tarjeta.",
+      "rImage": "La cámara no puede usar esta imagen de firmware. Tiene que ser una imagen desempaquetada para esta cámara.",
+      "rWorking": "La cámara está ocupada con otra tarea.",
+      "rLost": "La conexión se perdió antes de que la cámara empezara a escribir.",
+      "rVerify": "Lo que escribió la cámara no se leyó correctamente al releerlo.",
+      "rOther": "La cámara rechazó la tarea.",
+      "goRestore": "Ir a Revertir",
+      "goFlash": "Ir a Flashear",
+      "helperRow": "Enlace con la cámara",
+      "quitTitle": "Aún hay una tarea en curso",
+      "quitChecking": "Si sales ahora, la tarea se abandona. La cámara aún no ha escrito nada.",
+      "quitWriting": "La cámara está escribiendo su firmware y seguirá por sí sola. Si sales ahora, la app no estará para decirte cómo terminó. No apagues la cámara.",
+      "quitStay": "Seguir ejecutando",
+      "quitAnyway": "Salir de todos modos",
     },
     "fr": {
       "camera": "Appareil photo",
       "firmware": "Firmware",
-      "patch": "Écrire",
-      "revert": "Restaurer",
-      "patchLabel": "Patcher",
+      "patch": "Installer",
+      "revert": "Désinstaller",
+      "patchLabel": "Plugin",
       "flash": "Flasher",
       "advanced": "Avancé",
       "log": "Journal",
       "settings": "Réglages",
       "noCamera": "Aucun appareil",
       "connected": "{m} connecté",
-      "restarting": "Redémarrage de l'appareil…",
       "fwVer": "Firmware {v}",
       "cont": "Continuer",
       "back": "Retour",
       "tryAgain": "Réessayer",
       "ok": "OK",
-      "applied": "Appliqué",
+      "applied": "Installé",
       "none": "Aucun",
-      "on": "Activée",
-      "off": "Désactivée",
       "obHead": "Configurer l'appareil · Étape {n} sur 6",
       "s1Title": "Choisissez votre appareil",
       "s1Body": "Sélectionnez l'appareil photo à configurer. Les étapes et les fichiers de firmware qui suivent sont adaptés à ce modèle.",
-      "soonTip": "Pas encore disponible, nous avons besoin de votre aide",
+      "soonTip": "Bientôt disponible",
       "s2Title": "Connectez la carte {c} à cet ordinateur",
       "s2Body": "Branchez un lecteur de cartes sur cet ordinateur, puis insérez la carte {c} que vous utiliserez dans le {m}. L'app vérifie que l'appareil pourra la lire.",
       "s2TitleOut": "Retirez la carte du lecteur de cartes",
@@ -1699,53 +2758,33 @@ const catalog = createCatalog<Messages>({
       "usbFound": "Appareil connecté : {m}",
       "tip": "Astuce : la prochaine fois, vous pourrez passer cette configuration. Démarrez simplement l'appareil sous ZFlashCore avec la combinaison de boutons, puis connectez-le à cet ordinateur.",
       "goneTitle": "Appareil déconnecté",
-      "goneBody": "Rebranchez le câble USB et l'appareil réapparaîtra ici. Sinon, éteignez l'appareil et relancez la configuration.",
+      "goneBody": "Rebranchez le câble USB et l'appareil réapparaîtra ici. Un appareil qui a redémarré sur son propre firmware n'est plus présent en USB, ce qui est normal. Pour le reconnecter, démarrez-le en mode firmware ou relancez la configuration.",
       "setupAgain": "Relancer la configuration…",
       "overUsb": "Connecté en USB",
-      "restartLine": "Redémarrage en cours. Il se reconnectera tout seul.",
-      "battery": "Batterie",
-      "wp": "Protection en écriture du bootloader",
       "ovHint": "Choisissez une opération ci-dessous. Rien n'est écrit sur l'appareil tant que vous n'avez pas cliqué sur Démarrer.",
-      "patchDesc": "Applique un fichier de patch au firmware déjà présent sur l'appareil.",
-      "revertDesc": "Retire le patch appliqué et revient au firmware précédent.",
-      "flashDesc": "Écrit une image de firmware complète sur l'appareil.",
-      "fwImage": "Image du firmware",
-      "orBin": "Ou utilisez un fichier .bin de cet ordinateur",
+      "patchDesc": "Installe un plugin par-dessus le firmware déjà présent sur l'appareil.",
+      "revertDesc": "Retire le plugin installé et ramène l'appareil à son firmware d'origine.",
+      "flashDesc": "Écrit des images de firmware complètes sur l'appareil.",
       "chooseFile": "Choisir un fichier…",
       "beforeStart": "Avant de commencer",
       "ckUsb": "Appareil connecté en USB",
-      "ckHand": "Fichier choisi manuellement. Vérifiez qu'il est bien destiné au {m}.",
-      "ckBuilt": "L'image est conçue pour le {m}",
-      "ckBatt": "Le niveau de batterie est suffisant",
-      "ckWp": "Le bootloader est protégé en écriture",
-      "ckWpOff": "La protection en écriture du bootloader est désactivée",
-      "ack": "Je laisse l'appareil connecté et allumé",
-      "patchStart": "Démarrer l'écriture",
-      "revertStart": "Démarrer la restauration",
+      "ack": "La batterie est chargée, et je laisse l'appareil connecté et allumé",
+      "patchStart": "Démarrer l'installation",
+      "revertStart": "Démarrer la désinstallation",
       "flashStart": "Démarrer le flash",
-      "patchIng": "Écriture…",
-      "revertIng": "Restauration…",
+      "patchIng": "Installation…",
+      "revertIng": "Désinstallation…",
       "flashIng": "Flashage…",
       "progress": "Progression",
-      "stBatt": "Vérifier la batterie",
-      "stSum": "Vérifier la somme de contrôle de l'image",
-      "stUp": "Envoyer l'image vers l'appareil",
-      "stErase": "Effacer la zone cible",
-      "stVerify": "Vérifier l'écriture",
-      "patchVerb": "Appliquer le patch",
-      "revertVerb": "Restaurer la sauvegarde",
-      "flashVerb": "Écrire l'image",
-      "blSkip": "(zone du bootloader ignorée)",
-      "blIncl": "(zone du bootloader incluse)",
+      "stUp": "Envoyer le fichier sur la carte de l'appareil",
+      "stVerify": "Vérifier",
       "dontDisc": "Ne débranchez pas l'appareil et ne l'éteignez pas.",
-      "patchDone": "Patch appliqué",
-      "revertDone": "Patch retiré",
+      "patchDone": "Plugin installé",
+      "revertDone": "Plugin désinstallé",
       "flashDone": "Firmware écrit",
-      "patchDoneBody": "Retirez la batterie et remettez-la en place, puis appuyez sur le bouton d'alimentation pour redémarrer l'appareil avec le firmware patché.",
-      "revertDoneBody": "L'appareil est revenu à son firmware précédent.",
+      "patchDoneBody": "Retirez la batterie et remettez-la en place, puis appuyez sur le bouton d'alimentation pour redémarrer l'appareil avec le plugin installé.",
+      "revertDoneBody": "L'appareil est revenu à son firmware d'origine. Redémarrez-le pour l'utiliser normalement.",
       "flashDoneBody": "Redémarrez l'appareil pour lancer le nouveau firmware.",
-      "lostTitle": "Connexion perdue",
-      "lostBody": "L'appareil a été déconnecté pendant l'écriture du firmware. Reconnectez-le, puis relancez l'opération « {op} ».",
       "logNote": "Tout ce que ZFlashKit et ZFlashCore ont fait pendant cette session, du plus ancien au plus récent.",
       "general": "Général",
       "appearance": "Apparence",
@@ -1755,52 +2794,190 @@ const catalog = createCatalog<Messages>({
       "dark": "Sombre",
       "language": "Langue",
       "langDesc": "« Auto » suit la langue de cet ordinateur.",
+      "checkUpdates": "Rechercher les mises à jour au démarrage",
+      "checkUpdatesDesc": "ZFlashKit recherche une version plus récente à chaque démarrage.",
       "version": "Version",
-      "wpDesc": "Bloque toute écriture dans la zone du bootloader.",
-      "noteStored": "Ce réglage est enregistré dans l'appareil.",
-      "noteLocked": "Verrouillé pendant l'exécution d'une tâche.",
-      "noteConnect": "Connectez un appareil pour modifier ce réglage.",
-      "mTitle": "Désactiver la protection en écriture du bootloader ?",
-      "mBody": "Les écritures dans la zone du bootloader ne seront plus bloquées. Une mauvaise écriture à cet endroit peut briquer l'appareil, sans récupération logicielle possible.",
-      "keepOn": "Laisser activée",
-      "turnOff": "Désactiver",
       "s2Card": "Utilisez une carte vide ou sauvegardée pour éviter le faible risque de perte de données.",
       "rzDl": "Téléchargement de ZFlashCore…",
-      "rzFail": "Échec du téléchargement de ZFlashCore. Choisissez plutôt votre propre copie.",
+      "rzFail": "Échec du téléchargement de ZFlashCore. Réessayez ou choisissez votre propre copie.",
+      "rzOffline": "Impossible de joindre le serveur ZFlashKit. Vérifiez la connexion Internet et réessayez, ou choisissez votre propre copie de ZFlashCore.",
+      "rzNone": "Le serveur n'a pas encore de ZFlashCore pour cet appareil. Choisissez plutôt votre propre copie.",
+      "rzApp": "Le ZFlashCore de cet appareil nécessite une version plus récente de ZFlashKit. Mettez ZFlashKit à jour ou choisissez votre propre copie.",
+      "rzDamaged": "Le fichier téléchargé n'était pas celui que le serveur répertorie ; il n'a donc pas été utilisé. Réessayez ou choisissez votre propre copie.",
+      "rzList": "La liste des versions de ZFlashCore du serveur n'a pas pu être vérifiée ; rien n'a donc été téléchargé. Réessayez plus tard ou choisissez votre propre copie.",
       "copy": "Copier",
       "copied": "Copié",
       "reportBug": "Signaler un bug",
       "license": "Licence",
       "disclaimer": "Avertissement",
       "update": "Nouvelle version {v} disponible",
+      "updTitle": "ZFlashKit {v} est disponible",
+      "updInstall": "Installer et redémarrer",
+      "updLater": "Plus tard",
+      "updPage": "Ouvrir la page de téléchargement",
+      "updProgress": "Téléchargement de la mise à jour… {p} %",
+      "updFailed": "La mise à jour n'a pas pu être installée. Réessayez plus tard.",
+      "updReady": "La mise à jour est téléchargée. ZFlashKit l'installe au redémarrage.",
+      "updRestart": "Redémarrer maintenant",
+      "updBusy": "Terminez d'abord l'opération en cours sur l'appareil",
       "disclaimerBody": "ZFlashKit est un projet indépendant. Il n'est ni affilié à Nikon, ni approuvé ou pris en charge par Nikon. Il est fourni uniquement à des fins expérimentales et éducatives. Vous assumez l'entière responsabilité de tout dommage causé à votre appareil par l'utilisation de l'app ZFlashKit ou de ZFlashCore.",
+      "riskBody": "L'écriture d'un firmware peut endommager définitivement un appareil et annuler sa garantie. Le logiciel est fourni tel quel, sans aucune garantie.",
+      "agreeLine": "J'accepte de sacrifier mon appareil et j'assume l'entière responsabilité de tout dommage qu'il pourrait subir.",
+      "agree": "Accepter",
+      "exit": "Quitter",
+      "found": "Appareil détecté…",
+      "foundBusy": "Port de l'appareil occupé",
+      "foundSilent": "L'appareil ne répond pas",
+      "usbReading": "Appareil détecté. Lecture en cours…",
+      "usbBusy": "L'appareil est branché en USB, mais un autre programme utilise son port. Fermez ce programme et l'app se connectera toute seule.",
+      "usbSilent": "L'appareil est branché en USB mais ne répond pas. Vérifiez que son voyant clignote, ou éteignez-le et démarrez-le à nouveau en mode firmware.",
+      "usbHelper": "Un appareil est branché en USB, mais il manque à cette copie de ZFlashKit le composant qui communique avec lui. Réinstallez l'app.",
+      "usbHintMac": "Si macOS demande s'il faut autoriser l'accessoire à se connecter, choisissez Autoriser.",
+      "usbHintWin": "La première fois, Windows a besoin de quelques secondes pour configurer la connexion.",
+      "core": "ZFlashCore",
+      "coreDev": "version de développement",
+      "cardRow": "Carte mémoire dans l'appareil",
+      "cardReady": "Prête",
+      "cardMissing": "Introuvable",
+      "interrupted": "Interrompu",
+      "unavailable": "Indisponible",
+      "unknown": "Inconnu",
+      "refresh": "Actualiser",
+      "bnIntTitle": "Une tâche de plugin a été interrompue",
+      "bnIntBody": "Le firmware de l'appareil n'est écrit qu'en partie. Ne démarrez pas l'appareil normalement tant qu'il n'a pas été récupéré.",
+      "bnBusyTitle": "L'appareil travaille",
+      "bnBusyBody": "Il exécute une tâche que cette app n'a pas lancée. L'app la suit et affiche le résultat ici.",
+      "bnUnTitle": "Stockage des plugins indisponible",
+      "bnUnBody": "L'appareil ne peut pas lire le stockage où il conserve le firmware d'origine, si bien que les plugins ne peuvent être ni installés ni désinstallés. Flashez des images de firmware complètes pour le récupérer.",
+      "bnPolicy": "Cette version de ZFlashCore n'écrit pas sur cet appareil ou cette version du firmware.",
+      "bnCoreOldTitle": "ZFlashCore sur la carte mémoire n'est plus à jour",
+      "bnCoreOldBody": "L'appareil exécute ZFlashCore {have}. Cette version de ZFlashKit fonctionne avec ZFlashCore {want}. Relancez la configuration pour placer le ZFlashCore correspondant sur la carte mémoire.",
+      "bnCoreNewTitle": "ZFlashKit n'est plus à jour",
+      "bnCoreNewBody": "L'appareil exécute ZFlashCore {have}. Cette version de ZFlashKit fonctionne avec ZFlashCore {want}. Installez la dernière version de ZFlashKit.",
+      "recoverNow": "Récupérer…",
+      "offPatched": "Désinstallez d'abord le plugin installé",
+      "offNoPatch": "Il n'y a aucun plugin à désinstaller",
+      "offBusy": "L'appareil exécute une tâche",
+      "offUnavailable": "Le stockage des plugins de l'appareil est indisponible",
+      "offPolicy": "Cette version de ZFlashCore n'écrit pas sur cet appareil",
+      "offCore": "Le ZFlashCore de l'appareil ne correspond pas à cette version de ZFlashKit",
+      "offNoFlash": "Cette version de ZFlashCore n'écrit pas d'images de firmware",
+      "patchFile": "Fichier de plugin",
+      "onCard": "Sur la carte de l'appareil",
+      "listing": "Lecture de la carte de l'appareil…",
+      "orPatch": "Ou utilisez un fichier .zplugin de cet ordinateur",
+      "pluginsRow": "Obtenir des plugins sur la page des versions",
+      "pluginsOpen": "Ouvrir la page",
+      "ckCard": "La carte mémoire dans l'appareil est prête",
+      "ckCardNo": "Aucune carte mémoire détectée dans l'appareil. Le fichier est d'abord envoyé sur la carte.",
+      "ckFits": "Le plugin est conçu pour le {m}, firmware {v}",
+      "ckFitsNo": "Ce plugin est conçu pour le {m}, firmware {v}. L'appareil le refusera.",
+      "ckFitsUnknown": "Le plugin est conçu pour le {m}, firmware {v}. L'appareil le vérifie avant d'écrire.",
+      "ckInvalid": "Ce n'est pas un fichier de plugin que ZFlashCore peut lire.",
+      "ckDamaged": "Ce fichier de plugin est endommagé : son contenu ne correspond pas à sa propre somme de contrôle. Procurez-vous-en une nouvelle copie.",
+      "ckOnCard": "L'appareil vérifie ce fichier avant d'écrire",
+      "ckNoPatch": "Aucun plugin n'est encore installé",
+      "ckNand": "Ce plugin modifie le firmware NAND, que cette version de ZFlashCore n'écrit pas. L'appareil le refusera.",
+      "recover": "Récupérer",
+      "recoverDesc": "Une installation ou une désinstallation a été interrompue. « Récupérer » ramène l'appareil à son firmware d'origine à partir de la copie qu'il a conservée.",
+      "recoverStart": "Démarrer la récupération",
+      "recoverIng": "Récupération…",
+      "installed": "Plugin sur l'appareil",
+      "rowSize": "Taille",
+      "rowWritten": "Écrit avant l'arrêt",
+      "unitsN": "{n} blocs de mémoire flash",
+      "unitsOf": "{d} blocs sur {n}",
+      "ckRevertable": "L'appareil a conservé le firmware d'origine",
+      "ckNotRevertable": "Cette version de ZFlashCore ne peut pas désinstaller ce plugin.",
+      "degradedNote": "L'un des deux enregistrements de ce plugin dans l'appareil est endommagé. La désinstallation fonctionne encore. Faites-la sans tarder.",
+      "flashImages": "Images de firmware",
+      "imgMain": "Firmware principal (EG)",
+      "imgNand": "Firmware NAND (LI)",
+      "imgNone": "Aucun fichier choisi",
+      "imgNandOff": "Cette version de ZFlashCore n'écrit pas le firmware NAND.",
+      "flashNote": "Choisissez les fichiers EG et LI séparés d'un firmware décompacté. Le fichier de firmware publié par Nikon est compacté et chiffré, et ne peut pas être écrit tel quel.",
+      "flashBoot": "Le bootloader n'est jamais écrit.",
+      "flashOnly": "Firmware décompacté uniquement.",
+      "ckNoPatchFlash": "Aucun plugin n'est installé",
+      "ckImages": "L'appareil vérifie les images avant d'écrire",
+      "flashTime": "Le flashage des deux images prend environ cinq minutes.",
+      "stCheck": "Vérifier par rapport au firmware de l'appareil",
+      "stPrepare": "Préparer",
+      "stBackup": "Sauvegarder l'original",
+      "stWritePatch": "Écrire le plugin",
+      "stRestore": "Restaurer l'original",
+      "stWriteImages": "Écrire les images",
+      "stCleanup": "Nettoyer",
+      "bytesOf": "{d} sur {n}",
+      "legMain": "Firmware principal",
+      "legNand": "Firmware NAND",
+      "stop": "Arrêter",
+      "stopping": "Arrêt…",
+      "lostNow": "Connexion perdue. L'appareil continue de travailler tout seul. Rebranchez le câble et l'app reprendra le suivi.",
+      "stopWaiting": "Ne plus attendre",
+      "fNotStarted": "Impossible de démarrer",
+      "fRefused": "Rien n'a été modifié",
+      "fInterrupted": "La tâche ne s'est pas terminée",
+      "fInterruptedBody": "Le firmware de l'appareil n'est écrit qu'en partie. Ne démarrez pas l'appareil normalement. « Récupérer » le ramène au firmware d'origine.",
+      "fFlashBroken": "Le firmware de l'appareil n'est écrit qu'en partie. Ne démarrez pas l'appareil normalement. Flashez-le à nouveau.",
+      "fUnknown": "Résultat inconnu",
+      "fUnknownBody": "L'app a perdu l'appareil avant la fin de la tâche. Reconnectez l'appareil : l'app lit comment la tâche s'est terminée et l'affiche sur la page Appareil photo.",
+      "fStopped": "Arrêté",
+      "fStoppedBody": "La tâche a été arrêtée avant que l'appareil n'écrive quoi que ce soit.",
+      "fInternal": "Un problème est survenu dans ZFlashKit",
+      "fInternalBody": "L'app n'a pas pu terminer cette opération. Utilisez « Signaler un bug » sur la page Journal pour que le problème puisse être corrigé.",
+      "rNoCamera": "L'appareil n'est pas connecté. Rien ne lui a été envoyé.",
+      "rBusy": "Un autre programme utilise le port de l'appareil. Fermez-le et réessayez. Rien n'a été envoyé à l'appareil.",
+      "rSilent": "L'appareil n'a pas répondu. Rien n'a été modifié.",
+      "rFile": "Le fichier n'a pas pu être lu sur cet ordinateur.",
+      "rHelper": "Il manque à cette copie de ZFlashKit le composant qui communique avec l'appareil. Réinstallez l'app.",
+      "rTarget": "Ce fichier est conçu pour un autre appareil ou une autre version du firmware.",
+      "rFormat": "Ce n'est pas un fichier de plugin que ce ZFlashCore peut lire. Il a peut-être été créé dans un ancien format.",
+      "rDamaged": "Le fichier a été endommagé pendant son envoi vers l'appareil. Réessayez.",
+      "rPreimage": "Le firmware de l'appareil n'est pas dans l'état attendu par ce plugin. Il est peut-être déjà modifié, ou il s'agit d'une autre version.",
+      "rOccupied": "Un plugin est déjà installé sur l'appareil. Désinstallez-le d'abord.",
+      "rNothing": "Il n'y a aucun plugin à désinstaller sur l'appareil.",
+      "rSpace": "L'appareil n'a pas assez de place pour conserver le firmware d'origine pour ce plugin.",
+      "rUnavailable": "Cette version de ZFlashCore ne peut pas faire cela sur cet appareil.",
+      "rCard": "L'appareil n'a aucune carte mémoire qu'il puisse utiliser. Remettez la carte contenant ZFlashCore et réessayez.",
+      "rCardFile": "L'appareil n'a pas pu lire le fichier sur sa carte.",
+      "rImage": "L'appareil ne peut pas utiliser cette image de firmware. Il faut une image décompactée pour cet appareil.",
+      "rWorking": "L'appareil est occupé par une autre tâche.",
+      "rLost": "La connexion a été perdue avant que l'appareil ne commence à écrire.",
+      "rVerify": "Ce que l'appareil a écrit n'a pas été relu correctement.",
+      "rOther": "L'appareil a refusé la tâche.",
+      "goRestore": "Aller à « Désinstaller »",
+      "goFlash": "Aller à « Flasher »",
+      "helperRow": "Liaison avec l'appareil",
+      "quitTitle": "Une tâche est encore en cours",
+      "quitChecking": "Si vous quittez maintenant, la tâche est abandonnée. L'appareil n'a encore rien écrit.",
+      "quitWriting": "L'appareil écrit son firmware et continuera tout seul. Si vous quittez maintenant, l'app ne sera plus là pour vous dire comment cela s'est terminé. N'éteignez pas l'appareil.",
+      "quitStay": "Laisser tourner",
+      "quitAnyway": "Quitter quand même",
     },
     "hi": {
       "camera": "कैमरा",
       "firmware": "फ़र्मवेयर",
-      "patch": "राइट",
-      "revert": "रीस्टोर",
-      "patchLabel": "पैच",
+      "patch": "इंस्टॉल",
+      "revert": "रिवर्ट",
+      "patchLabel": "प्लगइन",
       "flash": "फ़्लैश",
       "advanced": "उन्नत",
       "log": "लॉग",
       "settings": "सेटिंग्स",
       "noCamera": "कोई कैमरा नहीं",
       "connected": "{m} कनेक्ट है",
-      "restarting": "कैमरा रीस्टार्ट हो रहा है…",
       "fwVer": "फ़र्मवेयर {v}",
       "cont": "जारी रखें",
       "back": "वापस जाएँ",
       "tryAgain": "फिर से कोशिश करें",
       "ok": "ठीक है",
-      "applied": "लागू",
+      "applied": "इंस्टॉल है",
       "none": "कोई नहीं",
-      "on": "चालू",
-      "off": "बंद",
       "obHead": "कैमरा सेटअप · चरण {n} / 6",
       "s1Title": "अपना कैमरा चुनें",
       "s1Body": "वह कैमरा चुनें जिसे आप सेट अप करना चाहते हैं। आगे के चरण और फ़र्मवेयर फ़ाइलें इसी मॉडल के अनुसार होंगी।",
-      "soonTip": "अभी उपलब्ध नहीं है, आपकी मदद चाहिए",
+      "soonTip": "जल्द आ रहा है",
       "s2Title": "{c} कार्ड को इस कंप्यूटर से जोड़ें",
       "s2Body": "इस कंप्यूटर में कार्ड रीडर लगाएँ, फिर वह {c} कार्ड डालें जिसे आप {m} में इस्तेमाल करेंगे। ऐप जाँचता है कि कैमरा उसे पढ़ पाएगा या नहीं।",
       "s2TitleOut": "कार्ड को कार्ड रीडर से निकालें",
@@ -1875,53 +3052,33 @@ const catalog = createCatalog<Messages>({
       "usbFound": "कैमरा कनेक्ट है: {m}",
       "tip": "सुझाव: अगली बार आप यह सेटअप छोड़ सकते हैं। बस बटन संयोजन से कैमरे को ZFlashCore में शुरू करें और इस कंप्यूटर से जोड़ दें।",
       "goneTitle": "कैमरा डिस्कनेक्ट हो गया",
-      "goneBody": "USB केबल दोबारा लगाएँ, कैमरा यहाँ फिर दिखने लगेगा। अगर न दिखे, तो कैमरा बंद करें और सेटअप दोबारा चलाएँ।",
+      "goneBody": "USB केबल दोबारा लगाएँ, कैमरा यहाँ फिर दिखने लगेगा। जो कैमरा अपने फ़र्मवेयर में रीस्टार्ट हो चुका है, वह अब USB पर नहीं दिखता, और ऐसा होना सामान्य है। दोबारा कनेक्ट करने के लिए उसे फ़र्मवेयर मोड में शुरू करें, या सेटअप दोबारा चलाएँ।",
       "setupAgain": "सेटअप दोबारा चलाएँ…",
       "overUsb": "USB से कनेक्ट है",
-      "restartLine": "रीस्टार्ट हो रहा है। यह अपने आप दोबारा कनेक्ट हो जाएगा।",
-      "battery": "बैटरी",
-      "wp": "बूटलोडर राइट प्रोटेक्शन",
       "ovHint": "नीचे से कोई ऑपरेशन चुनें। जब तक आप “शुरू करें” पर क्लिक नहीं करते, कैमरे में कुछ नहीं लिखा जाता।",
-      "patchDesc": "कैमरे में पहले से मौजूद फ़र्मवेयर पर पैच फ़ाइल लागू करता है।",
-      "revertDesc": "लागू किया गया पैच हटाकर पिछले फ़र्मवेयर पर लौटता है।",
+      "patchDesc": "कैमरे में पहले से मौजूद फ़र्मवेयर पर प्लगइन इंस्टॉल करता है।",
+      "revertDesc": "इंस्टॉल किया गया प्लगइन हटाकर कैमरे को उसके मूल फ़र्मवेयर पर लौटाता है।",
       "flashDesc": "कैमरे में पूरी फ़र्मवेयर इमेज लिखता है।",
-      "fwImage": "फ़र्मवेयर इमेज",
-      "orBin": "या इस कंप्यूटर की कोई .bin फ़ाइल इस्तेमाल करें",
       "chooseFile": "फ़ाइल चुनें…",
       "beforeStart": "शुरू करने से पहले",
       "ckUsb": "कैमरा USB से कनेक्ट है",
-      "ckHand": "फ़ाइल हाथ से चुनी गई है। पक्का करें कि यह {m} के लिए ही है।",
-      "ckBuilt": "इमेज {m} के लिए बनी है",
-      "ckBatt": "बैटरी का स्तर पर्याप्त है",
-      "ckWp": "बूटलोडर राइट-प्रोटेक्टेड है",
-      "ckWpOff": "बूटलोडर राइट प्रोटेक्शन बंद है",
-      "ack": "कैमरा कनेक्ट और चालू रखा जाएगा",
-      "patchStart": "राइट शुरू करें",
-      "revertStart": "रीस्टोर शुरू करें",
+      "ack": "बैटरी चार्ज है, और कैमरा कनेक्ट और चालू रखा जाएगा",
+      "patchStart": "इंस्टॉल शुरू करें",
+      "revertStart": "रिवर्ट शुरू करें",
       "flashStart": "फ़्लैश शुरू करें",
-      "patchIng": "राइट हो रहा है…",
-      "revertIng": "रीस्टोर हो रहा है…",
+      "patchIng": "इंस्टॉल हो रहा है…",
+      "revertIng": "रिवर्ट हो रहा है…",
       "flashIng": "फ़्लैश हो रहा है…",
       "progress": "प्रगति",
-      "stBatt": "बैटरी जाँचें",
-      "stSum": "इमेज का चेकसम सत्यापित करें",
-      "stUp": "इमेज कैमरे में अपलोड करें",
-      "stErase": "लक्ष्य क्षेत्र मिटाएँ",
-      "stVerify": "लिखे गए डेटा को सत्यापित करें",
-      "patchVerb": "पैच लागू करें",
-      "revertVerb": "बैकअप बहाल करें",
-      "flashVerb": "इमेज लिखें",
-      "blSkip": "(बूटलोडर क्षेत्र छोड़ा गया)",
-      "blIncl": "(बूटलोडर क्षेत्र सहित)",
+      "stUp": "फ़ाइल कैमरे के कार्ड पर भेजें",
+      "stVerify": "सत्यापित करें",
       "dontDisc": "कैमरे को डिस्कनेक्ट या बंद न करें।",
-      "patchDone": "पैच लागू हो गया",
-      "revertDone": "पैच रिवर्ट हो गया",
+      "patchDone": "प्लगइन इंस्टॉल हो गया",
+      "revertDone": "प्लगइन रिवर्ट हो गया",
       "flashDone": "फ़र्मवेयर लिख दिया गया",
-      "patchDoneBody": "बैटरी निकालकर वापस लगाएँ, फिर पावर बटन दबाकर कैमरे को पैच किए गए फ़र्मवेयर के साथ रीस्टार्ट करें।",
-      "revertDoneBody": "कैमरा अपने पिछले फ़र्मवेयर पर लौट आया है।",
+      "patchDoneBody": "बैटरी निकालकर वापस लगाएँ, फिर पावर बटन दबाकर कैमरे को इंस्टॉल किए गए प्लगइन के साथ रीस्टार्ट करें।",
+      "revertDoneBody": "कैमरा अपने मूल फ़र्मवेयर पर लौट आया है। इसे सामान्य रूप से इस्तेमाल करने के लिए रीस्टार्ट करें।",
       "flashDoneBody": "नया फ़र्मवेयर शुरू करने के लिए कैमरा रीस्टार्ट करें।",
-      "lostTitle": "कनेक्शन टूट गया",
-      "lostBody": "फ़र्मवेयर लिखे जाने के दौरान कैमरा डिस्कनेक्ट हो गया। कैमरा दोबारा जोड़ें, फिर “{op}” फिर से चलाएँ।",
       "logNote": "इस सत्र में ZFlashKit और ZFlashCore ने जो कुछ किया, सबसे नया सबसे नीचे।",
       "general": "सामान्य",
       "appearance": "रंग-रूप",
@@ -1931,52 +3088,190 @@ const catalog = createCatalog<Messages>({
       "dark": "डार्क",
       "language": "भाषा",
       "langDesc": "“ऑटो” इस कंप्यूटर की भाषा के अनुसार चलता है।",
+      "checkUpdates": "शुरू होने पर अपडेट जाँचें",
+      "checkUpdatesDesc": "ZFlashKit हर बार शुरू होने पर नया वर्शन खोजता है।",
       "version": "वर्शन",
-      "wpDesc": "बूटलोडर क्षेत्र में हर तरह का लिखना रोकता है।",
-      "noteStored": "यह सेटिंग कैमरे में सहेजी जाती है।",
-      "noteLocked": "काम चलने के दौरान लॉक रहता है।",
-      "noteConnect": "इसे बदलने के लिए कैमरा कनेक्ट करें।",
-      "mTitle": "बूटलोडर राइट प्रोटेक्शन बंद करें?",
-      "mBody": "बूटलोडर क्षेत्र में लिखना अब रोका नहीं जाएगा। वहाँ गलत लिखे जाने से कैमरा ब्रिक हो सकता है, और इसे सॉफ़्टवेयर से ठीक नहीं किया जा सकता।",
-      "keepOn": "चालू रखें",
-      "turnOff": "बंद करें",
       "s2Card": "डेटा खोने के छोटे-से जोखिम से बचने के लिए खाली या बैकअप किया हुआ कार्ड इस्तेमाल करें।",
       "rzDl": "ZFlashCore डाउनलोड हो रहा है…",
-      "rzFail": "ZFlashCore डाउनलोड नहीं हो सका। इसकी अपनी कॉपी चुनें।",
+      "rzFail": "ZFlashCore डाउनलोड नहीं हो सका। फिर से कोशिश करें, या इसकी अपनी कॉपी चुनें।",
+      "rzOffline": "ZFlashKit सर्वर से संपर्क नहीं हो सका। इंटरनेट कनेक्शन जाँचकर फिर से कोशिश करें, या ZFlashCore की अपनी कॉपी चुनें।",
+      "rzNone": "सर्वर पर इस कैमरे के लिए अभी कोई ZFlashCore नहीं है। इसकी अपनी कॉपी चुनें।",
+      "rzApp": "इस कैमरे के ZFlashCore के लिए ZFlashKit का नया वर्शन चाहिए। ZFlashKit अपडेट करें, या इसकी अपनी कॉपी चुनें।",
+      "rzDamaged": "डाउनलोड हुई फ़ाइल वह नहीं थी जो सर्वर की सूची में है, इसलिए उसे इस्तेमाल नहीं किया गया। फिर से कोशिश करें, या इसकी अपनी कॉपी चुनें।",
+      "rzList": "सर्वर की ZFlashCore बिल्ड सूची की पुष्टि नहीं हो सकी, इसलिए कुछ भी डाउनलोड नहीं किया गया। बाद में फिर से कोशिश करें, या इसकी अपनी कॉपी चुनें।",
       "copy": "कॉपी करें",
       "copied": "कॉपी हो गया",
       "reportBug": "बग रिपोर्ट करें",
       "license": "लाइसेंस",
       "disclaimer": "अस्वीकरण",
       "update": "नया वर्शन {v} उपलब्ध है",
+      "updTitle": "ZFlashKit {v} उपलब्ध है",
+      "updInstall": "इंस्टॉल करके रीस्टार्ट करें",
+      "updLater": "बाद में",
+      "updPage": "डाउनलोड पेज खोलें",
+      "updProgress": "अपडेट डाउनलोड हो रहा है… {p}%",
+      "updFailed": "अपडेट इंस्टॉल नहीं हो सका। बाद में फिर से कोशिश करें।",
+      "updReady": "अपडेट डाउनलोड हो गया है। ZFlashKit रीस्टार्ट होने पर इसे इंस्टॉल करता है।",
+      "updRestart": "अभी रीस्टार्ट करें",
+      "updBusy": "पहले कैमरे पर चल रहा काम पूरा करें",
       "disclaimerBody": "ZFlashKit एक स्वतंत्र प्रोजेक्ट है। इसका Nikon से कोई संबंध नहीं है, और न ही इसे Nikon का समर्थन या अनुमोदन प्राप्त है। यह केवल प्रयोग और शिक्षा के उद्देश्य से उपलब्ध कराया गया है। ZFlashKit ऐप या ZFlashCore के इस्तेमाल से आपके कैमरे को होने वाले किसी भी नुकसान की पूरी ज़िम्मेदारी आपकी होगी।",
+      "riskBody": "फ़र्मवेयर लिखने से कैमरा हमेशा के लिए खराब हो सकता है और उसकी वारंटी खत्म हो सकती है। यह सॉफ़्टवेयर जैसा है वैसा ही, बिना किसी वारंटी के दिया जाता है।",
+      "agreeLine": "मैं अपने कैमरे की कुर्बानी देने को तैयार हूँ, और कैमरे को होने वाले किसी भी नुकसान की पूरी ज़िम्मेदारी मेरी है।",
+      "agree": "सहमत हूँ",
+      "exit": "बंद करें",
+      "found": "कैमरा मिल गया…",
+      "foundBusy": "कैमरे का पोर्ट इस्तेमाल में है",
+      "foundSilent": "कैमरा जवाब नहीं दे रहा",
+      "usbReading": "कैमरा मिल गया। इसे पढ़ा जा रहा है…",
+      "usbBusy": "कैमरा USB पर है, लेकिन कोई दूसरा प्रोग्राम उसका पोर्ट इस्तेमाल कर रहा है। उस प्रोग्राम को बंद करें, ऐप अपने आप कनेक्ट हो जाएगा।",
+      "usbSilent": "कैमरा USB पर है, लेकिन जवाब नहीं दे रहा। जाँचें कि उसका लैंप झपक रहा है, या उसे बंद करके फिर से फ़र्मवेयर मोड में शुरू करें।",
+      "usbHelper": "एक कैमरा USB पर है, लेकिन ZFlashKit की इस कॉपी में वह हिस्सा नहीं है जो कैमरे से बात करता है। ऐप दोबारा इंस्टॉल करें।",
+      "usbHintMac": "अगर macOS पूछे कि एक्सेसरी को कनेक्ट होने की अनुमति देनी है या नहीं, तो “अनुमति दें” चुनें।",
+      "usbHintWin": "पहली बार Windows को कनेक्शन सेट अप करने में कुछ सेकंड लगते हैं।",
+      "core": "ZFlashCore",
+      "coreDev": "डेवलपमेंट बिल्ड",
+      "cardRow": "कैमरे में मेमोरी कार्ड",
+      "cardReady": "तैयार",
+      "cardMissing": "नहीं मिला",
+      "interrupted": "बीच में रुका",
+      "unavailable": "उपलब्ध नहीं",
+      "unknown": "अज्ञात",
+      "refresh": "रीफ़्रेश करें",
+      "bnIntTitle": "प्लगइन का एक काम बीच में रुक गया",
+      "bnIntBody": "कैमरे का फ़र्मवेयर अधूरा लिखा गया है। जब तक कैमरा रिकवर न हो जाए, उसे सामान्य तरीके से शुरू न करें।",
+      "bnBusyTitle": "कैमरा काम में लगा है",
+      "bnBusyBody": "यह एक ऐसा काम चला रहा है जिसे इस ऐप ने शुरू नहीं किया। ऐप उस पर नज़र रखता है और नतीजा यहाँ दिखाता है।",
+      "bnUnTitle": "प्लगइन स्टोरेज उपलब्ध नहीं",
+      "bnUnBody": "कैमरा उस स्टोरेज को नहीं पढ़ पा रहा जहाँ वह मूल फ़र्मवेयर रखता है, इसलिए प्लगइन न इंस्टॉल किए जा सकते हैं, न रिवर्ट। रिकवर करने के लिए पूरी फ़र्मवेयर इमेज फ़्लैश करें।",
+      "bnPolicy": "यह ZFlashCore बिल्ड इस कैमरे या इस फ़र्मवेयर वर्शन पर नहीं लिखता।",
+      "bnCoreOldTitle": "मेमोरी कार्ड का ZFlashCore पुराना है",
+      "bnCoreOldBody": "कैमरा ZFlashCore {have} चला रहा है। ZFlashKit का यह वर्शन ZFlashCore {want} के साथ काम करता है। मेल खाने वाला ZFlashCore मेमोरी कार्ड पर रखने के लिए सेटअप दोबारा चलाएँ।",
+      "bnCoreNewTitle": "ZFlashKit पुराना है",
+      "bnCoreNewBody": "कैमरा ZFlashCore {have} चला रहा है। ZFlashKit का यह वर्शन ZFlashCore {want} के साथ काम करता है। ZFlashKit का सबसे नया वर्शन इंस्टॉल करें।",
+      "recoverNow": "रिकवर करें…",
+      "offPatched": "पहले इंस्टॉल किए गए प्लगइन को रिवर्ट करें",
+      "offNoPatch": "रिवर्ट करने के लिए कोई प्लगइन नहीं है",
+      "offBusy": "कैमरा एक काम चला रहा है",
+      "offUnavailable": "कैमरे का प्लगइन स्टोरेज उपलब्ध नहीं है",
+      "offPolicy": "यह ZFlashCore बिल्ड इस कैमरे पर नहीं लिखता",
+      "offCore": "कैमरे का ZFlashCore, ZFlashKit के इस वर्शन से मेल नहीं खाता",
+      "offNoFlash": "यह ZFlashCore बिल्ड फ़र्मवेयर इमेज नहीं लिखता",
+      "patchFile": "प्लगइन फ़ाइल",
+      "onCard": "कैमरे के कार्ड पर",
+      "listing": "कैमरे का कार्ड पढ़ा जा रहा है…",
+      "orPatch": "या इस कंप्यूटर की कोई .zplugin फ़ाइल इस्तेमाल करें",
+      "pluginsRow": "रिलीज़ पेज से प्लगइन पाएँ",
+      "pluginsOpen": "पेज खोलें",
+      "ckCard": "कैमरे में मेमोरी कार्ड तैयार है",
+      "ckCardNo": "कैमरे में कोई मेमोरी कार्ड नहीं मिला। फ़ाइल पहले कार्ड पर भेजी जाती है।",
+      "ckFits": "प्लगइन {m}, फ़र्मवेयर {v} के लिए बना है",
+      "ckFitsNo": "यह प्लगइन {m}, फ़र्मवेयर {v} के लिए बना है। कैमरा इसे अस्वीकार कर देगा।",
+      "ckFitsUnknown": "प्लगइन {m}, फ़र्मवेयर {v} के लिए बना है। लिखने से पहले कैमरा इसे जाँचता है।",
+      "ckInvalid": "यह ऐसी प्लगइन फ़ाइल नहीं है जिसे ZFlashCore पढ़ सके।",
+      "ckDamaged": "यह प्लगइन फ़ाइल खराब है: इसकी सामग्री इसके अपने चेकसम से मेल नहीं खाती। इसकी नई कॉपी लें।",
+      "ckOnCard": "लिखने से पहले कैमरा इस फ़ाइल को जाँचता है",
+      "ckNoPatch": "अभी तक कोई प्लगइन इंस्टॉल नहीं है",
+      "ckNand": "यह प्लगइन NAND फ़र्मवेयर को बदलता है, जिसे यह ZFlashCore बिल्ड नहीं लिखता। कैमरा इसे अस्वीकार कर देगा।",
+      "recover": "रिकवर",
+      "recoverDesc": "कोई इंस्टॉल या रिवर्ट बीच में रुक गया था। “रिकवर” कैमरे को उसकी रखी हुई कॉपी से मूल फ़र्मवेयर पर लौटाता है।",
+      "recoverStart": "रिकवरी शुरू करें",
+      "recoverIng": "रिकवर हो रहा है…",
+      "installed": "कैमरे पर प्लगइन",
+      "rowSize": "साइज़",
+      "rowWritten": "रुकने से पहले लिखा गया",
+      "unitsN": "फ़्लैश मेमोरी की {n} यूनिट",
+      "unitsOf": "{n} में से {d} यूनिट",
+      "ckRevertable": "कैमरे ने मूल फ़र्मवेयर रख लिया है",
+      "ckNotRevertable": "यह ZFlashCore बिल्ड इस प्लगइन को रिवर्ट नहीं कर सकता।",
+      "degradedNote": "इस प्लगइन के कैमरे में मौजूद दो रिकॉर्ड में से एक खराब हो गया है। रिवर्ट अब भी काम करता है। इसे जल्द कर लें।",
+      "flashImages": "फ़र्मवेयर इमेज",
+      "imgMain": "मुख्य फ़र्मवेयर (EG)",
+      "imgNand": "NAND फ़र्मवेयर (LI)",
+      "imgNone": "कोई फ़ाइल नहीं चुनी गई",
+      "imgNandOff": "यह ZFlashCore बिल्ड NAND फ़र्मवेयर नहीं लिखता।",
+      "flashNote": "अनपैक किए गए फ़र्मवेयर की अलग-अलग EG और LI फ़ाइलें चुनें। Nikon जो फ़र्मवेयर फ़ाइल जारी करता है वह पैक और एन्क्रिप्टेड होती है, और उसे ज्यों का त्यों नहीं लिखा जा सकता।",
+      "flashBoot": "बूटलोडर कभी नहीं लिखा जाता।",
+      "flashOnly": "केवल अनपैक किया गया फ़र्मवेयर।",
+      "ckNoPatchFlash": "कोई प्लगइन इंस्टॉल नहीं है",
+      "ckImages": "लिखने से पहले कैमरा इमेज को जाँचता है",
+      "flashTime": "दोनों इमेज फ़्लैश करने में लगभग पाँच मिनट लगते हैं।",
+      "stCheck": "कैमरे के फ़र्मवेयर से मिलान करें",
+      "stPrepare": "तैयारी करें",
+      "stBackup": "मूल का बैकअप लें",
+      "stWritePatch": "प्लगइन लिखें",
+      "stRestore": "मूल को रीस्टोर करें",
+      "stWriteImages": "इमेज लिखें",
+      "stCleanup": "सफ़ाई करें",
+      "bytesOf": "{n} में से {d}",
+      "legMain": "मुख्य फ़र्मवेयर",
+      "legNand": "NAND फ़र्मवेयर",
+      "stop": "रोकें",
+      "stopping": "रोका जा रहा है…",
+      "lostNow": "कनेक्शन टूट गया। कैमरा अपने आप काम करता रहता है। केबल दोबारा लगाएँ, ऐप फिर से उस पर नज़र रखने लगेगा।",
+      "stopWaiting": "इंतज़ार बंद करें",
+      "fNotStarted": "शुरू नहीं हो सका",
+      "fRefused": "कुछ भी नहीं बदला गया",
+      "fInterrupted": "काम पूरा नहीं हुआ",
+      "fInterruptedBody": "कैमरे का फ़र्मवेयर अधूरा लिखा गया है। कैमरे को सामान्य तरीके से शुरू न करें। “रिकवर” इसे मूल फ़र्मवेयर पर लौटा देता है।",
+      "fFlashBroken": "कैमरे का फ़र्मवेयर अधूरा लिखा गया है। कैमरे को सामान्य तरीके से शुरू न करें। इसे दोबारा फ़्लैश करें।",
+      "fUnknown": "नतीजा अज्ञात",
+      "fUnknownBody": "काम खत्म होने से पहले ऐप का कैमरे से संपर्क टूट गया। कैमरा दोबारा कनेक्ट करें: ऐप पढ़ लेता है कि काम कैसे खत्म हुआ और उसे “कैमरा” पेज पर दिखाता है।",
+      "fStopped": "रोक दिया गया",
+      "fStoppedBody": "कैमरे के कुछ भी लिखने से पहले काम रोक दिया गया।",
+      "fInternal": "ZFlashKit में कुछ गड़बड़ हो गई",
+      "fInternalBody": "ऐप यह काम पूरा नहीं कर सका। “लॉग” पेज पर “बग रिपोर्ट करें” का इस्तेमाल करें ताकि इसे ठीक किया जा सके।",
+      "rNoCamera": "कैमरा कनेक्ट नहीं है। उसे कुछ नहीं भेजा गया।",
+      "rBusy": "कोई दूसरा प्रोग्राम कैमरे का पोर्ट इस्तेमाल कर रहा है। उसे बंद करें और फिर से कोशिश करें। कैमरे को कुछ नहीं भेजा गया।",
+      "rSilent": "कैमरे ने जवाब नहीं दिया। कुछ भी नहीं बदला गया।",
+      "rFile": "फ़ाइल इस कंप्यूटर पर पढ़ी नहीं जा सकी।",
+      "rHelper": "ZFlashKit की इस कॉपी में वह हिस्सा नहीं है जो कैमरे से बात करता है। ऐप दोबारा इंस्टॉल करें।",
+      "rTarget": "यह फ़ाइल किसी दूसरे कैमरे या दूसरे फ़र्मवेयर वर्शन के लिए बनी है।",
+      "rFormat": "यह ऐसी प्लगइन फ़ाइल नहीं है जिसे यह ZFlashCore पढ़ सके। हो सकता है कि यह किसी पुराने फ़ॉर्मैट में बनी हो।",
+      "rDamaged": "कैमरे तक पहुँचते समय फ़ाइल खराब हो गई। फिर से कोशिश करें।",
+      "rPreimage": "कैमरे का फ़र्मवेयर उस स्थिति में नहीं है जिसकी यह प्लगइन अपेक्षा करता है। हो सकता है कि वह पहले से बदला हुआ हो, या कोई दूसरा वर्शन हो।",
+      "rOccupied": "कैमरे पर पहले से एक प्लगइन इंस्टॉल है। पहले उसे रिवर्ट करें।",
+      "rNothing": "कैमरे पर रिवर्ट करने के लिए कोई प्लगइन नहीं है।",
+      "rSpace": "कैमरे में इस प्लगइन के लिए मूल फ़र्मवेयर रखने की जगह नहीं है।",
+      "rUnavailable": "यह ZFlashCore बिल्ड इस कैमरे पर यह काम नहीं कर सकता।",
+      "rCard": "कैमरे में ऐसा कोई मेमोरी कार्ड नहीं है जिसे वह इस्तेमाल कर सके। ZFlashCore वाला कार्ड वापस लगाएँ और फिर से कोशिश करें।",
+      "rCardFile": "कैमरा अपने कार्ड की फ़ाइल नहीं पढ़ सका।",
+      "rImage": "कैमरा इस फ़र्मवेयर इमेज को इस्तेमाल नहीं कर सकता। यह इसी कैमरे के लिए अनपैक की गई इमेज होनी चाहिए।",
+      "rWorking": "कैमरा किसी दूसरे काम में व्यस्त है।",
+      "rLost": "कैमरे के लिखना शुरू करने से पहले कनेक्शन टूट गया।",
+      "rVerify": "कैमरे ने जो लिखा, वह वापस पढ़ने पर सही नहीं निकला।",
+      "rOther": "कैमरे ने काम अस्वीकार कर दिया।",
+      "goRestore": "“रिवर्ट” पर जाएँ",
+      "goFlash": "“फ़्लैश” पर जाएँ",
+      "helperRow": "कैमरा लिंक",
+      "quitTitle": "एक काम अभी चल रहा है",
+      "quitChecking": "अगर आप अभी ऐप बंद करते हैं, तो काम अधूरा छोड़ दिया जाएगा। कैमरे ने अभी तक कुछ नहीं लिखा है।",
+      "quitWriting": "कैमरा अपना फ़र्मवेयर लिख रहा है और अपने आप आगे बढ़ता रहेगा। अगर आप अभी ऐप बंद करते हैं, तो ऐप आपको यह नहीं बता पाएगा कि काम कैसे खत्म हुआ। कैमरा बंद न करें।",
+      "quitStay": "चलने दें",
+      "quitAnyway": "फिर भी बंद करें",
     },
     "ja": {
       "camera": "カメラ",
       "firmware": "ファームウェア",
-      "patch": "書き込み",
-      "revert": "復元",
-      "patchLabel": "パッチ",
+      "patch": "インストール",
+      "revert": "アンインストール",
+      "patchLabel": "プラグイン",
       "flash": "フラッシュ",
       "advanced": "詳細",
       "log": "ログ",
       "settings": "設定",
       "noCamera": "カメラ未接続",
       "connected": "{m} 接続済み",
-      "restarting": "カメラを再起動中…",
       "fwVer": "ファームウェア {v}",
       "cont": "続ける",
       "back": "戻る",
       "tryAgain": "やり直す",
       "ok": "OK",
-      "applied": "適用済み",
+      "applied": "インストール済み",
       "none": "なし",
-      "on": "オン",
-      "off": "オフ",
       "obHead": "カメラの設定 · ステップ {n}/6",
       "s1Title": "カメラを選択",
       "s1Body": "設定するカメラを選んでください。以降の手順とファームウェアファイルは、この機種に合わせて表示されます。",
-      "soonTip": "まだ対応していません。ご協力をお願いします",
+      "soonTip": "近日対応予定",
       "s2Title": "{c} カードをこのコンピュータに接続",
       "s2Body": "カードリーダーをこのコンピュータに接続し、{m} で使う {c} カードを挿入します。カメラがカードを読み取れるかどうかをアプリが確認します。",
       "s2TitleOut": "カードをカードリーダーから取り出す",
@@ -2051,53 +3346,33 @@ const catalog = createCatalog<Messages>({
       "usbFound": "カメラが接続されました：{m}",
       "tip": "ヒント：次回からはこの設定を省略できます。ボタンの組み合わせでカメラを ZFlashCore で起動し、このコンピュータに接続するだけです。",
       "goneTitle": "カメラが切断されました",
-      "goneBody": "USB ケーブルを差し直すと、カメラがここに再び表示されます。表示されない場合は、カメラの電源を切って設定をやり直してください。",
+      "goneBody": "USB ケーブルを差し直すと、カメラがここに再び表示されます。カメラ本来のファームウェアで再起動したカメラは USB 上に現れなくなりますが、これは正常な動作です。もう一度接続するには、ファームウェアモードで起動するか、設定をやり直してください。",
       "setupAgain": "設定をやり直す…",
       "overUsb": "USB で接続中",
-      "restartLine": "再起動中です。自動的に再接続されます。",
-      "battery": "バッテリー",
-      "wp": "ブートローダー書き込み保護",
       "ovHint": "下から操作を選んでください。「開始」をクリックするまで、カメラには何も書き込まれません。",
-      "patchDesc": "カメラに入っているファームウェアにパッチファイルを適用します。",
-      "revertDesc": "適用したパッチを取り除き、以前のファームウェアに戻します。",
-      "flashDesc": "ファームウェアイメージ全体をカメラに書き込みます。",
-      "fwImage": "ファームウェアイメージ",
-      "orBin": "またはこのコンピュータ上の .bin ファイルを使用",
+      "patchDesc": "カメラに入っているファームウェアの上にプラグインをインストールします。",
+      "revertDesc": "インストール済みのプラグインを取り除き、カメラを元のファームウェアに戻します。",
+      "flashDesc": "完全なファームウェアイメージをカメラに書き込みます。",
       "chooseFile": "ファイルを選択…",
       "beforeStart": "開始前の確認",
       "ckUsb": "カメラが USB で接続されています",
-      "ckHand": "手動で選択したファイルです。{m} 用であることを確認してください。",
-      "ckBuilt": "イメージは {m} 用です",
-      "ckBatt": "バッテリー残量は十分です",
-      "ckWp": "ブートローダーは書き込み保護されています",
-      "ckWpOff": "ブートローダー書き込み保護がオフです",
-      "ack": "カメラを接続したまま、電源を入れたままにします",
-      "patchStart": "書き込みを開始",
-      "revertStart": "復元を開始",
+      "ack": "バッテリーは充電済みで、カメラを接続したまま、電源を入れたままにします",
+      "patchStart": "インストールを開始",
+      "revertStart": "アンインストールを開始",
       "flashStart": "フラッシュを開始",
-      "patchIng": "書き込み中…",
-      "revertIng": "復元中…",
+      "patchIng": "インストール中…",
+      "revertIng": "アンインストール中…",
       "flashIng": "フラッシュ中…",
       "progress": "進行状況",
-      "stBatt": "バッテリーを確認",
-      "stSum": "イメージのチェックサムを検証",
-      "stUp": "イメージをカメラにアップロード",
-      "stErase": "対象領域を消去",
-      "stVerify": "書き込みを検証",
-      "patchVerb": "パッチを適用",
-      "revertVerb": "バックアップを復元",
-      "flashVerb": "イメージを書き込み",
-      "blSkip": "（ブートローダー領域はスキップ）",
-      "blIncl": "（ブートローダー領域を含む）",
+      "stUp": "ファイルをカメラのカードに送信",
+      "stVerify": "検証",
       "dontDisc": "カメラを取り外したり、電源を切ったりしないでください。",
-      "patchDone": "パッチを適用しました",
-      "revertDone": "パッチを取り消しました",
+      "patchDone": "プラグインをインストールしました",
+      "revertDone": "プラグインをアンインストールしました",
       "flashDone": "ファームウェアを書き込みました",
-      "patchDoneBody": "バッテリーを一度取り出して入れ直し、電源ボタンを押して、パッチ適用済みのファームウェアでカメラを再起動してください。",
-      "revertDoneBody": "カメラは以前のファームウェアに戻りました。",
+      "patchDoneBody": "バッテリーを一度取り出して入れ直し、電源ボタンを押して、プラグインがインストールされた状態でカメラを再起動してください。",
+      "revertDoneBody": "カメラは元のファームウェアに戻りました。通常どおり使うには、カメラを再起動してください。",
       "flashDoneBody": "カメラを再起動すると、新しいファームウェアで起動します。",
-      "lostTitle": "接続が切れました",
-      "lostBody": "ファームウェアの書き込み中にカメラが切断されました。カメラを接続し直してから、もう一度「{op}」を実行してください。",
       "logNote": "このセッションで ZFlashKit と ZFlashCore が行ったすべての操作です。新しいものほど下に表示されます。",
       "general": "一般",
       "appearance": "外観モード",
@@ -2107,52 +3382,190 @@ const catalog = createCatalog<Messages>({
       "dark": "ダーク",
       "language": "言語",
       "langDesc": "「自動」はこのコンピュータの言語に従います。",
+      "checkUpdates": "起動時にアップデートを確認",
+      "checkUpdatesDesc": "ZFlashKit は起動するたびに新しいバージョンがあるか確認します。",
       "version": "バージョン",
-      "wpDesc": "ブートローダー領域へのすべての書き込みをブロックします。",
-      "noteStored": "この設定はカメラに保存されます。",
-      "noteLocked": "ジョブの実行中はロックされます。",
-      "noteConnect": "変更するにはカメラを接続してください。",
-      "mTitle": "ブートローダー書き込み保護をオフにしますか？",
-      "mBody": "ブートローダー領域への書き込みがブロックされなくなります。ここへの書き込みに失敗するとカメラが起動しなくなることがあり、ソフトウェアでは復旧できません。",
-      "keepOn": "オンのままにする",
-      "turnOff": "オフにする",
       "s2Card": "万一のデータ消失に備え、空のカードかバックアップ済みのカードをお使いください。",
       "rzDl": "ZFlashCore をダウンロード中…",
-      "rzFail": "ZFlashCore をダウンロードできませんでした。お手持ちのファイルを選択してください。",
+      "rzFail": "ZFlashCore をダウンロードできませんでした。やり直すか、お手持ちのファイルを選択してください。",
+      "rzOffline": "ZFlashKit サーバーに接続できませんでした。インターネット接続を確認してやり直すか、お手持ちの ZFlashCore ファイルを選択してください。",
+      "rzNone": "サーバーにはまだこのカメラ用の ZFlashCore がありません。お手持ちのファイルを選択してください。",
+      "rzApp": "このカメラ用の ZFlashCore には、より新しい ZFlashKit が必要です。ZFlashKit をアップデートするか、お手持ちのファイルを選択してください。",
+      "rzDamaged": "ダウンロードしたファイルがサーバーの一覧にあるものと一致しなかったため、使用しませんでした。やり直すか、お手持ちのファイルを選択してください。",
+      "rzList": "サーバーの ZFlashCore ビルド一覧を検証できなかったため、何もダウンロードしませんでした。あとでやり直すか、お手持ちのファイルを選択してください。",
       "copy": "コピー",
       "copied": "コピーしました",
       "reportBug": "不具合を報告",
       "license": "ライセンス",
       "disclaimer": "免責事項",
       "update": "新しいバージョン {v} があります",
+      "updTitle": "ZFlashKit {v} を利用できます",
+      "updInstall": "インストールして再起動",
+      "updLater": "あとで",
+      "updPage": "ダウンロードページを開く",
+      "updProgress": "アップデートをダウンロード中… {p}%",
+      "updFailed": "アップデートをインストールできませんでした。あとでやり直してください。",
+      "updReady": "アップデートをダウンロードしました。ZFlashKit の再起動時にインストールされます。",
+      "updRestart": "今すぐ再起動",
+      "updBusy": "先にカメラでの作業を完了してください",
       "disclaimerBody": "ZFlashKit は独立したプロジェクトであり、ニコン（Nikon）とは一切関係がなく、同社の承認やサポートも受けていません。本アプリは実験および教育目的でのみ提供されています。ZFlashKit アプリまたは ZFlashCore の使用によってカメラに生じたいかなる損害についても、すべての責任は利用者自身が負うものとします。",
+      "riskBody": "ファームウェアの書き込みは、カメラを恒久的に損傷するおそれがあり、保証が無効になる場合があります。本ソフトウェアは現状のまま提供され、いかなる保証もありません。",
+      "agreeLine": "私は自分のカメラを犠牲にする覚悟があり、カメラへのいかなる損傷についても全責任を負います。",
+      "agree": "同意する",
+      "exit": "終了",
+      "found": "カメラを検出…",
+      "foundBusy": "カメラのポートが使用中",
+      "foundSilent": "カメラの応答なし",
+      "usbReading": "カメラを検出しました。読み取り中…",
+      "usbBusy": "カメラは USB に接続されていますが、別のプログラムがそのポートを使用しています。そのプログラムを閉じると、アプリが自動的に接続します。",
+      "usbSilent": "カメラは USB に接続されていますが、応答がありません。ランプが点滅していることを確認するか、電源を切ってからもう一度ファームウェアモードで起動してください。",
+      "usbHelper": "カメラは USB に接続されていますが、この ZFlashKit にはカメラと通信するための部品が欠けています。アプリを再インストールしてください。",
+      "usbHintMac": "macOS がアクセサリの接続を許可するかどうかを尋ねたら、「許可」を選んでください。",
+      "usbHintWin": "初回は、Windows が接続を設定するのに数秒かかります。",
+      "core": "ZFlashCore",
+      "coreDev": "開発ビルド",
+      "cardRow": "カメラ内のメモリーカード",
+      "cardReady": "準備完了",
+      "cardMissing": "見つかりません",
+      "interrupted": "中断",
+      "unavailable": "利用不可",
+      "unknown": "不明",
+      "refresh": "再読み込み",
+      "bnIntTitle": "プラグインのジョブが中断されました",
+      "bnIntBody": "カメラのファームウェアは一部しか書き込まれていません。復旧が完了するまで、カメラを通常どおりに起動しないでください。",
+      "bnBusyTitle": "カメラが処理を実行中です",
+      "bnBusyBody": "このアプリが開始したものではないジョブを実行しています。アプリはその進行を追跡し、結果をここに表示します。",
+      "bnUnTitle": "プラグイン用ストレージを利用できません",
+      "bnUnBody": "カメラが元のファームウェアを保管しているストレージを読み取れないため、プラグインのインストールもアンインストールもできません。復旧するには、完全なファームウェアイメージをフラッシュしてください。",
+      "bnPolicy": "この ZFlashCore のビルドは、このカメラまたはこのファームウェアバージョンには書き込みを行いません。",
+      "bnCoreOldTitle": "メモリーカードの ZFlashCore が古くなっています",
+      "bnCoreOldBody": "カメラは ZFlashCore {have} で動作しています。このバージョンの ZFlashKit は ZFlashCore {want} に対応しています。設定をやり直して、対応する ZFlashCore をメモリーカードに入れてください。",
+      "bnCoreNewTitle": "ZFlashKit が古くなっています",
+      "bnCoreNewBody": "カメラは ZFlashCore {have} で動作しています。このバージョンの ZFlashKit は ZFlashCore {want} に対応しています。最新の ZFlashKit をインストールしてください。",
+      "recoverNow": "復旧…",
+      "offPatched": "先にインストール済みのプラグインをアンインストールしてください",
+      "offNoPatch": "アンインストールするプラグインがありません",
+      "offBusy": "カメラがジョブを実行中です",
+      "offUnavailable": "カメラのプラグイン用ストレージを利用できません",
+      "offPolicy": "この ZFlashCore のビルドは、このカメラには書き込みを行いません",
+      "offCore": "カメラの ZFlashCore がこのバージョンの ZFlashKit に対応していません",
+      "offNoFlash": "この ZFlashCore のビルドは、ファームウェアイメージの書き込みを行いません",
+      "patchFile": "プラグインファイル",
+      "onCard": "カメラのカード内",
+      "listing": "カメラのカードを読み取り中…",
+      "orPatch": "またはこのコンピュータ上の .zplugin ファイルを使用",
+      "pluginsRow": "リリースページからプラグインを入手",
+      "pluginsOpen": "ページを開く",
+      "ckCard": "カメラ内のメモリーカードは使用できます",
+      "ckCardNo": "カメラ内にメモリーカードが見つかりません。ファイルは最初にカードへ送信されます。",
+      "ckFits": "プラグインは {m}（ファームウェア {v}）用です",
+      "ckFitsNo": "このプラグインは {m}（ファームウェア {v}）用です。カメラはこのプラグインを拒否します。",
+      "ckFitsUnknown": "プラグインは {m}（ファームウェア {v}）用です。書き込みの前にカメラが確認します。",
+      "ckInvalid": "これは ZFlashCore が読み取れるプラグインファイルではありません。",
+      "ckDamaged": "このプラグインファイルは破損しています。内容がファイル自身のチェックサムと一致しません。新しいコピーを入手してください。",
+      "ckOnCard": "書き込みの前にカメラがこのファイルを確認します",
+      "ckNoPatch": "プラグインはまだインストールされていません",
+      "ckNand": "このプラグインは NAND ファームウェアを変更しますが、この ZFlashCore のビルドは NAND ファームウェアを書き込みません。カメラはこのプラグインを拒否します。",
+      "recover": "復旧",
+      "recoverDesc": "インストールまたはアンインストールが中断されました。「復旧」は、カメラが保管しているコピーを使って、カメラを元のファームウェアに戻します。",
+      "recoverStart": "復旧を開始",
+      "recoverIng": "復旧中…",
+      "installed": "カメラ上のプラグイン",
+      "rowSize": "サイズ",
+      "rowWritten": "停止前に書き込み済み",
+      "unitsN": "フラッシュメモリー {n} ブロック",
+      "unitsOf": "{d}/{n} ブロック",
+      "ckRevertable": "カメラは元のファームウェアを保管しています",
+      "ckNotRevertable": "この ZFlashCore のビルドでは、このプラグインをアンインストールできません。",
+      "degradedNote": "カメラが持つこのプラグインの 2 つの記録のうち 1 つが破損しています。アンインストールはまだ可能です。早めに実行してください。",
+      "flashImages": "ファームウェアイメージ",
+      "imgMain": "メインファームウェア（EG）",
+      "imgNand": "NAND ファームウェア（LI）",
+      "imgNone": "ファイルが選択されていません",
+      "imgNandOff": "この ZFlashCore のビルドは NAND ファームウェアを書き込みません。",
+      "flashNote": "展開済みファームウェアの EG ファイルと LI ファイルを個別に選んでください。Nikon が配布しているファームウェアファイルはパックされ暗号化されており、そのままでは書き込めません。",
+      "flashBoot": "ブートローダーが書き込まれることはありません。",
+      "flashOnly": "展開済みのファームウェアのみ対応しています。",
+      "ckNoPatchFlash": "プラグインはインストールされていません",
+      "ckImages": "書き込みの前にカメラがイメージを確認します",
+      "flashTime": "両方のイメージのフラッシュには約 5 分かかります。",
+      "stCheck": "カメラのファームウェアと照合",
+      "stPrepare": "準備",
+      "stBackup": "オリジナルをバックアップ",
+      "stWritePatch": "プラグインを書き込み",
+      "stRestore": "オリジナルを復元",
+      "stWriteImages": "イメージを書き込み",
+      "stCleanup": "クリーンアップ",
+      "bytesOf": "{d} / {n}",
+      "legMain": "メインファームウェア",
+      "legNand": "NAND ファームウェア",
+      "stop": "停止",
+      "stopping": "停止中…",
+      "lostNow": "接続が切れました。カメラは単独で処理を続けています。ケーブルを差し直すと、アプリが追跡を再開します。",
+      "stopWaiting": "待機をやめる",
+      "fNotStarted": "開始できませんでした",
+      "fRefused": "何も変更されていません",
+      "fInterrupted": "ジョブが完了しませんでした",
+      "fInterruptedBody": "カメラのファームウェアは一部しか書き込まれていません。カメラを通常どおりに起動しないでください。「復旧」を実行すると、元のファームウェアに戻ります。",
+      "fFlashBroken": "カメラのファームウェアは一部しか書き込まれていません。カメラを通常どおりに起動しないでください。もう一度フラッシュしてください。",
+      "fUnknown": "結果不明",
+      "fUnknownBody": "ジョブが終わる前に、アプリがカメラを見失いました。カメラを接続し直してください。アプリがジョブの結果を読み取り、「カメラ」ページに表示します。",
+      "fStopped": "停止しました",
+      "fStoppedBody": "カメラが何かを書き込む前に、ジョブは停止されました。",
+      "fInternal": "ZFlashKit で問題が発生しました",
+      "fInternalBody": "アプリはこの操作を完了できませんでした。修正できるよう、「ログ」ページの「不具合を報告」をご利用ください。",
+      "rNoCamera": "カメラが接続されていません。カメラには何も送信されていません。",
+      "rBusy": "別のプログラムがカメラのポートを使用しています。そのプログラムを閉じて、もう一度お試しください。カメラには何も送信されていません。",
+      "rSilent": "カメラが応答しませんでした。何も変更されていません。",
+      "rFile": "このコンピュータでファイルを読み取れませんでした。",
+      "rHelper": "この ZFlashKit にはカメラと通信するための部品が欠けています。アプリを再インストールしてください。",
+      "rTarget": "このファイルは別のカメラまたは別のファームウェアバージョン用です。",
+      "rFormat": "これはこの ZFlashCore が読み取れるプラグインファイルではありません。古い形式で作成された可能性があります。",
+      "rDamaged": "カメラへの送信中にファイルが破損しました。もう一度お試しください。",
+      "rPreimage": "カメラのファームウェアが、このプラグインの想定する状態ではありません。すでに変更されているか、別のバージョンの可能性があります。",
+      "rOccupied": "カメラにはすでにプラグインがインストールされています。先にアンインストールしてください。",
+      "rNothing": "カメラにはアンインストールするプラグインがありません。",
+      "rSpace": "カメラには、このプラグインのために元のファームウェアを保管する空きがありません。",
+      "rUnavailable": "この ZFlashCore のビルドでは、このカメラに対してこの操作を行えません。",
+      "rCard": "カメラに使用できるメモリーカードがありません。ZFlashCore の入ったカードを入れ直して、もう一度お試しください。",
+      "rCardFile": "カメラがカード上のファイルを読み取れませんでした。",
+      "rImage": "カメラはこのファームウェアイメージを使用できません。このカメラ用の展開済みイメージである必要があります。",
+      "rWorking": "カメラは別のジョブを実行中です。",
+      "rLost": "カメラが書き込みを始める前に接続が切れました。",
+      "rVerify": "カメラが書き込んだ内容を正しく読み戻せませんでした。",
+      "rOther": "カメラがジョブを拒否しました。",
+      "goRestore": "「アンインストール」へ移動",
+      "goFlash": "「フラッシュ」へ移動",
+      "helperRow": "カメラとの通信",
+      "quitTitle": "ジョブがまだ実行中です",
+      "quitChecking": "今終了すると、ジョブは放棄されます。カメラはまだ何も書き込んでいません。",
+      "quitWriting": "カメラはファームウェアを書き込んでいる最中で、そのまま単独で処理を続けます。今終了すると、アプリは結果をお知らせできなくなります。カメラの電源を切らないでください。",
+      "quitStay": "実行を続ける",
+      "quitAnyway": "それでも終了",
     },
     "ko": {
       "camera": "카메라",
       "firmware": "펌웨어",
-      "patch": "쓰기",
-      "revert": "복원",
-      "patchLabel": "패치",
+      "patch": "설치",
+      "revert": "되돌리기",
+      "patchLabel": "플러그인",
       "flash": "플래시",
       "advanced": "고급",
       "log": "로그",
       "settings": "설정",
       "noCamera": "카메라 없음",
       "connected": "{m} 연결됨",
-      "restarting": "카메라 재시동 중…",
       "fwVer": "펌웨어 {v}",
       "cont": "계속",
       "back": "뒤로",
       "tryAgain": "다시 시도",
       "ok": "확인",
-      "applied": "적용됨",
+      "applied": "설치됨",
       "none": "없음",
-      "on": "켬",
-      "off": "끔",
       "obHead": "카메라 설정 · 6단계 중 {n}단계",
       "s1Title": "카메라 선택",
       "s1Body": "설정할 카메라를 선택하세요. 이후 단계와 펌웨어 파일이 이 모델에 맞춰집니다.",
-      "soonTip": "아직 지원되지 않습니다. 여러분의 도움이 필요합니다",
+      "soonTip": "곧 지원 예정",
       "s2Title": "{c} 카드를 이 컴퓨터에 연결",
       "s2Body": "카드 리더기를 이 컴퓨터에 연결한 다음 {m}에 사용할 {c} 카드를 넣으세요. 카메라가 카드를 읽을 수 있는지 앱이 확인합니다.",
       "s2TitleOut": "카드 리더기에서 카드 꺼내기",
@@ -2227,53 +3640,33 @@ const catalog = createCatalog<Messages>({
       "usbFound": "카메라 연결됨: {m}",
       "tip": "팁: 다음부터는 이 설정을 건너뛸 수 있습니다. 버튼 조합으로 카메라를 ZFlashCore로 시작한 다음 이 컴퓨터에 연결하기만 하면 됩니다.",
       "goneTitle": "카메라 연결이 끊어졌습니다",
-      "goneBody": "USB 케이블을 다시 꽂으면 카메라가 여기에 다시 나타납니다. 나타나지 않으면 카메라를 끄고 설정을 다시 실행하세요.",
+      "goneBody": "USB 케이블을 다시 꽂으면 카메라가 여기에 다시 나타납니다. 자체 펌웨어로 재시동된 카메라는 더 이상 USB에 나타나지 않으며, 이는 정상입니다. 다시 연결하려면 카메라를 펌웨어 모드로 시작하거나 설정을 다시 실행하세요.",
       "setupAgain": "설정 다시 실행…",
       "overUsb": "USB로 연결됨",
-      "restartLine": "재시동 중입니다. 자동으로 다시 연결됩니다.",
-      "battery": "배터리",
-      "wp": "부트로더 쓰기 방지",
       "ovHint": "아래에서 작업을 선택하세요. ‘시작’을 클릭하기 전에는 카메라에 아무것도 기록되지 않습니다.",
-      "patchDesc": "카메라에 이미 있는 펌웨어 위에 패치 파일을 적용합니다.",
-      "revertDesc": "적용된 패치를 제거하고 이전 펌웨어로 되돌립니다.",
+      "patchDesc": "카메라에 이미 있는 펌웨어 위에 플러그인을 설치합니다.",
+      "revertDesc": "설치된 플러그인을 제거하고 카메라를 원래 펌웨어로 되돌립니다.",
       "flashDesc": "전체 펌웨어 이미지를 카메라에 기록합니다.",
-      "fwImage": "펌웨어 이미지",
-      "orBin": "또는 이 컴퓨터의 .bin 파일 사용",
       "chooseFile": "파일 선택…",
       "beforeStart": "시작하기 전에",
       "ckUsb": "카메라가 USB로 연결됨",
-      "ckHand": "직접 선택한 파일입니다. {m}용인지 확인하세요.",
-      "ckBuilt": "{m}용 이미지입니다",
-      "ckBatt": "배터리 잔량이 충분함",
-      "ckWp": "부트로더가 쓰기 방지됨",
-      "ckWpOff": "부트로더 쓰기 방지가 꺼져 있음",
-      "ack": "카메라를 연결하고 전원을 켠 상태로 유지하겠습니다",
-      "patchStart": "쓰기 시작",
-      "revertStart": "복원 시작",
+      "ack": "배터리가 충전되어 있으며, 카메라를 연결하고 전원을 켠 상태로 유지하겠습니다",
+      "patchStart": "설치 시작",
+      "revertStart": "되돌리기 시작",
       "flashStart": "플래시 시작",
-      "patchIng": "쓰는 중…",
-      "revertIng": "복원하는 중…",
+      "patchIng": "설치하는 중…",
+      "revertIng": "되돌리는 중…",
       "flashIng": "플래시하는 중…",
       "progress": "진행 상황",
-      "stBatt": "배터리 확인",
-      "stSum": "이미지 체크섬 확인",
-      "stUp": "이미지를 카메라에 업로드",
-      "stErase": "대상 영역 지우기",
-      "stVerify": "기록 내용 확인",
-      "patchVerb": "패치 적용",
-      "revertVerb": "백업 복원",
-      "flashVerb": "이미지 기록",
-      "blSkip": "(부트로더 영역 건너뜀)",
-      "blIncl": "(부트로더 영역 포함)",
+      "stUp": "파일을 카메라의 카드로 전송",
+      "stVerify": "검증",
       "dontDisc": "카메라 연결을 끊거나 전원을 끄지 마세요.",
-      "patchDone": "패치 적용 완료",
-      "revertDone": "패치 되돌리기 완료",
+      "patchDone": "플러그인 설치 완료",
+      "revertDone": "플러그인 되돌리기 완료",
       "flashDone": "펌웨어 기록 완료",
-      "patchDoneBody": "배터리를 뺐다가 다시 넣은 다음 전원 버튼을 눌러 패치된 펌웨어로 카메라를 다시 시작하세요.",
-      "revertDoneBody": "카메라가 이전 펌웨어로 돌아갔습니다.",
+      "patchDoneBody": "배터리를 뺐다가 다시 넣은 다음 전원 버튼을 눌러 플러그인이 설치된 상태로 카메라를 다시 시작하세요.",
+      "revertDoneBody": "카메라가 원래 펌웨어로 돌아갔습니다. 평소처럼 사용하려면 카메라를 재시동하세요.",
       "flashDoneBody": "카메라를 재시동하면 새 펌웨어가 시작됩니다.",
-      "lostTitle": "연결이 끊어졌습니다",
-      "lostBody": "펌웨어를 기록하는 중에 카메라 연결이 끊어졌습니다. 카메라를 다시 연결한 다음 ‘{op}’ 작업을 다시 실행하세요.",
       "logNote": "이 세션에서 ZFlashKit와 ZFlashCore가 수행한 모든 작업입니다. 최신 항목이 맨 아래에 있습니다.",
       "general": "일반",
       "appearance": "화면 모드",
@@ -2283,52 +3676,190 @@ const catalog = createCatalog<Messages>({
       "dark": "다크",
       "language": "언어",
       "langDesc": "‘자동’은 이 컴퓨터의 언어를 따릅니다.",
+      "checkUpdates": "시작할 때 업데이트 확인",
+      "checkUpdatesDesc": "ZFlashKit이 시작될 때마다 새 버전이 있는지 확인합니다.",
       "version": "버전",
-      "wpDesc": "부트로더 영역에 대한 모든 쓰기를 차단합니다.",
-      "noteStored": "이 설정은 카메라에 저장됩니다.",
-      "noteLocked": "작업 실행 중에는 잠깁니다.",
-      "noteConnect": "변경하려면 카메라를 연결하세요.",
-      "mTitle": "부트로더 쓰기 방지를 끌까요?",
-      "mBody": "부트로더 영역에 대한 쓰기가 더 이상 차단되지 않습니다. 이 영역에 잘못 기록되면 카메라가 벽돌이 될 수 있으며 소프트웨어로는 복구할 수 없습니다.",
-      "keepOn": "켠 상태 유지",
-      "turnOff": "끄기",
       "s2Card": "만일의 데이터 손실에 대비해 빈 카드나 백업해 둔 카드를 사용하세요.",
       "rzDl": "ZFlashCore 다운로드 중…",
-      "rzFail": "ZFlashCore를 다운로드하지 못했습니다. 가지고 있는 파일을 선택하세요.",
+      "rzFail": "ZFlashCore를 다운로드하지 못했습니다. 다시 시도하거나 가지고 있는 파일을 선택하세요.",
+      "rzOffline": "ZFlashKit 서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하거나, 가지고 있는 ZFlashCore 파일을 선택하세요.",
+      "rzNone": "서버에 아직 이 카메라용 ZFlashCore가 없습니다. 가지고 있는 파일을 선택하세요.",
+      "rzApp": "이 카메라용 ZFlashCore에는 더 새로운 ZFlashKit이 필요합니다. ZFlashKit을 업데이트하거나 가지고 있는 파일을 선택하세요.",
+      "rzDamaged": "다운로드한 파일이 서버 목록의 파일과 일치하지 않아 사용하지 않았습니다. 다시 시도하거나 가지고 있는 파일을 선택하세요.",
+      "rzList": "서버의 ZFlashCore 빌드 목록을 확인할 수 없어 아무것도 다운로드하지 않았습니다. 나중에 다시 시도하거나 가지고 있는 파일을 선택하세요.",
       "copy": "복사",
       "copied": "복사됨",
       "reportBug": "버그 신고",
       "license": "라이선스",
       "disclaimer": "면책 조항",
       "update": "새 버전 {v} 사용 가능",
+      "updTitle": "ZFlashKit {v} 사용 가능",
+      "updInstall": "설치 후 재시작",
+      "updLater": "나중에",
+      "updPage": "다운로드 페이지 열기",
+      "updProgress": "업데이트 다운로드 중… {p}%",
+      "updFailed": "업데이트를 설치하지 못했습니다. 나중에 다시 시도하세요.",
+      "updReady": "업데이트를 다운로드했습니다. ZFlashKit을 재시작하면 설치됩니다.",
+      "updRestart": "지금 재시작",
+      "updBusy": "먼저 카메라의 작업을 끝내세요",
       "disclaimerBody": "ZFlashKit는 독립적인 프로젝트로, Nikon과 아무런 관련이 없으며 Nikon의 승인이나 지원을 받지 않습니다. 이 앱은 실험 및 교육 목적으로만 제공됩니다. ZFlashKit 앱 또는 ZFlashCore 사용으로 카메라에 발생하는 모든 손상에 대한 책임은 전적으로 사용자에게 있습니다.",
+      "riskBody": "펌웨어를 기록하면 카메라가 영구적으로 손상될 수 있으며 보증이 무효가 될 수 있습니다. 이 소프트웨어는 어떠한 보증도 없이 있는 그대로 제공됩니다.",
+      "agreeLine": "저는 제 카메라를 희생할 각오가 되어 있으며, 카메라에 생기는 모든 손상에 대해 전적으로 책임집니다.",
+      "agree": "동의",
+      "exit": "종료",
+      "found": "카메라 찾음…",
+      "foundBusy": "카메라 포트 사용 중",
+      "foundSilent": "카메라 응답 없음",
+      "usbReading": "카메라를 찾았습니다. 읽는 중…",
+      "usbBusy": "카메라가 USB에 연결되어 있지만 다른 프로그램이 카메라의 포트를 사용하고 있습니다. 그 프로그램을 닫으면 앱이 자동으로 연결합니다.",
+      "usbSilent": "카메라가 USB에 연결되어 있지만 응답하지 않습니다. 카메라의 표시등이 깜박이는지 확인하거나, 카메라를 껐다가 펌웨어 모드로 다시 시작하세요.",
+      "usbHelper": "카메라가 USB에 연결되어 있지만 이 ZFlashKit에는 카메라와 통신하는 구성 요소가 없습니다. 앱을 다시 설치하세요.",
+      "usbHintMac": "macOS가 액세서리 연결을 허용할지 물으면 ‘허용’을 선택하세요.",
+      "usbHintWin": "처음에는 Windows가 연결을 설정하는 데 몇 초가 걸립니다.",
+      "core": "ZFlashCore",
+      "coreDev": "개발 빌드",
+      "cardRow": "카메라의 메모리 카드",
+      "cardReady": "준비됨",
+      "cardMissing": "찾을 수 없음",
+      "interrupted": "중단됨",
+      "unavailable": "사용할 수 없음",
+      "unknown": "알 수 없음",
+      "refresh": "새로 고침",
+      "bnIntTitle": "플러그인 작업이 중단되었습니다",
+      "bnIntBody": "카메라의 펌웨어가 일부만 기록되었습니다. 복구가 끝날 때까지 카메라를 평소처럼 시작하지 마세요.",
+      "bnBusyTitle": "카메라가 작업 중입니다",
+      "bnBusyBody": "이 앱이 시작하지 않은 작업을 실행하고 있습니다. 앱이 작업을 지켜보다가 결과를 여기에 표시합니다.",
+      "bnUnTitle": "플러그인 저장 공간을 사용할 수 없음",
+      "bnUnBody": "카메라가 원래 펌웨어를 보관하는 저장 공간을 읽을 수 없어 플러그인을 설치하거나 되돌릴 수 없습니다. 복구하려면 전체 펌웨어 이미지를 플래시하세요.",
+      "bnPolicy": "이 ZFlashCore 빌드는 이 카메라 또는 이 펌웨어 버전에는 기록하지 않습니다.",
+      "bnCoreOldTitle": "메모리 카드의 ZFlashCore가 오래되었습니다",
+      "bnCoreOldBody": "카메라에서 실행 중인 ZFlashCore: {have}. 이 버전의 ZFlashKit에 맞는 ZFlashCore: {want}. 설정을 다시 실행하여 맞는 ZFlashCore를 메모리 카드에 넣으세요.",
+      "bnCoreNewTitle": "ZFlashKit이 오래되었습니다",
+      "bnCoreNewBody": "카메라에서 실행 중인 ZFlashCore: {have}. 이 버전의 ZFlashKit에 맞는 ZFlashCore: {want}. 최신 ZFlashKit을 설치하세요.",
+      "recoverNow": "복구…",
+      "offPatched": "먼저 설치된 플러그인을 되돌리세요",
+      "offNoPatch": "되돌릴 플러그인이 없습니다",
+      "offBusy": "카메라가 작업을 실행 중입니다",
+      "offUnavailable": "카메라의 플러그인 저장 공간을 사용할 수 없습니다",
+      "offPolicy": "이 ZFlashCore 빌드는 이 카메라에 기록하지 않습니다",
+      "offCore": "카메라의 ZFlashCore가 이 버전의 ZFlashKit과 맞지 않습니다",
+      "offNoFlash": "이 ZFlashCore 빌드는 펌웨어 이미지를 기록하지 않습니다",
+      "patchFile": "플러그인 파일",
+      "onCard": "카메라의 카드",
+      "listing": "카메라의 카드를 읽는 중…",
+      "orPatch": "또는 이 컴퓨터의 .zplugin 파일 사용",
+      "pluginsRow": "릴리스 페이지에서 플러그인 받기",
+      "pluginsOpen": "페이지 열기",
+      "ckCard": "카메라의 메모리 카드가 준비됨",
+      "ckCardNo": "카메라에서 메모리 카드를 찾을 수 없습니다. 파일은 먼저 카드로 전송됩니다.",
+      "ckFits": "{m}, 펌웨어 {v}용 플러그인입니다",
+      "ckFitsNo": "이 플러그인은 {m}, 펌웨어 {v}용입니다. 카메라가 이 플러그인을 거부합니다.",
+      "ckFitsUnknown": "{m}, 펌웨어 {v}용 플러그인입니다. 기록하기 전에 카메라가 확인합니다.",
+      "ckInvalid": "ZFlashCore가 읽을 수 있는 플러그인 파일이 아닙니다.",
+      "ckDamaged": "이 플러그인 파일은 손상되었습니다. 파일 내용이 파일 자체의 체크섬과 일치하지 않습니다. 파일을 새로 받으세요.",
+      "ckOnCard": "기록하기 전에 카메라가 이 파일을 확인함",
+      "ckNoPatch": "아직 설치된 플러그인이 없음",
+      "ckNand": "이 플러그인은 NAND 펌웨어를 변경하는데, 이 ZFlashCore 빌드는 NAND 펌웨어를 기록하지 않습니다. 카메라가 이 플러그인을 거부합니다.",
+      "recover": "복구",
+      "recoverDesc": "설치 또는 되돌리기가 중단되었습니다. ‘복구’는 카메라가 보관해 둔 사본으로 카메라를 원래 펌웨어로 되돌립니다.",
+      "recoverStart": "복구 시작",
+      "recoverIng": "복구하는 중…",
+      "installed": "카메라의 플러그인",
+      "rowSize": "크기",
+      "rowWritten": "멈추기 전까지 기록됨",
+      "unitsN": "플래시 메모리 {n}블록",
+      "unitsOf": "{n}블록 중 {d}블록",
+      "ckRevertable": "카메라가 원래 펌웨어를 보관하고 있음",
+      "ckNotRevertable": "이 ZFlashCore 빌드로는 이 플러그인을 되돌릴 수 없습니다.",
+      "degradedNote": "카메라에 있는 이 플러그인의 기록 두 개 중 하나가 손상되었습니다. 되돌리기는 아직 가능합니다. 빠른 시일 안에 되돌리세요.",
+      "flashImages": "펌웨어 이미지",
+      "imgMain": "메인 펌웨어(EG)",
+      "imgNand": "NAND 펌웨어(LI)",
+      "imgNone": "선택한 파일 없음",
+      "imgNandOff": "이 ZFlashCore 빌드는 NAND 펌웨어를 기록하지 않습니다.",
+      "flashNote": "언팩된 펌웨어의 EG 파일과 LI 파일을 각각 선택하세요. Nikon이 배포하는 펌웨어 파일은 패킹되고 암호화되어 있어 그대로는 기록할 수 없습니다.",
+      "flashBoot": "부트로더는 절대 기록되지 않습니다.",
+      "flashOnly": "언팩된 펌웨어만 지원합니다.",
+      "ckNoPatchFlash": "설치된 플러그인이 없음",
+      "ckImages": "기록하기 전에 카메라가 이미지를 확인함",
+      "flashTime": "두 이미지를 모두 플래시하는 데 약 5분이 걸립니다.",
+      "stCheck": "카메라의 펌웨어와 대조",
+      "stPrepare": "준비",
+      "stBackup": "원본 백업",
+      "stWritePatch": "플러그인 기록",
+      "stRestore": "원본 복원",
+      "stWriteImages": "이미지 기록",
+      "stCleanup": "정리",
+      "bytesOf": "{n} 중 {d}",
+      "legMain": "메인 펌웨어",
+      "legNand": "NAND 펌웨어",
+      "stop": "중지",
+      "stopping": "중지하는 중…",
+      "lostNow": "연결이 끊어졌습니다. 카메라는 스스로 작업을 계속합니다. 케이블을 다시 꽂으면 앱이 작업을 다시 지켜봅니다.",
+      "stopWaiting": "그만 기다리기",
+      "fNotStarted": "시작하지 못했습니다",
+      "fRefused": "변경된 것이 없습니다",
+      "fInterrupted": "작업이 완료되지 않았습니다",
+      "fInterruptedBody": "카메라의 펌웨어가 일부만 기록되었습니다. 카메라를 평소처럼 시작하지 마세요. ‘복구’를 실행하면 원래 펌웨어로 돌아갑니다.",
+      "fFlashBroken": "카메라의 펌웨어가 일부만 기록되었습니다. 카메라를 평소처럼 시작하지 마세요. 다시 플래시하세요.",
+      "fUnknown": "결과를 알 수 없음",
+      "fUnknownBody": "작업이 끝나기 전에 앱이 카메라를 놓쳤습니다. 카메라를 다시 연결하세요. 앱이 작업이 어떻게 끝났는지 읽어 ‘카메라’ 페이지에 표시합니다.",
+      "fStopped": "중지됨",
+      "fStoppedBody": "카메라가 아무것도 기록하기 전에 작업이 중지되었습니다.",
+      "fInternal": "ZFlashKit에서 문제가 발생했습니다",
+      "fInternalBody": "앱이 이 작업을 완료하지 못했습니다. 문제를 고칠 수 있도록 ‘로그’ 페이지의 ‘버그 신고’를 사용해 주세요.",
+      "rNoCamera": "카메라가 연결되어 있지 않습니다. 카메라로 전송된 것은 없습니다.",
+      "rBusy": "다른 프로그램이 카메라의 포트를 사용하고 있습니다. 그 프로그램을 닫고 다시 시도하세요. 카메라로 전송된 것은 없습니다.",
+      "rSilent": "카메라가 응답하지 않았습니다. 변경된 것은 없습니다.",
+      "rFile": "이 컴퓨터에서 파일을 읽을 수 없습니다.",
+      "rHelper": "이 ZFlashKit에는 카메라와 통신하는 구성 요소가 없습니다. 앱을 다시 설치하세요.",
+      "rTarget": "이 파일은 다른 카메라 또는 다른 펌웨어 버전용입니다.",
+      "rFormat": "이 ZFlashCore가 읽을 수 있는 플러그인 파일이 아닙니다. 이전 형식으로 만들어진 파일일 수 있습니다.",
+      "rDamaged": "카메라로 전송되는 도중 파일이 손상되었습니다. 다시 시도하세요.",
+      "rPreimage": "카메라의 펌웨어가 이 플러그인이 예상하는 상태가 아닙니다. 이미 수정되었거나 다른 버전일 수 있습니다.",
+      "rOccupied": "카메라에 이미 플러그인이 설치되어 있습니다. 먼저 되돌리세요.",
+      "rNothing": "카메라에 되돌릴 플러그인이 없습니다.",
+      "rSpace": "카메라에 이 플러그인을 위해 원래 펌웨어를 보관할 공간이 없습니다.",
+      "rUnavailable": "이 ZFlashCore 빌드로는 이 카메라에서 이 작업을 할 수 없습니다.",
+      "rCard": "카메라에 사용할 수 있는 메모리 카드가 없습니다. ZFlashCore가 들어 있는 카드를 다시 넣고 다시 시도하세요.",
+      "rCardFile": "카메라가 카드에 있는 파일을 읽지 못했습니다.",
+      "rImage": "카메라가 이 펌웨어 이미지를 사용할 수 없습니다. 이 카메라용으로 언팩된 이미지여야 합니다.",
+      "rWorking": "카메라가 다른 작업을 하고 있습니다.",
+      "rLost": "카메라가 기록을 시작하기 전에 연결이 끊어졌습니다.",
+      "rVerify": "카메라가 기록한 내용을 다시 읽었을 때 올바르지 않았습니다.",
+      "rOther": "카메라가 작업을 거부했습니다.",
+      "goRestore": "‘되돌리기’로 이동",
+      "goFlash": "‘플래시’로 이동",
+      "helperRow": "카메라 링크",
+      "quitTitle": "작업이 아직 실행 중입니다",
+      "quitChecking": "지금 종료하면 작업이 취소됩니다. 카메라는 아직 아무것도 기록하지 않았습니다.",
+      "quitWriting": "카메라가 펌웨어를 기록하고 있으며 스스로 계속 진행합니다. 지금 종료하면 앱이 작업이 어떻게 끝났는지 알려 드릴 수 없습니다. 카메라 전원을 끄지 마세요.",
+      "quitStay": "계속 실행",
+      "quitAnyway": "그래도 종료",
     },
     "pt": {
       "camera": "Câmera",
       "firmware": "Firmware",
-      "patch": "Escrever",
-      "revert": "Restaurar",
-      "patchLabel": "Patch",
+      "patch": "Instalar",
+      "revert": "Reverter",
+      "patchLabel": "Plugin",
       "flash": "Gravar",
       "advanced": "Avançado",
       "log": "Registro",
       "settings": "Ajustes",
       "noCamera": "Nenhuma câmera",
       "connected": "{m} conectada",
-      "restarting": "Reiniciando a câmera…",
       "fwVer": "Firmware {v}",
       "cont": "Continuar",
       "back": "Voltar",
       "tryAgain": "Tentar novamente",
       "ok": "OK",
-      "applied": "Aplicado",
+      "applied": "Instalado",
       "none": "Nenhum",
-      "on": "Ativada",
-      "off": "Desativada",
       "obHead": "Configurar a câmera · Etapa {n} de 6",
       "s1Title": "Escolha sua câmera",
       "s1Body": "Selecione a câmera que você quer configurar. As etapas e os arquivos de firmware a seguir são ajustados a este modelo.",
-      "soonTip": "Ainda não disponível, precisamos da sua ajuda",
+      "soonTip": "Em breve",
       "s2Title": "Conecte o cartão {c} a este computador",
       "s2Body": "Conecte um leitor de cartões a este computador e insira o cartão {c} que você vai usar na {m}. O app verifica se a câmera conseguirá lê-lo.",
       "s2TitleOut": "Retire o cartão do leitor de cartões",
@@ -2403,53 +3934,33 @@ const catalog = createCatalog<Messages>({
       "usbFound": "Câmera conectada: {m}",
       "tip": "Dica: da próxima vez você pode pular esta configuração. Basta iniciar a câmera no ZFlashCore com a combinação de botões e conectá-la a este computador.",
       "goneTitle": "Câmera desconectada",
-      "goneBody": "Conecte o cabo USB de novo e a câmera reaparecerá aqui. Se não aparecer, desligue a câmera e execute a configuração novamente.",
+      "goneBody": "Conecte o cabo USB de novo e a câmera reaparecerá aqui. Uma câmera que foi reiniciada com o próprio firmware não aparece mais no USB, o que é esperado. Para conectar de novo, inicie-a no modo firmware ou execute a configuração novamente.",
       "setupAgain": "Refazer a configuração…",
       "overUsb": "Conectada por USB",
-      "restartLine": "Reiniciando. Ela se reconectará sozinha.",
-      "battery": "Bateria",
-      "wp": "Proteção contra gravação do bootloader",
       "ovHint": "Escolha uma operação abaixo. Nada é gravado na câmera até você clicar em Iniciar.",
-      "patchDesc": "Aplica um arquivo de patch sobre o firmware que já está na câmera.",
-      "revertDesc": "Remove o patch aplicado e volta ao firmware anterior.",
-      "flashDesc": "Grava uma imagem de firmware completa na câmera.",
-      "fwImage": "Imagem de firmware",
-      "orBin": "Ou use um arquivo .bin deste computador",
+      "patchDesc": "Instala um plugin sobre o firmware que já está na câmera.",
+      "revertDesc": "Remove o plugin instalado e devolve a câmera ao firmware original.",
+      "flashDesc": "Grava imagens de firmware completas na câmera.",
       "chooseFile": "Escolher arquivo…",
       "beforeStart": "Antes de começar",
       "ckUsb": "Câmera conectada por USB",
-      "ckHand": "Arquivo escolhido manualmente. Confira se ele é destinado à {m}.",
-      "ckBuilt": "A imagem foi feita para a {m}",
-      "ckBatt": "O nível da bateria é suficiente",
-      "ckWp": "O bootloader está protegido contra gravação",
-      "ckWpOff": "A proteção contra gravação do bootloader está desativada",
-      "ack": "Vou manter a câmera conectada e ligada",
-      "patchStart": "Iniciar escrita",
-      "revertStart": "Iniciar restauração",
+      "ack": "A bateria está carregada, e vou manter a câmera conectada e ligada",
+      "patchStart": "Iniciar instalação",
+      "revertStart": "Iniciar reversão",
       "flashStart": "Iniciar gravação",
-      "patchIng": "Escrevendo…",
-      "revertIng": "Restaurando…",
+      "patchIng": "Instalando…",
+      "revertIng": "Revertendo…",
       "flashIng": "Gravando…",
       "progress": "Progresso",
-      "stBatt": "Verificar a bateria",
-      "stSum": "Verificar o checksum da imagem",
-      "stUp": "Enviar a imagem para a câmera",
-      "stErase": "Apagar a região de destino",
-      "stVerify": "Verificar a gravação",
-      "patchVerb": "Aplicar o patch",
-      "revertVerb": "Restaurar o backup",
-      "flashVerb": "Gravar a imagem",
-      "blSkip": "(região do bootloader ignorada)",
-      "blIncl": "(incluindo a região do bootloader)",
+      "stUp": "Enviar o arquivo para o cartão da câmera",
+      "stVerify": "Verificar",
       "dontDisc": "Não desconecte nem desligue a câmera.",
-      "patchDone": "Patch aplicado",
-      "revertDone": "Patch revertido",
+      "patchDone": "Plugin instalado",
+      "revertDone": "Plugin revertido",
       "flashDone": "Firmware gravado",
-      "patchDoneBody": "Retire a bateria e coloque-a de volta; depois pressione o botão de energia para reiniciar a câmera com o firmware modificado.",
-      "revertDoneBody": "A câmera voltou ao firmware anterior.",
+      "patchDoneBody": "Retire a bateria e coloque-a de volta; depois pressione o botão de energia para reiniciar a câmera com o plugin instalado.",
+      "revertDoneBody": "A câmera voltou ao firmware original. Reinicie-a para usá-la normalmente.",
       "flashDoneBody": "Reinicie a câmera para iniciar o novo firmware.",
-      "lostTitle": "Conexão perdida",
-      "lostBody": "A câmera foi desconectada enquanto o firmware era gravado. Reconecte a câmera e execute “{op}” novamente.",
       "logNote": "Tudo o que o ZFlashKit e o ZFlashCore fizeram nesta sessão, do mais antigo ao mais recente.",
       "general": "Geral",
       "appearance": "Aparência",
@@ -2459,52 +3970,190 @@ const catalog = createCatalog<Messages>({
       "dark": "Escuro",
       "language": "Idioma",
       "langDesc": "“Auto” segue o idioma deste computador.",
+      "checkUpdates": "Buscar atualizações ao iniciar",
+      "checkUpdatesDesc": "O ZFlashKit procura uma versão mais recente sempre que é iniciado.",
       "version": "Versão",
-      "wpDesc": "Bloqueia qualquer gravação na região do bootloader.",
-      "noteStored": "Este ajuste fica guardado na câmera.",
-      "noteLocked": "Bloqueado enquanto uma tarefa está em execução.",
-      "noteConnect": "Conecte uma câmera para alterar este ajuste.",
-      "mTitle": "Desativar a proteção contra gravação do bootloader?",
-      "mBody": "As gravações na região do bootloader deixarão de ser bloqueadas. Uma gravação incorreta ali pode inutilizar a câmera, sem recuperação por software.",
-      "keepOn": "Manter ativada",
-      "turnOff": "Desativar",
       "s2Card": "Use um cartão vazio ou com backup para evitar o pequeno risco de perda de dados.",
       "rzDl": "Baixando o ZFlashCore…",
-      "rzFail": "Não foi possível baixar o ZFlashCore. Escolha sua própria cópia.",
+      "rzFail": "Não foi possível baixar o ZFlashCore. Tente novamente ou escolha sua própria cópia.",
+      "rzOffline": "Não foi possível conectar ao servidor do ZFlashKit. Verifique a conexão com a internet e tente novamente, ou escolha sua própria cópia do ZFlashCore.",
+      "rzNone": "O servidor ainda não tem ZFlashCore para esta câmera. Escolha sua própria cópia.",
+      "rzApp": "O ZFlashCore desta câmera precisa de um ZFlashKit mais recente. Atualize o ZFlashKit ou escolha sua própria cópia.",
+      "rzDamaged": "O download não era o arquivo listado pelo servidor, por isso não foi usado. Tente novamente ou escolha sua própria cópia.",
+      "rzList": "Não foi possível verificar a lista de versões do ZFlashCore do servidor, por isso nada foi baixado. Tente novamente mais tarde ou escolha sua própria cópia.",
       "copy": "Copiar",
       "copied": "Copiado",
       "reportBug": "Relatar um erro",
       "license": "Licença",
       "disclaimer": "Aviso legal",
       "update": "Nova versão {v} disponível",
+      "updTitle": "O ZFlashKit {v} está disponível",
+      "updInstall": "Instalar e reiniciar",
+      "updLater": "Mais tarde",
+      "updPage": "Abrir a página de download",
+      "updProgress": "Baixando a atualização… {p}%",
+      "updFailed": "Não foi possível instalar a atualização. Tente novamente mais tarde.",
+      "updReady": "A atualização foi baixada. O ZFlashKit a instala ao reiniciar.",
+      "updRestart": "Reiniciar agora",
+      "updBusy": "Conclua primeiro a tarefa na câmera",
       "disclaimerBody": "O ZFlashKit é um projeto independente. Não é afiliado à Nikon nem conta com o endosso ou o suporte dela. É fornecido apenas para fins experimentais e educacionais. Você assume total responsabilidade por qualquer dano causado à sua câmera pelo uso do app ZFlashKit ou do ZFlashCore.",
+      "riskBody": "Gravar firmware pode danificar uma câmera de forma permanente e anular a garantia. O software é fornecido como está, sem nenhuma garantia.",
+      "agreeLine": "Aceito sacrificar minha câmera e assumo total responsabilidade por qualquer dano a ela.",
+      "agree": "Aceitar",
+      "exit": "Sair",
+      "found": "Câmera encontrada…",
+      "foundBusy": "Porta da câmera em uso",
+      "foundSilent": "A câmera não responde",
+      "usbReading": "Câmera encontrada. Lendo…",
+      "usbBusy": "A câmera está no USB, mas outro programa está usando a porta dela. Feche esse programa e o app se conectará sozinho.",
+      "usbSilent": "A câmera está no USB, mas não responde. Verifique se a luz dela está piscando, ou desligue-a e inicie-a de novo no modo firmware.",
+      "usbHelper": "Há uma câmera no USB, mas falta a esta cópia do ZFlashKit a parte que se comunica com ela. Reinstale o app.",
+      "usbHintMac": "Se o macOS perguntar se o acessório pode se conectar, escolha Permitir.",
+      "usbHintWin": "Na primeira vez, o Windows precisa de alguns segundos para configurar a conexão.",
+      "core": "ZFlashCore",
+      "coreDev": "versão de desenvolvimento",
+      "cardRow": "Cartão de memória na câmera",
+      "cardReady": "Pronto",
+      "cardMissing": "Não encontrado",
+      "interrupted": "Interrompido",
+      "unavailable": "Indisponível",
+      "unknown": "Desconhecido",
+      "refresh": "Atualizar dados",
+      "bnIntTitle": "Uma tarefa de plugin foi interrompida",
+      "bnIntBody": "O firmware da câmera está gravado só em parte. Não inicie a câmera normalmente até que ela seja recuperada.",
+      "bnBusyTitle": "A câmera está trabalhando",
+      "bnBusyBody": "Ela está executando uma tarefa que este app não iniciou. O app acompanha a tarefa e mostra o resultado aqui.",
+      "bnUnTitle": "Armazenamento de plugins indisponível",
+      "bnUnBody": "A câmera não consegue ler o armazenamento onde guarda o firmware original, por isso não é possível instalar nem reverter plugins. Grave imagens de firmware completas para recuperá-la.",
+      "bnPolicy": "Esta versão do ZFlashCore não grava nesta câmera ou nesta versão de firmware.",
+      "bnCoreOldTitle": "O ZFlashCore do cartão de memória está desatualizado",
+      "bnCoreOldBody": "A câmera está executando o ZFlashCore {have}. Esta versão do ZFlashKit funciona com o ZFlashCore {want}. Execute a configuração novamente para colocar o ZFlashCore correspondente no cartão de memória.",
+      "bnCoreNewTitle": "O ZFlashKit está desatualizado",
+      "bnCoreNewBody": "A câmera está executando o ZFlashCore {have}. Esta versão do ZFlashKit funciona com o ZFlashCore {want}. Instale a versão mais recente do ZFlashKit.",
+      "recoverNow": "Recuperar…",
+      "offPatched": "Reverta primeiro o plugin instalado",
+      "offNoPatch": "Não há nenhum plugin para reverter",
+      "offBusy": "A câmera está executando uma tarefa",
+      "offUnavailable": "O armazenamento de plugins da câmera está indisponível",
+      "offPolicy": "Esta versão do ZFlashCore não grava nesta câmera",
+      "offCore": "O ZFlashCore da câmera não corresponde a esta versão do ZFlashKit",
+      "offNoFlash": "Esta versão do ZFlashCore não grava imagens de firmware",
+      "patchFile": "Arquivo de plugin",
+      "onCard": "No cartão da câmera",
+      "listing": "Lendo o cartão da câmera…",
+      "orPatch": "Ou use um arquivo .zplugin deste computador",
+      "pluginsRow": "Obtenha plugins na página de versões",
+      "pluginsOpen": "Abrir página",
+      "ckCard": "O cartão de memória na câmera está pronto",
+      "ckCardNo": "Nenhum cartão de memória encontrado na câmera. O arquivo é enviado primeiro para o cartão.",
+      "ckFits": "O plugin foi feito para a {m}, firmware {v}",
+      "ckFitsNo": "Este plugin foi feito para a {m}, firmware {v}. A câmera vai recusá-lo.",
+      "ckFitsUnknown": "O plugin foi feito para a {m}, firmware {v}. A câmera o verifica antes de gravar.",
+      "ckInvalid": "Este não é um arquivo de plugin que o ZFlashCore consiga ler.",
+      "ckDamaged": "Este arquivo de plugin está danificado: o conteúdo dele não corresponde ao próprio checksum. Obtenha uma nova cópia dele.",
+      "ckOnCard": "A câmera verifica este arquivo antes de gravar",
+      "ckNoPatch": "Nenhum plugin instalado ainda",
+      "ckNand": "Este plugin altera o firmware NAND, que esta versão do ZFlashCore não grava. A câmera vai recusá-lo.",
+      "recover": "Recuperar",
+      "recoverDesc": "Uma instalação ou uma reversão foi interrompida. “Recuperar” devolve a câmera ao firmware original a partir da cópia que ela guardou.",
+      "recoverStart": "Iniciar recuperação",
+      "recoverIng": "Recuperando…",
+      "installed": "Plugin na câmera",
+      "rowSize": "Tamanho",
+      "rowWritten": "Gravado antes de parar",
+      "unitsN": "{n} blocos de memória flash",
+      "unitsOf": "{d} de {n} blocos",
+      "ckRevertable": "A câmera guardou o firmware original",
+      "ckNotRevertable": "Esta versão do ZFlashCore não consegue reverter este plugin.",
+      "degradedNote": "Um dos dois registros que a câmera mantém deste plugin está danificado. A reversão ainda funciona. Faça-a logo.",
+      "flashImages": "Imagens de firmware",
+      "imgMain": "Firmware principal (EG)",
+      "imgNand": "Firmware NAND (LI)",
+      "imgNone": "Nenhum arquivo escolhido",
+      "imgNandOff": "Esta versão do ZFlashCore não grava o firmware NAND.",
+      "flashNote": "Escolha os arquivos EG e LI separados de um firmware desempacotado. O arquivo de firmware que a Nikon publica é empacotado e criptografado, e não pode ser gravado como está.",
+      "flashBoot": "O bootloader nunca é gravado.",
+      "flashOnly": "Somente firmware desempacotado.",
+      "ckNoPatchFlash": "Nenhum plugin instalado",
+      "ckImages": "A câmera verifica as imagens antes de gravar",
+      "flashTime": "Gravar as duas imagens leva cerca de cinco minutos.",
+      "stCheck": "Conferir com o firmware da câmera",
+      "stPrepare": "Preparar",
+      "stBackup": "Fazer backup do original",
+      "stWritePatch": "Gravar o plugin",
+      "stRestore": "Restaurar o original",
+      "stWriteImages": "Gravar as imagens",
+      "stCleanup": "Limpar",
+      "bytesOf": "{d} de {n}",
+      "legMain": "Firmware principal",
+      "legNand": "Firmware NAND",
+      "stop": "Parar",
+      "stopping": "Parando…",
+      "lostNow": "Conexão perdida. A câmera continua trabalhando sozinha. Conecte o cabo de novo e o app voltará a acompanhá-la.",
+      "stopWaiting": "Parar de esperar",
+      "fNotStarted": "Não foi possível iniciar",
+      "fRefused": "Nada foi alterado",
+      "fInterrupted": "A tarefa não terminou",
+      "fInterruptedBody": "O firmware da câmera está gravado só em parte. Não inicie a câmera normalmente. “Recuperar” a devolve ao firmware original.",
+      "fFlashBroken": "O firmware da câmera está gravado só em parte. Não inicie a câmera normalmente. Grave o firmware novamente.",
+      "fUnknown": "Resultado desconhecido",
+      "fUnknownBody": "O app perdeu a câmera antes de a tarefa terminar. Conecte a câmera de novo: o app lê como a tarefa terminou e mostra na página Câmera.",
+      "fStopped": "Parado",
+      "fStoppedBody": "A tarefa foi parada antes de a câmera gravar qualquer coisa.",
+      "fInternal": "Algo deu errado no ZFlashKit",
+      "fInternalBody": "O app não conseguiu concluir isto. Use “Relatar um erro” na página Registro para que isso possa ser corrigido.",
+      "rNoCamera": "A câmera não está conectada. Nada foi enviado a ela.",
+      "rBusy": "Outro programa está usando a porta da câmera. Feche-o e tente novamente. Nada foi enviado à câmera.",
+      "rSilent": "A câmera não respondeu. Nada foi alterado.",
+      "rFile": "Não foi possível ler o arquivo neste computador.",
+      "rHelper": "Falta a esta cópia do ZFlashKit a parte que se comunica com a câmera. Reinstale o app.",
+      "rTarget": "Este arquivo foi feito para outra câmera ou outra versão de firmware.",
+      "rFormat": "Este não é um arquivo de plugin que este ZFlashCore consiga ler. Ele pode ter sido feito em um formato mais antigo.",
+      "rDamaged": "O arquivo foi danificado a caminho da câmera. Tente novamente.",
+      "rPreimage": "O firmware da câmera não está no estado que este plugin espera. Ele pode já ter sido modificado ou ser de outra versão.",
+      "rOccupied": "Já existe um plugin instalado na câmera. Reverta-o primeiro.",
+      "rNothing": "Não há nenhum plugin na câmera para reverter.",
+      "rSpace": "A câmera não tem espaço para guardar o firmware original para este plugin.",
+      "rUnavailable": "Esta versão do ZFlashCore não consegue fazer isto nesta câmera.",
+      "rCard": "A câmera não tem um cartão de memória que possa usar. Coloque de volta o cartão com o ZFlashCore e tente novamente.",
+      "rCardFile": "A câmera não conseguiu ler o arquivo no cartão dela.",
+      "rImage": "A câmera não pode usar esta imagem de firmware. Ela precisa ser uma imagem desempacotada para esta câmera.",
+      "rWorking": "A câmera está ocupada com outra tarefa.",
+      "rLost": "A conexão foi perdida antes de a câmera começar a gravar.",
+      "rVerify": "O que a câmera gravou não foi lido de volta corretamente.",
+      "rOther": "A câmera recusou a tarefa.",
+      "goRestore": "Ir para Reverter",
+      "goFlash": "Ir para Gravar",
+      "helperRow": "Ligação com a câmera",
+      "quitTitle": "Uma tarefa ainda está em execução",
+      "quitChecking": "Se você sair agora, a tarefa será abandonada. A câmera ainda não gravou nada.",
+      "quitWriting": "A câmera está gravando o firmware dela e continuará sozinha. Se você sair agora, o app não estará aqui para dizer como terminou. Não desligue a câmera.",
+      "quitStay": "Continuar executando",
+      "quitAnyway": "Sair mesmo assim",
     },
     "ru": {
       "camera": "Камера",
       "firmware": "Прошивка",
-      "patch": "Запись",
-      "revert": "Восстановление",
-      "patchLabel": "Патч",
+      "patch": "Установка",
+      "revert": "Откат",
+      "patchLabel": "Плагин",
       "flash": "Перепрошивка",
       "advanced": "Дополнительно",
       "log": "Журнал",
       "settings": "Настройки",
       "noCamera": "Нет камеры",
       "connected": "{m} подключена",
-      "restarting": "Камера перезапускается…",
       "fwVer": "Прошивка {v}",
       "cont": "Продолжить",
       "back": "Назад",
       "tryAgain": "Повторить",
       "ok": "OK",
-      "applied": "Применён",
+      "applied": "Установлен",
       "none": "Нет",
-      "on": "Вкл.",
-      "off": "Выкл.",
       "obHead": "Настройка камеры · Шаг {n} из 6",
       "s1Title": "Выберите камеру",
       "s1Body": "Выберите камеру, которую хотите настроить. Дальнейшие шаги и файлы прошивки подбираются под эту модель.",
-      "soonTip": "Пока недоступно, нужна ваша помощь",
+      "soonTip": "Скоро",
       "s2Title": "Подключите карту {c} к этому компьютеру",
       "s2Body": "Подключите кардридер к этому компьютеру и вставьте карту {c}, которую будете использовать в {m}. Приложение проверит, сможет ли камера её прочитать.",
       "s2TitleOut": "Извлеките карту из кардридера",
@@ -2579,53 +4228,33 @@ const catalog = createCatalog<Messages>({
       "usbFound": "Камера подключена: {m}",
       "tip": "Совет: в следующий раз эту настройку можно пропустить. Просто запустите камеру в ZFlashCore комбинацией кнопок и подключите её к этому компьютеру.",
       "goneTitle": "Камера отключена",
-      "goneBody": "Подключите кабель USB снова, и камера опять появится здесь. Если этого не произошло, выключите камеру и пройдите настройку ещё раз.",
+      "goneBody": "Подключите кабель USB снова, и камера опять появится здесь. Камера, перезапущенная в собственную прошивку, больше не видна по USB, и это нормально. Чтобы подключиться снова, запустите её в режиме прошивки или пройдите настройку ещё раз.",
       "setupAgain": "Пройти настройку заново…",
       "overUsb": "Подключена по USB",
-      "restartLine": "Перезапускается. Подключится сама.",
-      "battery": "Аккумулятор",
-      "wp": "Защита загрузчика от записи",
       "ovHint": "Выберите операцию ниже. В камеру ничего не записывается, пока вы не нажмёте «Начать».",
-      "patchDesc": "Применяет файл патча поверх прошивки, уже установленной в камере.",
-      "revertDesc": "Удаляет применённый патч и возвращает прежнюю прошивку.",
-      "flashDesc": "Записывает в камеру полный образ прошивки.",
-      "fwImage": "Образ прошивки",
-      "orBin": "Или используйте файл .bin с этого компьютера",
+      "patchDesc": "Устанавливает плагин поверх прошивки, которая уже есть в камере.",
+      "revertDesc": "Удаляет установленный плагин и возвращает камеру к исходной прошивке.",
+      "flashDesc": "Записывает в камеру полные образы прошивки.",
       "chooseFile": "Выбрать файл…",
       "beforeStart": "Перед началом",
       "ckUsb": "Камера подключена по USB",
-      "ckHand": "Файл выбран вручную. Убедитесь, что он предназначен для {m}.",
-      "ckBuilt": "Образ собран для {m}",
-      "ckBatt": "Заряда аккумулятора достаточно",
-      "ckWp": "Загрузчик защищён от записи",
-      "ckWpOff": "Защита загрузчика от записи отключена",
-      "ack": "Я не буду отключать и выключать камеру",
-      "patchStart": "Начать запись",
-      "revertStart": "Начать восстановление",
+      "ack": "Аккумулятор заряжен, и я не буду отключать и выключать камеру",
+      "patchStart": "Начать установку",
+      "revertStart": "Начать откат",
       "flashStart": "Начать перепрошивку",
-      "patchIng": "Запись…",
-      "revertIng": "Восстановление…",
+      "patchIng": "Установка…",
+      "revertIng": "Откат…",
       "flashIng": "Перепрошивка…",
       "progress": "Ход выполнения",
-      "stBatt": "Проверка аккумулятора",
-      "stSum": "Проверка контрольной суммы образа",
-      "stUp": "Загрузка образа в камеру",
-      "stErase": "Стирание целевой области",
-      "stVerify": "Проверка записи",
-      "patchVerb": "Применение патча",
-      "revertVerb": "Восстановление резервной копии",
-      "flashVerb": "Запись образа",
-      "blSkip": "(область загрузчика пропущена)",
-      "blIncl": "(включая область загрузчика)",
+      "stUp": "Отправка файла на карту камеры",
+      "stVerify": "Проверка",
       "dontDisc": "Не отключайте и не выключайте камеру.",
-      "patchDone": "Патч применён",
-      "revertDone": "Патч отменён",
+      "patchDone": "Плагин установлен",
+      "revertDone": "Откат плагина выполнен",
       "flashDone": "Прошивка записана",
-      "patchDoneBody": "Извлеките аккумулятор и вставьте его обратно, затем нажмите кнопку питания, чтобы камера запустилась с пропатченной прошивкой.",
-      "revertDoneBody": "Камера вернулась к прежней прошивке.",
+      "patchDoneBody": "Извлеките аккумулятор и вставьте его обратно, затем нажмите кнопку питания, чтобы камера запустилась с установленным плагином.",
+      "revertDoneBody": "Камера вернулась к исходной прошивке. Перезапустите её, чтобы пользоваться ею как обычно.",
       "flashDoneBody": "Перезапустите камеру, чтобы загрузить новую прошивку.",
-      "lostTitle": "Соединение потеряно",
-      "lostBody": "Камера была отключена во время записи прошивки. Подключите камеру снова и повторите операцию «{op}».",
       "logNote": "Всё, что ZFlashKit и ZFlashCore сделали за этот сеанс; последние записи внизу.",
       "general": "Основные",
       "appearance": "Оформление",
@@ -2635,52 +4264,190 @@ const catalog = createCatalog<Messages>({
       "dark": "Тёмное",
       "language": "Язык",
       "langDesc": "«Авто» следует языку этого компьютера.",
+      "checkUpdates": "Проверять обновления при запуске",
+      "checkUpdatesDesc": "ZFlashKit ищет более новую версию при каждом запуске.",
       "version": "Версия",
-      "wpDesc": "Блокирует любую запись в область загрузчика.",
-      "noteStored": "Эта настройка хранится в камере.",
-      "noteLocked": "Заблокировано, пока выполняется задание.",
-      "noteConnect": "Подключите камеру, чтобы изменить эту настройку.",
-      "mTitle": "Отключить защиту загрузчика от записи?",
-      "mBody": "Запись в область загрузчика больше не будет блокироваться. Ошибочная запись туда может превратить камеру в «кирпич», и программно это не исправить.",
-      "keepOn": "Оставить включённой",
-      "turnOff": "Отключить",
       "s2Card": "Используйте пустую карту или карту с резервной копией: есть небольшой риск потери данных.",
       "rzDl": "Загрузка ZFlashCore…",
-      "rzFail": "Не удалось загрузить ZFlashCore. Выберите собственную копию.",
+      "rzFail": "Не удалось загрузить ZFlashCore. Повторите попытку или выберите собственную копию.",
+      "rzOffline": "Не удалось связаться с сервером ZFlashKit. Проверьте подключение к интернету и повторите попытку или выберите собственную копию ZFlashCore.",
+      "rzNone": "На сервере пока нет ZFlashCore для этой камеры. Выберите собственную копию.",
+      "rzApp": "Для ZFlashCore этой камеры нужна более новая версия ZFlashKit. Обновите ZFlashKit или выберите собственную копию.",
+      "rzDamaged": "Загруженный файл не совпал с тем, что указан на сервере, поэтому он не был использован. Повторите попытку или выберите собственную копию.",
+      "rzList": "Не удалось проверить список сборок ZFlashCore с сервера, поэтому ничего не загружено. Повторите попытку позже или выберите собственную копию.",
       "copy": "Скопировать",
       "copied": "Скопировано",
       "reportBug": "Сообщить об ошибке",
       "license": "Лицензия",
       "disclaimer": "Отказ от ответственности",
       "update": "Доступна новая версия {v}",
+      "updTitle": "Доступен ZFlashKit {v}",
+      "updInstall": "Установить и перезапустить",
+      "updLater": "Позже",
+      "updPage": "Открыть страницу загрузки",
+      "updProgress": "Загрузка обновления… {p} %",
+      "updFailed": "Не удалось установить обновление. Повторите попытку позже.",
+      "updReady": "Обновление загружено. ZFlashKit установит его при перезапуске.",
+      "updRestart": "Перезапустить сейчас",
+      "updBusy": "Сначала завершите операцию на камере",
       "disclaimerBody": "ZFlashKit является независимым проектом. Он не связан с компанией Nikon, не одобрен и не поддерживается ею. Приложение предназначено только для экспериментов и обучения. Вы несёте полную ответственность за любой ущерб, причинённый камере в результате использования приложения ZFlashKit или ZFlashCore.",
+      "riskBody": "Запись прошивки может необратимо повредить камеру и лишить её гарантии. Программа предоставляется «как есть», без каких-либо гарантий.",
+      "agreeLine": "Мне не жаль пожертвовать своей камерой, и я беру на себя полную ответственность за любые её повреждения.",
+      "agree": "Принять",
+      "exit": "Выйти",
+      "found": "Камера найдена…",
+      "foundBusy": "Порт камеры занят",
+      "foundSilent": "Камера не отвечает",
+      "usbReading": "Камера найдена. Чтение данных…",
+      "usbBusy": "Камера подключена по USB, но её порт использует другая программа. Закройте эту программу, и приложение подключится само.",
+      "usbSilent": "Камера подключена по USB, но не отвечает. Проверьте, мигает ли её индикатор, или выключите её и снова запустите в режиме прошивки.",
+      "usbHelper": "Камера подключена по USB, но в этой копии ZFlashKit нет компонента, который с ней общается. Переустановите приложение.",
+      "usbHintMac": "Если macOS спросит, разрешить ли подключение аксессуара, выберите «Разрешить».",
+      "usbHintWin": "В первый раз Windows нужно несколько секунд, чтобы настроить подключение.",
+      "core": "ZFlashCore",
+      "coreDev": "сборка для разработки",
+      "cardRow": "Карта памяти в камере",
+      "cardReady": "Готова",
+      "cardMissing": "Не найдена",
+      "interrupted": "Прервано",
+      "unavailable": "Недоступно",
+      "unknown": "Неизвестно",
+      "refresh": "Обновить данные",
+      "bnIntTitle": "Задание с плагином было прервано",
+      "bnIntBody": "Прошивка камеры записана частично. Не запускайте камеру в обычном режиме, пока она не будет восстановлена.",
+      "bnBusyTitle": "Камера занята",
+      "bnBusyBody": "Она выполняет задание, которое запустило не это приложение. Приложение следит за ним и покажет результат здесь.",
+      "bnUnTitle": "Хранилище плагинов недоступно",
+      "bnUnBody": "Камера не может прочитать хранилище, в котором держит исходную прошивку, поэтому плагины нельзя ни установить, ни откатить. Чтобы восстановить камеру, перепрошейте её полными образами прошивки.",
+      "bnPolicy": "Эта сборка ZFlashCore не выполняет запись на этой камере или с этой версией прошивки.",
+      "bnCoreOldTitle": "ZFlashCore на карте памяти устарел",
+      "bnCoreOldBody": "На камере работает ZFlashCore {have}. Эта версия ZFlashKit работает с ZFlashCore {want}. Пройдите настройку заново, чтобы записать подходящий ZFlashCore на карту памяти.",
+      "bnCoreNewTitle": "ZFlashKit устарел",
+      "bnCoreNewBody": "На камере работает ZFlashCore {have}. Эта версия ZFlashKit работает с ZFlashCore {want}. Установите последнюю версию ZFlashKit.",
+      "recoverNow": "Восстановить…",
+      "offPatched": "Сначала откатите установленный плагин",
+      "offNoPatch": "Нет плагина, который можно откатить",
+      "offBusy": "Камера выполняет задание",
+      "offUnavailable": "Хранилище плагинов камеры недоступно",
+      "offPolicy": "Эта сборка ZFlashCore не выполняет запись на этой камере",
+      "offCore": "ZFlashCore на камере не подходит к этой версии ZFlashKit",
+      "offNoFlash": "Эта сборка ZFlashCore не записывает образы прошивки",
+      "patchFile": "Файл плагина",
+      "onCard": "На карте камеры",
+      "listing": "Чтение карты камеры…",
+      "orPatch": "Или используйте файл .zplugin с этого компьютера",
+      "pluginsRow": "Плагины можно получить на странице релизов",
+      "pluginsOpen": "Открыть страницу",
+      "ckCard": "Карта памяти в камере готова",
+      "ckCardNo": "Карта памяти в камере не найдена. Файл сначала отправляется на неё.",
+      "ckFits": "Плагин предназначен для {m}, прошивка {v}",
+      "ckFitsNo": "Этот плагин предназначен для {m}, прошивка {v}. Камера его отклонит.",
+      "ckFitsUnknown": "Плагин предназначен для {m}, прошивка {v}. Камера проверяет его перед записью.",
+      "ckInvalid": "Это не файл плагина, который может прочитать ZFlashCore.",
+      "ckDamaged": "Этот файл плагина повреждён: его содержимое не совпадает с его собственной контрольной суммой. Получите новую копию файла.",
+      "ckOnCard": "Камера проверяет этот файл перед записью",
+      "ckNoPatch": "Плагин ещё не установлен",
+      "ckNand": "Этот плагин изменяет прошивку NAND, которую эта сборка ZFlashCore не записывает. Камера его отклонит.",
+      "recover": "Восстановление",
+      "recoverDesc": "Установка или откат были прерваны. «Восстановление» возвращает камеру к исходной прошивке из копии, которую она сохранила.",
+      "recoverStart": "Начать восстановление",
+      "recoverIng": "Восстановление…",
+      "installed": "Плагин в камере",
+      "rowSize": "Размер",
+      "rowWritten": "Записано до остановки",
+      "unitsN": "Блоков флеш-памяти: {n}",
+      "unitsOf": "Блоков: {d} из {n}",
+      "ckRevertable": "Камера сохранила исходную прошивку",
+      "ckNotRevertable": "Эта сборка ZFlashCore не может откатить этот плагин.",
+      "degradedNote": "Одна из двух записей камеры об этом плагине повреждена. Откат пока работает. Выполните его в ближайшее время.",
+      "flashImages": "Образы прошивки",
+      "imgMain": "Основная прошивка (EG)",
+      "imgNand": "Прошивка NAND (LI)",
+      "imgNone": "Файл не выбран",
+      "imgNandOff": "Эта сборка ZFlashCore не записывает прошивку NAND.",
+      "flashNote": "Выберите отдельные файлы EG и LI распакованной прошивки. Файл прошивки, который публикует Nikon, упакован и зашифрован, и записать его в таком виде нельзя.",
+      "flashBoot": "Загрузчик никогда не записывается.",
+      "flashOnly": "Только распакованная прошивка.",
+      "ckNoPatchFlash": "Плагин не установлен",
+      "ckImages": "Камера проверяет образы перед записью",
+      "flashTime": "Перепрошивка обоими образами занимает около пяти минут.",
+      "stCheck": "Сверка с прошивкой камеры",
+      "stPrepare": "Подготовка",
+      "stBackup": "Резервное копирование оригинала",
+      "stWritePatch": "Запись плагина",
+      "stRestore": "Восстановление оригинала",
+      "stWriteImages": "Запись образов",
+      "stCleanup": "Очистка",
+      "bytesOf": "{d} из {n}",
+      "legMain": "Основная прошивка",
+      "legNand": "Прошивка NAND",
+      "stop": "Остановить",
+      "stopping": "Остановка…",
+      "lostNow": "Соединение потеряно. Камера продолжает работать сама. Подключите кабель снова, и приложение продолжит следить за ней.",
+      "stopWaiting": "Прекратить ожидание",
+      "fNotStarted": "Не удалось начать",
+      "fRefused": "Ничего не изменено",
+      "fInterrupted": "Задание не завершено",
+      "fInterruptedBody": "Прошивка камеры записана частично. Не запускайте камеру в обычном режиме. «Восстановление» вернёт её к исходной прошивке.",
+      "fFlashBroken": "Прошивка камеры записана частично. Не запускайте камеру в обычном режиме. Выполните перепрошивку ещё раз.",
+      "fUnknown": "Результат неизвестен",
+      "fUnknownBody": "Приложение потеряло камеру до окончания задания. Подключите камеру снова: приложение узнает, чем закончилось задание, и покажет это на странице «Камера».",
+      "fStopped": "Остановлено",
+      "fStoppedBody": "Задание остановлено до того, как камера что-либо записала.",
+      "fInternal": "В ZFlashKit что-то пошло не так",
+      "fInternalBody": "Приложению не удалось это выполнить. Нажмите «Сообщить об ошибке» на странице «Журнал», чтобы это можно было исправить.",
+      "rNoCamera": "Камера не подключена. Ей ничего не было отправлено.",
+      "rBusy": "Порт камеры использует другая программа. Закройте её и повторите попытку. В камеру ничего не было отправлено.",
+      "rSilent": "Камера не ответила. Ничего не изменено.",
+      "rFile": "Не удалось прочитать файл на этом компьютере.",
+      "rHelper": "В этой копии ZFlashKit нет компонента, который общается с камерой. Переустановите приложение.",
+      "rTarget": "Этот файл предназначен для другой камеры или другой версии прошивки.",
+      "rFormat": "Это не файл плагина, который может прочитать эта ZFlashCore. Возможно, он создан в более старом формате.",
+      "rDamaged": "Файл был повреждён по пути в камеру. Повторите попытку.",
+      "rPreimage": "Прошивка камеры не в том состоянии, которого ожидает этот плагин. Возможно, она уже изменена или это другая версия.",
+      "rOccupied": "В камере уже установлен плагин. Сначала откатите его.",
+      "rNothing": "В камере нет плагина, который можно откатить.",
+      "rSpace": "В камере недостаточно места, чтобы сохранить исходную прошивку для этого плагина.",
+      "rUnavailable": "Эта сборка ZFlashCore не может сделать это на этой камере.",
+      "rCard": "В камере нет карты памяти, которую она может использовать. Вставьте карту с ZFlashCore обратно и повторите попытку.",
+      "rCardFile": "Камере не удалось прочитать файл на своей карте.",
+      "rImage": "Камера не может использовать этот образ прошивки. Нужен распакованный образ для этой камеры.",
+      "rWorking": "Камера занята другим заданием.",
+      "rLost": "Соединение было потеряно до того, как камера начала запись.",
+      "rVerify": "Данные, записанные камерой, при обратном чтении не совпали.",
+      "rOther": "Камера отклонила задание.",
+      "goRestore": "Перейти к откату",
+      "goFlash": "Перейти к перепрошивке",
+      "helperRow": "Связь с камерой",
+      "quitTitle": "Задание ещё выполняется",
+      "quitChecking": "Если выйти сейчас, задание будет прекращено. Камера ещё ничего не записала.",
+      "quitWriting": "Камера записывает прошивку и продолжит сама. Если выйти сейчас, приложение не сможет сообщить вам, чем всё закончилось. Не выключайте камеру.",
+      "quitStay": "Продолжить работу",
+      "quitAnyway": "Всё равно выйти",
     },
     "zh-Hans": {
       "camera": "相机",
       "firmware": "固件",
-      "patch": "写入",
-      "revert": "还原",
-      "patchLabel": "补丁",
+      "patch": "安装",
+      "revert": "卸载",
+      "patchLabel": "插件",
       "flash": "刷写",
       "advanced": "高级",
       "log": "日志",
       "settings": "设置",
       "noCamera": "未连接相机",
       "connected": "{m} 已连接",
-      "restarting": "相机正在重启…",
       "fwVer": "固件 {v}",
       "cont": "继续",
       "back": "返回",
       "tryAgain": "重试",
       "ok": "好",
-      "applied": "已应用",
+      "applied": "已安装",
       "none": "无",
-      "on": "开",
-      "off": "关",
       "obHead": "设置相机 · 第 {n} 步，共 6 步",
       "s1Title": "选择你的相机",
       "s1Body": "选择要设置的相机。后续步骤和固件文件都会与该机型匹配。",
-      "soonTip": "暂不可用，需要你的帮助",
+      "soonTip": "即将推出",
       "s2Title": "将 {c} 卡连接到这台电脑",
       "s2Body": "把读卡器连接到这台电脑，然后插入要用在 {m} 上的 {c} 卡。应用会检查相机能否读取这张卡。",
       "s2TitleOut": "从读卡器中取出存储卡",
@@ -2755,53 +4522,33 @@ const catalog = createCatalog<Messages>({
       "usbFound": "相机已连接：{m}",
       "tip": "提示：下次可以跳过这段设置。只需用按键组合让相机进入 ZFlashCore，再连接到这台电脑即可。",
       "goneTitle": "相机已断开连接",
-      "goneBody": "重新插上 USB 线，相机就会重新出现在这里。如果没有出现，请关闭相机并重新运行设置。",
+      "goneBody": "重新插上 USB 线，相机就会重新出现在这里。相机重启进入自身固件后不再出现在 USB 上，这是正常的。要再次连接，请以固件模式启动相机，或重新运行设置。",
       "setupAgain": "重新运行设置…",
       "overUsb": "已通过 USB 连接",
-      "restartLine": "正在重启，稍后会自动重新连接。",
-      "battery": "电池",
-      "wp": "引导程序写保护",
       "ovHint": "请在下方选择一项操作。在你点击“开始”之前，不会向相机写入任何内容。",
-      "patchDesc": "在相机现有固件的基础上应用补丁文件。",
-      "revertDesc": "移除已应用的补丁，恢复到之前的固件。",
+      "patchDesc": "在相机现有固件的基础上安装插件。",
+      "revertDesc": "移除已安装的插件，让相机回到原始固件。",
       "flashDesc": "向相机写入完整的固件镜像。",
-      "fwImage": "固件镜像",
-      "orBin": "或使用这台电脑上的 .bin 文件",
       "chooseFile": "选择文件…",
       "beforeStart": "开始之前",
       "ckUsb": "相机已通过 USB 连接",
-      "ckHand": "文件为手动选择，请确认它适用于 {m}。",
-      "ckBuilt": "镜像适用于 {m}",
-      "ckBatt": "电池电量充足",
-      "ckWp": "引导程序已写保护",
-      "ckWpOff": "引导程序写保护已关闭",
-      "ack": "我会让相机保持连接并保持开机",
-      "patchStart": "开始写入",
-      "revertStart": "开始还原",
+      "ack": "电池已充好电，我会让相机保持连接并保持开机",
+      "patchStart": "开始安装",
+      "revertStart": "开始卸载",
       "flashStart": "开始刷写",
-      "patchIng": "正在写入…",
-      "revertIng": "正在还原…",
+      "patchIng": "正在安装…",
+      "revertIng": "正在卸载…",
       "flashIng": "正在刷写…",
       "progress": "进度",
-      "stBatt": "检查电池",
-      "stSum": "校验镜像校验和",
-      "stUp": "将镜像上传到相机",
-      "stErase": "擦除目标区域",
-      "stVerify": "校验写入结果",
-      "patchVerb": "应用补丁",
-      "revertVerb": "恢复备份",
-      "flashVerb": "写入镜像",
-      "blSkip": "（跳过引导程序区域）",
-      "blIncl": "（包括引导程序区域）",
+      "stUp": "将文件发送到相机的存储卡",
+      "stVerify": "校验",
       "dontDisc": "请勿断开连接或关闭相机。",
-      "patchDone": "补丁已应用",
-      "revertDone": "补丁已还原",
+      "patchDone": "插件已安装",
+      "revertDone": "插件已卸载",
       "flashDone": "固件已写入",
-      "patchDoneBody": "取出电池再装回去，然后按电源按钮，让相机以打过补丁的固件重新启动。",
-      "revertDoneBody": "相机已恢复到之前的固件。",
+      "patchDoneBody": "取出电池再装回去，然后按电源按钮，让相机在装有插件的状态下重新启动。",
+      "revertDoneBody": "相机已回到原始固件。重启相机即可正常使用。",
       "flashDoneBody": "重启相机以启动新固件。",
-      "lostTitle": "连接已中断",
-      "lostBody": "写入固件时相机断开了连接。请重新连接相机，然后再次执行“{op}”。",
       "logNote": "ZFlashKit 和 ZFlashCore 在本次会话中执行的所有操作，最新的在最后。",
       "general": "通用",
       "appearance": "外观",
@@ -2811,52 +4558,190 @@ const catalog = createCatalog<Messages>({
       "dark": "深色",
       "language": "语言",
       "langDesc": "“自动”会跟随这台电脑的语言。",
+      "checkUpdates": "启动时检查更新",
+      "checkUpdatesDesc": "ZFlashKit 每次启动时会查找新版本。",
       "version": "版本",
-      "wpDesc": "阻止对引导程序区域的一切写入。",
-      "noteStored": "此设置保存在相机中。",
-      "noteLocked": "任务运行期间已锁定。",
-      "noteConnect": "连接相机后才能更改此设置。",
-      "mTitle": "要关闭引导程序写保护吗？",
-      "mBody": "对引导程序区域的写入将不再被阻止。一旦写入出错，相机可能变砖，而且无法通过软件恢复。",
-      "keepOn": "保持开启",
-      "turnOff": "关闭",
       "s2Card": "请使用空卡或已备份的卡，以免万一丢失数据。",
       "rzDl": "正在下载 ZFlashCore…",
-      "rzFail": "ZFlashCore 下载失败。请选择你自己准备的文件。",
+      "rzFail": "ZFlashCore 下载失败。请重试，或选择你自己准备的文件。",
+      "rzOffline": "无法连接 ZFlashKit 服务器。请检查网络连接后重试，或选择你自己准备的 ZFlashCore 文件。",
+      "rzNone": "服务器上还没有适用于这台相机的 ZFlashCore。请选择你自己准备的文件。",
+      "rzApp": "这台相机的 ZFlashCore 需要更新版本的 ZFlashKit。请更新 ZFlashKit，或选择你自己准备的文件。",
+      "rzDamaged": "下载到的文件与服务器列出的不一致，因此没有使用。请重试，或选择你自己准备的文件。",
+      "rzList": "无法验证服务器的 ZFlashCore 版本列表，因此没有下载任何内容。请稍后重试，或选择你自己准备的文件。",
       "copy": "复制",
       "copied": "已复制",
       "reportBug": "报告问题",
       "license": "许可证",
       "disclaimer": "免责声明",
       "update": "有新版本 {v} 可用",
+      "updTitle": "ZFlashKit {v} 已可用",
+      "updInstall": "安装并重新启动",
+      "updLater": "稍后",
+      "updPage": "打开下载页面",
+      "updProgress": "正在下载更新… {p}%",
+      "updFailed": "无法安装更新。请稍后重试。",
+      "updReady": "更新已下载。ZFlashKit 重新启动时会安装它。",
+      "updRestart": "立即重新启动",
+      "updBusy": "请先完成相机上的任务",
       "disclaimerBody": "ZFlashKit 是独立项目，与尼康（Nikon）没有任何关联，也未获得其认可或支持。本应用仅供实验和学习用途。因使用 ZFlashKit 应用或 ZFlashCore 而对相机造成的任何损坏，均由你自行承担全部责任。",
+      "riskBody": "写入固件可能会永久损坏相机，并可能导致保修失效。本软件按“原样”提供，不附带任何担保。",
+      "agreeLine": "我愿意牺牲我的相机，并对相机受到的任何损坏承担全部责任。",
+      "agree": "同意",
+      "exit": "退出",
+      "found": "已找到相机…",
+      "foundBusy": "相机端口被占用",
+      "foundSilent": "相机无响应",
+      "usbReading": "已找到相机，正在读取…",
+      "usbBusy": "相机已接入 USB，但另一个程序正在使用它的端口。关闭那个程序后，应用会自动连接。",
+      "usbSilent": "相机已接入 USB，但没有响应。请检查它的指示灯是否在闪烁，或者关闭相机，再次以固件模式启动。",
+      "usbHelper": "有相机已接入 USB，但这份 ZFlashKit 缺少与相机通信的组件。请重新安装应用。",
+      "usbHintMac": "如果 macOS 询问是否允许配件连接，请选择“允许”。",
+      "usbHintWin": "首次连接时，Windows 需要几秒钟来设置连接。",
+      "core": "ZFlashCore",
+      "coreDev": "开发版",
+      "cardRow": "相机内的存储卡",
+      "cardReady": "已就绪",
+      "cardMissing": "未找到",
+      "interrupted": "已中断",
+      "unavailable": "不可用",
+      "unknown": "未知",
+      "refresh": "刷新",
+      "bnIntTitle": "有一项插件任务被中断",
+      "bnIntBody": "相机的固件只写入了一部分。在恢复之前，请勿正常启动相机。",
+      "bnBusyTitle": "相机正在工作",
+      "bnBusyBody": "它正在运行一项不是由本应用启动的任务。应用会跟踪这项任务，并在这里显示结果。",
+      "bnUnTitle": "插件存储区不可用",
+      "bnUnBody": "相机无法读取保存原始固件的存储区，因此无法安装或卸载插件。请刷写完整的固件镜像来恢复。",
+      "bnPolicy": "此版本的 ZFlashCore 不会写入这台相机或这个固件版本。",
+      "bnCoreOldTitle": "存储卡上的 ZFlashCore 版本过旧",
+      "bnCoreOldBody": "相机运行的是 ZFlashCore {have}。此版本的 ZFlashKit 需要 ZFlashCore {want}。请重新运行设置，把匹配的 ZFlashCore 放到存储卡上。",
+      "bnCoreNewTitle": "ZFlashKit 版本过旧",
+      "bnCoreNewBody": "相机运行的是 ZFlashCore {have}。此版本的 ZFlashKit 需要 ZFlashCore {want}。请安装最新版本的 ZFlashKit。",
+      "recoverNow": "恢复…",
+      "offPatched": "请先卸载已安装的插件",
+      "offNoPatch": "没有可卸载的插件",
+      "offBusy": "相机正在运行任务",
+      "offUnavailable": "相机的插件存储区不可用",
+      "offPolicy": "此版本的 ZFlashCore 不会写入这台相机",
+      "offCore": "相机上的 ZFlashCore 与此版本的 ZFlashKit 不匹配",
+      "offNoFlash": "此版本的 ZFlashCore 不会写入固件镜像",
+      "patchFile": "插件文件",
+      "onCard": "在相机的存储卡上",
+      "listing": "正在读取相机的存储卡…",
+      "orPatch": "或使用这台电脑上的 .zplugin 文件",
+      "pluginsRow": "从发布页面获取插件",
+      "pluginsOpen": "打开页面",
+      "ckCard": "相机内的存储卡已就绪",
+      "ckCardNo": "在相机内没有找到存储卡。文件需要先发送到存储卡。",
+      "ckFits": "插件适用于 {m}，固件 {v}",
+      "ckFitsNo": "这个插件适用于 {m}，固件 {v}。相机会拒绝它。",
+      "ckFitsUnknown": "插件适用于 {m}，固件 {v}。相机会在写入前进行检查。",
+      "ckInvalid": "这不是 ZFlashCore 能读取的插件文件。",
+      "ckDamaged": "这个插件文件已损坏：其内容与自身的校验和不符。请重新获取一份。",
+      "ckOnCard": "相机会在写入前检查这个文件",
+      "ckNoPatch": "尚未安装任何插件",
+      "ckNand": "这个插件会修改 NAND 固件，而此版本的 ZFlashCore 不会写入 NAND 固件。相机会拒绝它。",
+      "recover": "恢复",
+      "recoverDesc": "安装或卸载被中断。“恢复”会用相机保留的副本，让相机回到原始固件。",
+      "recoverStart": "开始恢复",
+      "recoverIng": "正在恢复…",
+      "installed": "相机上的插件",
+      "rowSize": "大小",
+      "rowWritten": "停止前已写入",
+      "unitsN": "{n} 个闪存块",
+      "unitsOf": "{d} 块，共 {n} 块",
+      "ckRevertable": "相机保留了原始固件",
+      "ckNotRevertable": "此版本的 ZFlashCore 无法卸载这个插件。",
+      "degradedNote": "相机为这个插件保存的两份记录中有一份已损坏。目前仍然可以卸载，请尽快卸载。",
+      "flashImages": "固件镜像",
+      "imgMain": "主固件（EG）",
+      "imgNand": "NAND 固件（LI）",
+      "imgNone": "未选择文件",
+      "imgNandOff": "此版本的 ZFlashCore 不会写入 NAND 固件。",
+      "flashNote": "请选择已解包固件中单独的 EG 和 LI 文件。Nikon 发布的固件文件是打包并加密的，不能直接写入。",
+      "flashBoot": "引导程序永远不会被写入。",
+      "flashOnly": "仅支持已解包的固件。",
+      "ckNoPatchFlash": "未安装任何插件",
+      "ckImages": "相机会在写入前检查镜像",
+      "flashTime": "刷写两个镜像大约需要五分钟。",
+      "stCheck": "对照相机的固件进行检查",
+      "stPrepare": "准备",
+      "stBackup": "备份原始固件",
+      "stWritePatch": "写入插件",
+      "stRestore": "还原原始固件",
+      "stWriteImages": "写入镜像",
+      "stCleanup": "清理",
+      "bytesOf": "{d}，共 {n}",
+      "legMain": "主固件",
+      "legNand": "NAND 固件",
+      "stop": "停止",
+      "stopping": "正在停止…",
+      "lostNow": "连接已中断。相机会自行继续工作。重新插上线缆后，应用会继续跟踪。",
+      "stopWaiting": "停止等待",
+      "fNotStarted": "无法开始",
+      "fRefused": "未做任何更改",
+      "fInterrupted": "任务未完成",
+      "fInterruptedBody": "相机的固件只写入了一部分。请勿正常启动相机。“恢复”会让它回到原始固件。",
+      "fFlashBroken": "相机的固件只写入了一部分。请勿正常启动相机。请重新刷写。",
+      "fUnknown": "结果未知",
+      "fUnknownBody": "任务结束前，应用与相机失去了联系。请重新连接相机：应用会读取任务的结束情况，并显示在“相机”页面上。",
+      "fStopped": "已停止",
+      "fStoppedBody": "任务在相机写入任何内容之前就已停止。",
+      "fInternal": "ZFlashKit 出了点问题",
+      "fInternalBody": "应用未能完成这项操作。请使用“日志”页面上的“报告问题”，以便修复。",
+      "rNoCamera": "相机未连接。没有向它发送任何内容。",
+      "rBusy": "另一个程序正在使用相机的端口。请关闭它后重试。没有向相机发送任何内容。",
+      "rSilent": "相机没有响应。未做任何更改。",
+      "rFile": "无法在这台电脑上读取该文件。",
+      "rHelper": "这份 ZFlashKit 缺少与相机通信的组件。请重新安装应用。",
+      "rTarget": "这个文件适用于其他相机或其他固件版本。",
+      "rFormat": "这不是此 ZFlashCore 能读取的插件文件。它可能是用旧格式制作的。",
+      "rDamaged": "文件在发送到相机的途中损坏了。请重试。",
+      "rPreimage": "相机固件的状态与这个插件预期的不一致。固件可能已被修改，或者是另一个版本。",
+      "rOccupied": "相机上已安装了插件。请先将它卸载。",
+      "rNothing": "相机上没有可卸载的插件。",
+      "rSpace": "相机没有足够的空间为这个插件保留原始固件。",
+      "rUnavailable": "此版本的 ZFlashCore 无法在这台相机上执行这项操作。",
+      "rCard": "相机内没有可用的存储卡。请把装有 ZFlashCore 的存储卡重新装入，然后重试。",
+      "rCardFile": "相机无法读取存储卡上的文件。",
+      "rImage": "相机无法使用这个固件镜像。它必须是适用于这台相机的已解包镜像。",
+      "rWorking": "相机正忙于另一项任务。",
+      "rLost": "在相机开始写入之前，连接就中断了。",
+      "rVerify": "相机写入的内容回读时不正确。",
+      "rOther": "相机拒绝了这项任务。",
+      "goRestore": "前往“卸载”",
+      "goFlash": "前往“刷写”",
+      "helperRow": "相机连接组件",
+      "quitTitle": "仍有任务在运行",
+      "quitChecking": "如果现在退出，任务将被放弃。相机尚未写入任何内容。",
+      "quitWriting": "相机正在写入固件，并会自行继续。如果现在退出，应用将无法告诉你结果如何。请勿关闭相机。",
+      "quitStay": "继续运行",
+      "quitAnyway": "仍要退出",
     },
     "zh-Hant": {
       "camera": "相機",
       "firmware": "韌體",
-      "patch": "寫入",
-      "revert": "還原",
-      "patchLabel": "修補",
+      "patch": "安裝",
+      "revert": "解除安裝",
+      "patchLabel": "外掛程式",
       "flash": "燒錄",
       "advanced": "進階",
       "log": "記錄",
       "settings": "設定",
       "noCamera": "未連接相機",
       "connected": "{m} 已連接",
-      "restarting": "相機正在重新啟動…",
       "fwVer": "韌體 {v}",
       "cont": "繼續",
       "back": "返回",
       "tryAgain": "再試一次",
       "ok": "好",
-      "applied": "已套用",
+      "applied": "已安裝",
       "none": "無",
-      "on": "開",
-      "off": "關",
       "obHead": "設定相機 · 第 {n} 步，共 6 步",
       "s1Title": "選擇你的相機",
       "s1Body": "選擇要設定的相機。後續步驟和韌體檔案都會對應這個機型。",
-      "soonTip": "尚未支援，需要你的協助",
+      "soonTip": "即將推出",
       "s2Title": "將 {c} 卡連接到這台電腦",
       "s2Body": "把讀卡機連接到這台電腦，然後插入要用在 {m} 上的 {c} 卡。App 會檢查相機能否讀取這張卡。",
       "s2TitleOut": "從讀卡機取出記憶卡",
@@ -2931,53 +4816,33 @@ const catalog = createCatalog<Messages>({
       "usbFound": "相機已連接：{m}",
       "tip": "提示：下次可以略過這段設定。只要用按鍵組合讓相機進入 ZFlashCore，再連接到這台電腦即可。",
       "goneTitle": "相機已中斷連接",
-      "goneBody": "重新插上 USB 線，相機就會再次出現在這裡。如果沒有出現，請關閉相機並重新執行設定。",
+      "goneBody": "重新插上 USB 線，相機就會再次出現在這裡。相機重新啟動進入自身的韌體後，就不會再出現在 USB 上，這是正常的。要再次連接，請以韌體模式啟動相機，或重新執行設定。",
       "setupAgain": "重新執行設定…",
       "overUsb": "已透過 USB 連接",
-      "restartLine": "正在重新啟動，稍後會自動重新連接。",
-      "battery": "電池",
-      "wp": "開機載入程式寫入保護",
       "ovHint": "請在下方選擇一項操作。在你按下「開始」之前，不會對相機寫入任何內容。",
-      "patchDesc": "在相機現有的韌體上套用修補檔。",
-      "revertDesc": "移除已套用的修補，回復到先前的韌體。",
+      "patchDesc": "在相機現有的韌體上安裝外掛程式。",
+      "revertDesc": "移除已安裝的外掛程式，讓相機回到原始韌體。",
       "flashDesc": "將完整的韌體映像檔寫入相機。",
-      "fwImage": "韌體映像檔",
-      "orBin": "或使用這台電腦上的 .bin 檔",
       "chooseFile": "選擇檔案…",
       "beforeStart": "開始之前",
       "ckUsb": "相機已透過 USB 連接",
-      "ckHand": "檔案為手動選擇，請確認它適用於 {m}。",
-      "ckBuilt": "映像檔適用於 {m}",
-      "ckBatt": "電池電量充足",
-      "ckWp": "開機載入程式已受寫入保護",
-      "ckWpOff": "開機載入程式寫入保護已關閉",
-      "ack": "我會讓相機保持連接並保持開機",
-      "patchStart": "開始寫入",
-      "revertStart": "開始還原",
+      "ack": "電池已充好電，我會讓相機保持連接並保持開機",
+      "patchStart": "開始安裝",
+      "revertStart": "開始解除安裝",
       "flashStart": "開始燒錄",
-      "patchIng": "正在寫入…",
-      "revertIng": "正在還原…",
+      "patchIng": "正在安裝…",
+      "revertIng": "正在解除安裝…",
       "flashIng": "正在燒錄…",
       "progress": "進度",
-      "stBatt": "檢查電池",
-      "stSum": "驗證映像檔檢查碼",
-      "stUp": "將映像檔上傳到相機",
-      "stErase": "清除目標區域",
-      "stVerify": "驗證寫入結果",
-      "patchVerb": "套用修補",
-      "revertVerb": "回復備份",
-      "flashVerb": "寫入映像檔",
-      "blSkip": "（略過開機載入程式區域）",
-      "blIncl": "（包含開機載入程式區域）",
+      "stUp": "將檔案傳送到相機的記憶卡",
+      "stVerify": "驗證",
       "dontDisc": "請勿中斷連接或關閉相機。",
-      "patchDone": "修補已套用",
-      "revertDone": "修補已還原",
+      "patchDone": "外掛程式已安裝",
+      "revertDone": "外掛程式已解除安裝",
       "flashDone": "韌體已寫入",
-      "patchDoneBody": "取出電池再裝回去，然後按下電源按鈕，讓相機以修補後的韌體重新啟動。",
-      "revertDoneBody": "相機已回復到先前的韌體。",
+      "patchDoneBody": "取出電池再裝回去，然後按下電源按鈕，讓相機在裝有外掛程式的狀態下重新啟動。",
+      "revertDoneBody": "相機已回到原始韌體。重新啟動相機即可正常使用。",
       "flashDoneBody": "重新啟動相機以啟用新韌體。",
-      "lostTitle": "連線已中斷",
-      "lostBody": "寫入韌體時相機中斷了連接。請重新連接相機，然後再次執行「{op}」。",
       "logNote": "ZFlashKit 和 ZFlashCore 在本次工作階段中執行的所有動作，最新的在最後。",
       "general": "一般",
       "appearance": "外觀",
@@ -2987,25 +4852,166 @@ const catalog = createCatalog<Messages>({
       "dark": "深色",
       "language": "語言",
       "langDesc": "「自動」會跟隨這台電腦的語言。",
+      "checkUpdates": "啟動時檢查更新",
+      "checkUpdatesDesc": "ZFlashKit 每次啟動時會尋找新版本。",
       "version": "版本",
-      "wpDesc": "阻擋對開機載入程式區域的所有寫入。",
-      "noteStored": "此設定儲存在相機中。",
-      "noteLocked": "工作執行期間已鎖定。",
-      "noteConnect": "連接相機後才能更改此設定。",
-      "mTitle": "要關閉開機載入程式寫入保護嗎？",
-      "mBody": "對開機載入程式區域的寫入將不再被阻擋。一旦寫入出錯，相機可能變磚，而且無法透過軟體救回。",
-      "keepOn": "保持開啟",
-      "turnOff": "關閉",
       "s2Card": "請使用空卡或已備份的卡，以免萬一遺失資料。",
       "rzDl": "正在下載 ZFlashCore…",
-      "rzFail": "ZFlashCore 下載失敗。請選擇你自己準備的檔案。",
+      "rzFail": "ZFlashCore 下載失敗。請再試一次，或選擇你自己準備的檔案。",
+      "rzOffline": "無法連線到 ZFlashKit 伺服器。請檢查網路連線後再試一次，或選擇你自己準備的 ZFlashCore 檔案。",
+      "rzNone": "伺服器上還沒有適用於這台相機的 ZFlashCore。請選擇你自己準備的檔案。",
+      "rzApp": "這台相機的 ZFlashCore 需要較新版本的 ZFlashKit。請更新 ZFlashKit，或選擇你自己準備的檔案。",
+      "rzDamaged": "下載到的檔案與伺服器列出的不一致，因此沒有使用。請再試一次，或選擇你自己準備的檔案。",
+      "rzList": "無法驗證伺服器的 ZFlashCore 版本清單，因此沒有下載任何內容。請稍後再試一次，或選擇你自己準備的檔案。",
       "copy": "拷貝",
       "copied": "已拷貝",
       "reportBug": "回報問題",
       "license": "授權條款",
       "disclaimer": "免責聲明",
       "update": "有新版本 {v} 可用",
+      "updTitle": "ZFlashKit {v} 已可使用",
+      "updInstall": "安裝並重新啟動",
+      "updLater": "稍後",
+      "updPage": "開啟下載頁面",
+      "updProgress": "正在下載更新… {p}%",
+      "updFailed": "無法安裝更新。請稍後再試一次。",
+      "updReady": "更新已下載。ZFlashKit 重新啟動時會安裝它。",
+      "updRestart": "立即重新啟動",
+      "updBusy": "請先完成相機上的工作",
       "disclaimerBody": "ZFlashKit 是獨立專案，與 Nikon 沒有任何關聯，也未獲得其認可或支援。本 App 僅供實驗與教育用途。因使用 ZFlashKit App 或 ZFlashCore 而對相機造成的任何損壞，均由你自行承擔全部責任。",
+      "riskBody": "寫入韌體可能會永久損壞相機，並可能導致保固失效。本軟體依「現狀」提供，不附帶任何擔保。",
+      "agreeLine": "我願意犧牲我的相機，並對相機受到的任何損壞承擔全部責任。",
+      "agree": "同意",
+      "exit": "結束",
+      "found": "已找到相機…",
+      "foundBusy": "相機連接埠使用中",
+      "foundSilent": "相機沒有回應",
+      "usbReading": "已找到相機，正在讀取…",
+      "usbBusy": "相機已接上 USB，但另一個程式正在使用它的連接埠。關閉那個程式後，App 會自動連接。",
+      "usbSilent": "相機已接上 USB，但沒有回應。請檢查它的指示燈是否在閃爍，或是關閉相機，再次以韌體模式啟動。",
+      "usbHelper": "有相機已接上 USB，但這份 ZFlashKit 缺少與相機通訊的元件。請重新安裝 App。",
+      "usbHintMac": "如果 macOS 詢問是否允許配件連接，請選擇「允許」。",
+      "usbHintWin": "第一次連接時，Windows 需要幾秒鐘來設定連線。",
+      "core": "ZFlashCore",
+      "coreDev": "開發版",
+      "cardRow": "相機內的記憶卡",
+      "cardReady": "已就緒",
+      "cardMissing": "找不到",
+      "interrupted": "已中斷",
+      "unavailable": "無法使用",
+      "unknown": "未知",
+      "refresh": "重新整理",
+      "bnIntTitle": "有一項外掛程式工作遭到中斷",
+      "bnIntBody": "相機的韌體只寫入了一部分。在復原之前，請勿正常啟動相機。",
+      "bnBusyTitle": "相機正在工作",
+      "bnBusyBody": "它正在執行一項不是由本 App 啟動的工作。App 會追蹤這項工作，並在這裡顯示結果。",
+      "bnUnTitle": "外掛程式儲存區無法使用",
+      "bnUnBody": "相機無法讀取保存原始韌體的儲存區，因此無法安裝或解除安裝外掛程式。請燒錄完整的韌體映像檔來復原。",
+      "bnPolicy": "此版本的 ZFlashCore 不會寫入這台相機或這個韌體版本。",
+      "bnCoreOldTitle": "記憶卡上的 ZFlashCore 版本過舊",
+      "bnCoreOldBody": "相機執行的是 ZFlashCore {have}。此版本的 ZFlashKit 需要 ZFlashCore {want}。請重新執行設定，把相符的 ZFlashCore 放到記憶卡上。",
+      "bnCoreNewTitle": "ZFlashKit 版本過舊",
+      "bnCoreNewBody": "相機執行的是 ZFlashCore {have}。此版本的 ZFlashKit 需要 ZFlashCore {want}。請安裝最新版本的 ZFlashKit。",
+      "recoverNow": "復原…",
+      "offPatched": "請先將已安裝的外掛程式解除安裝",
+      "offNoPatch": "沒有可解除安裝的外掛程式",
+      "offBusy": "相機正在執行工作",
+      "offUnavailable": "相機的外掛程式儲存區無法使用",
+      "offPolicy": "此版本的 ZFlashCore 不會寫入這台相機",
+      "offCore": "相機上的 ZFlashCore 與此版本的 ZFlashKit 不相符",
+      "offNoFlash": "此版本的 ZFlashCore 不會寫入韌體映像檔",
+      "patchFile": "外掛程式檔案",
+      "onCard": "在相機的記憶卡上",
+      "listing": "正在讀取相機的記憶卡…",
+      "orPatch": "或使用這台電腦上的 .zplugin 檔",
+      "pluginsRow": "從發布頁面取得外掛程式",
+      "pluginsOpen": "開啟頁面",
+      "ckCard": "相機內的記憶卡已就緒",
+      "ckCardNo": "在相機內找不到記憶卡。檔案需要先傳送到記憶卡。",
+      "ckFits": "外掛程式適用於 {m}，韌體 {v}",
+      "ckFitsNo": "這個外掛程式適用於 {m}，韌體 {v}。相機會拒絕它。",
+      "ckFitsUnknown": "外掛程式適用於 {m}，韌體 {v}。相機會在寫入前進行檢查。",
+      "ckInvalid": "這不是 ZFlashCore 能讀取的外掛程式檔案。",
+      "ckDamaged": "這個外掛程式檔案已損毀：其內容與本身的檢查碼不符。請重新取得一份。",
+      "ckOnCard": "相機會在寫入前檢查這個檔案",
+      "ckNoPatch": "尚未安裝任何外掛程式",
+      "ckNand": "這個外掛程式會修改 NAND 韌體，而此版本的 ZFlashCore 不會寫入 NAND 韌體。相機會拒絕它。",
+      "recover": "復原",
+      "recoverDesc": "安裝或解除安裝遭到中斷。「復原」會用相機保留的副本，讓相機回到原始韌體。",
+      "recoverStart": "開始復原",
+      "recoverIng": "正在復原…",
+      "installed": "相機上的外掛程式",
+      "rowSize": "大小",
+      "rowWritten": "停止前已寫入",
+      "unitsN": "{n} 個快閃記憶體區塊",
+      "unitsOf": "{d} 個區塊，共 {n} 個",
+      "ckRevertable": "相機保留了原始韌體",
+      "ckNotRevertable": "此版本的 ZFlashCore 無法解除安裝這個外掛程式。",
+      "degradedNote": "相機為這個外掛程式保存的兩份記錄中有一份已損毀。目前仍然可以解除安裝，請盡快解除安裝。",
+      "flashImages": "韌體映像檔",
+      "imgMain": "主韌體（EG）",
+      "imgNand": "NAND 韌體（LI）",
+      "imgNone": "未選擇檔案",
+      "imgNandOff": "此版本的 ZFlashCore 不會寫入 NAND 韌體。",
+      "flashNote": "請選擇已解包韌體中個別的 EG 和 LI 檔案。Nikon 發布的韌體檔案經過封裝並加密，無法直接寫入。",
+      "flashBoot": "開機載入程式永遠不會被寫入。",
+      "flashOnly": "僅支援已解包的韌體。",
+      "ckNoPatchFlash": "未安裝任何外掛程式",
+      "ckImages": "相機會在寫入前檢查映像檔",
+      "flashTime": "燒錄兩個映像檔大約需要五分鐘。",
+      "stCheck": "對照相機的韌體進行檢查",
+      "stPrepare": "準備",
+      "stBackup": "備份原始韌體",
+      "stWritePatch": "寫入外掛程式",
+      "stRestore": "還原原始韌體",
+      "stWriteImages": "寫入映像檔",
+      "stCleanup": "清理",
+      "bytesOf": "{d}，共 {n}",
+      "legMain": "主韌體",
+      "legNand": "NAND 韌體",
+      "stop": "停止",
+      "stopping": "正在停止…",
+      "lostNow": "連線已中斷。相機會自行繼續工作。重新插上傳輸線後，App 會繼續追蹤。",
+      "stopWaiting": "停止等待",
+      "fNotStarted": "無法開始",
+      "fRefused": "未做任何更改",
+      "fInterrupted": "工作未完成",
+      "fInterruptedBody": "相機的韌體只寫入了一部分。請勿正常啟動相機。「復原」會讓它回到原始韌體。",
+      "fFlashBroken": "相機的韌體只寫入了一部分。請勿正常啟動相機。請重新燒錄。",
+      "fUnknown": "結果未知",
+      "fUnknownBody": "工作結束前，App 與相機失去了聯繫。請重新連接相機：App 會讀取工作的結束情況，並顯示在「相機」頁面上。",
+      "fStopped": "已停止",
+      "fStoppedBody": "工作在相機寫入任何內容之前就已停止。",
+      "fInternal": "ZFlashKit 出了點問題",
+      "fInternalBody": "App 未能完成這項操作。請使用「記錄」頁面上的「回報問題」，以便修正。",
+      "rNoCamera": "相機未連接。沒有傳送任何內容給它。",
+      "rBusy": "另一個程式正在使用相機的連接埠。請關閉它後再試一次。沒有傳送任何內容給相機。",
+      "rSilent": "相機沒有回應。未做任何更改。",
+      "rFile": "無法在這台電腦上讀取該檔案。",
+      "rHelper": "這份 ZFlashKit 缺少與相機通訊的元件。請重新安裝 App。",
+      "rTarget": "這個檔案適用於其他相機或其他韌體版本。",
+      "rFormat": "這不是此 ZFlashCore 能讀取的外掛程式檔案。它可能是以舊格式製作的。",
+      "rDamaged": "檔案在傳送到相機的途中損毀了。請再試一次。",
+      "rPreimage": "相機韌體的狀態與這個外掛程式預期的不一致。韌體可能已被修改，或是另一個版本。",
+      "rOccupied": "相機上已安裝了外掛程式。請先將它解除安裝。",
+      "rNothing": "相機上沒有可解除安裝的外掛程式。",
+      "rSpace": "相機沒有足夠的空間為這個外掛程式保留原始韌體。",
+      "rUnavailable": "此版本的 ZFlashCore 無法在這台相機上執行這項操作。",
+      "rCard": "相機內沒有可用的記憶卡。請把裝有 ZFlashCore 的記憶卡重新裝入，然後再試一次。",
+      "rCardFile": "相機無法讀取記憶卡上的檔案。",
+      "rImage": "相機無法使用這個韌體映像檔。它必須是適用於這台相機的已解包映像檔。",
+      "rWorking": "相機正忙於另一項工作。",
+      "rLost": "在相機開始寫入之前，連線就中斷了。",
+      "rVerify": "相機寫入的內容在讀回時不正確。",
+      "rOther": "相機拒絕了這項工作。",
+      "goRestore": "前往「解除安裝」",
+      "goFlash": "前往「燒錄」",
+      "helperRow": "相機連線元件",
+      "quitTitle": "仍有工作正在執行",
+      "quitChecking": "如果現在結束 App，工作將被放棄。相機尚未寫入任何內容。",
+      "quitWriting": "相機正在寫入韌體，並會自行繼續。如果現在結束 App，它將無法告訴你結果如何。請勿關閉相機。",
+      "quitStay": "繼續執行",
+      "quitAnyway": "仍要結束",
     },
   },
 });

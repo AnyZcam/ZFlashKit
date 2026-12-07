@@ -1,5 +1,5 @@
-// ZFlashKit is the desktop app that patches, reverts and flashes the
-// firmware of a camera running ZFlashCore.
+// ZFlashKit is the desktop app that installs and reverts plugins on a
+// camera running ZFlashCore, and flashes its firmware.
 //
 // The window is a web page (src/) that calls the services bound here; the
 // services reach the camera, the card reader and the server through the
@@ -10,15 +10,21 @@ import (
 	"context"
 	"log"
 	"os"
+	"path/filepath"
 	"runtime"
+	"strings"
 	"sync"
+	"sync/atomic"
 
 	"github.com/egoist/mygo"
 
 	"zflashkit/internal/backend"
 	"zflashkit/internal/backend/sim"
+	"zflashkit/internal/backend/zfccam"
 	"zflashkit/internal/cardreader"
-	_ "zflashkit/locales" // the catalogs make their languages the app's
+	"zflashkit/internal/hub"
+	"zflashkit/internal/zfcli"
+	"zflashkit/locales" // the catalogs make their languages the app's
 )
 
 // pageOptions are the options of the pages of both windows.
@@ -31,15 +37,17 @@ func main() {
 		os.Exit(code)
 	}
 
-	// The camera's USB protocol and the server are not built yet: the
-	// app runs on the simulator. The real backends replace these values,
-	// and world stays nil.
+	// One copy of the app talks to the camera: a second one would find
+	// the camera's port taken.
+	if !mygo.App.RequestSingleInstanceLock() {
+		return
+	}
+
+	// The app still runs on the simulator, whose window can hand the
+	// camera, the card reader and the server to the real ones. The real
+	// backends replace these values, and world stays nil.
 	world := sim.New(mygo.App.Version())
-	var (
-		camera backend.Camera     = world.Camera()
-		reader backend.CardReader = world.CardReader()
-		server backend.Server     = world.Server()
-	)
+	var reader backend.CardReader = world.CardReader()
 
 	prefs := loadSettings()
 	mygo.Theme.SetSource(themeSource(prefs.Theme))
@@ -58,7 +66,37 @@ func main() {
 	if world == nil {
 		reader = realReader
 	}
-	app := newApp(server, logs, world != nil, prefs)
+	// The camera on USB is reached through zfc, a program the app carries.
+	// Without it the camera can be seen arriving, and no more.
+	helper := findHelper()
+	usb := zfccam.New(helper.path, helper.version, helper.err)
+	logs.report = usb.Transcript
+
+	// The server is the simulated one until the real one is live, unless
+	// the app was pointed at a server (ZFLASHKIT_SERVER), as a development
+	// app is at one on this computer.
+	real, hubErr := newHub(helper.version, logs)
+	server := &servers{simulated: world.Server()}
+	if hubErr == nil {
+		server.real = real
+	}
+	realServer := hubErr == nil && os.Getenv(hub.EnvServer) != ""
+	if realServer {
+		// An app pointed at another server takes its own updates from
+		// there too. They are still checked against the key it was built
+		// with.
+		mygo.Updater.SetSource(hub.Updates{Client: real})
+	}
+	server.use(realServer)
+	world.SetRealServer(realServer)
+
+	// The page of the plugins is reached through the server, so that it
+	// can move without the app.
+	plugins := hub.Address + "/plugins"
+	if hubErr == nil {
+		plugins = real.Base + "/plugins"
+	}
+	app := newApp(server, logs, world != nil, prefs, helper.says, plugins)
 	setup := newSetup(reader, server, logs, func(model string) {
 		if world != nil {
 			world.SetModel(model)
@@ -67,8 +105,34 @@ func main() {
 			world.SetCardKind(backend.DefaultCard(model))
 		}
 	})
-	cam := newCamera(camera, server, logs, setup.Model)
-	simulator := &Simulator{world: world}
+	cam := newCamera(logs, setup.Model)
+	// An update does not restart the app in the middle of a job on the
+	// camera, nor while a memory card is written.
+	app.busy = func() bool {
+		running, _ := cam.running()
+		return running || setup.writing()
+	}
+	var simulated backend.Camera
+	if world != nil {
+		simulated = world.Camera()
+		cam.listen(simulated)
+	}
+	cam.listen(usb)
+	// The camera is the one on USB, unless the app was started for the
+	// simulated one (ZFLASHKIT_CAMERA=sim) or cannot reach a real one.
+	realCamera := world == nil || (helper.err == nil && os.Getenv("ZFLASHKIT_CAMERA") != "sim")
+	if realCamera {
+		cam.use(usb)
+	} else {
+		cam.use(simulated)
+	}
+	if world != nil {
+		world.SetRealCamera(realCamera)
+	}
+	simulator := &Simulator{world: world, realCamera: helper.err == nil, realServer: hubErr == nil, locked: func() bool {
+		running, _ := cam.running()
+		return running
+	}}
 
 	mygo.Bind(app)
 	mygo.Bind(logs)
@@ -78,7 +142,17 @@ func main() {
 
 	mygo.App.WhenReady(func() {
 		logs.dim("zflashkit ready")
-		cam.watch()
+		if helper.err != nil {
+			logs.warn("the camera on usb cannot be reached: " + helper.err.Error())
+		} else {
+			logs.dim(helper.says)
+		}
+		if hubErr != nil {
+			logs.warn("the server cannot be asked: " + hubErr.Error())
+		} else if realServer {
+			logs.dim("server: " + real.Base)
+		}
+		usb.Enable(realCamera)
 
 		// Windows counts the borders it does not draw, eight pixels on
 		// each side, in a window's size: the page gets what the design
@@ -122,8 +196,18 @@ func main() {
 				} else {
 					setup.setReader(simReader)
 				}
-				// The server's answers changed with the controls.
-				if !state.DownloadFails {
+				// The camera, too, is the simulated one or the one on USB.
+				if state.RealCamera && helper.err == nil {
+					if cam.use(usb) {
+						usb.Enable(true)
+					}
+				} else if cam.use(simulated) {
+					usb.Enable(false)
+				}
+				// The server is the simulated one or the real one, and
+				// its answers changed with the controls.
+				server.use(state.RealServer)
+				if state.Download == "" {
 					setup.retryDownload()
 				}
 				go app.CheckForUpdate(context.Background())
@@ -132,7 +216,51 @@ func main() {
 		}
 		mygo.App.SetMenu(menu(simulator))
 
-		go app.CheckForUpdate(context.Background())
+		// Quitting, or closing the window, in the middle of a job is asked
+		// about first: the camera goes on with what it has begun, and the
+		// app would not be there to say how it ended.
+		var leaving atomic.Bool
+		ask := func() {
+			running, committed := cam.running()
+			if !running {
+				mygo.App.Quit()
+				return
+			}
+			detail := locales.QuitChecking()
+			if committed {
+				detail = locales.QuitWriting()
+			}
+			res, err := mygo.Dialog.Message(mygo.MessageOptions{
+				Parent: win, Type: mygo.MessageWarning,
+				Message: locales.QuitTitle(), Detail: detail,
+				Buttons: []string{locales.QuitStay(), locales.QuitAnyway()}, DestructiveButtons: []int{1},
+			})
+			if err == nil && res.Button == 1 {
+				leaving.Store(true)
+				logs.warn("quitting during a job: the camera goes on with it on its own")
+				mygo.App.Quit()
+			}
+		}
+		mygo.App.OnBeforeQuit(func(e *mygo.QuitEvent) {
+			if running, _ := cam.running(); !running || leaving.Load() || e.SessionEnding {
+				// zfc is ended without a word to the camera.
+				usb.Abandon()
+				return
+			}
+			e.PreventDefault()
+			go ask()
+		})
+		win.OnClose(func(e *mygo.CloseEvent) {
+			if running, _ := cam.running(); !running || leaving.Load() {
+				return
+			}
+			e.PreventDefault()
+			go ask()
+		})
+
+		if app.Preferences().CheckUpdates {
+			go app.CheckForUpdate(context.Background())
+		}
 	})
 	if err := mygo.App.Run(); err != nil {
 		log.Fatal(err)
@@ -162,4 +290,45 @@ func menu(simulator *Simulator) *mygo.Menu {
 	}
 	items = append(items, &mygo.MenuItem{Role: mygo.RoleWindowMenu})
 	return mygo.NewMenu(items)
+}
+
+// helperProgram is zfc, the program the app runs to talk to the camera.
+type helperProgram struct {
+	path string
+	// version is its version, as "0.2.0".
+	version string
+	// err is why it cannot be used, or nil.
+	err error
+	// says is what the log says of it: its version, and the ZFlashCli it
+	// was built from.
+	says string
+}
+
+// findHelper finds zfc among the app's resources and asks it for its
+// version.
+func findHelper() helperProgram {
+	resources, err := mygo.App.Path(mygo.PathResources)
+	if err != nil {
+		return helperProgram{err: err}
+	}
+	path, err := zfcli.Find(resources)
+	if err != nil {
+		return helperProgram{err: err}
+	}
+	version, err := zfcli.ReadVersion(context.Background(), path)
+	if err == nil {
+		err = version.Check()
+	}
+	if err != nil {
+		return helperProgram{path: path, err: err}
+	}
+	says := version.Text
+	// scripts/build-zfc.sh leaves the commit it built beside the program.
+	if commit, err := os.ReadFile(filepath.Join(resources, zfcli.Program+".txt")); err == nil && len(commit) < 64 {
+		says += ", commit " + strings.TrimSpace(string(commit))
+	}
+	if os.Getenv(zfcli.EnvPath) != "" {
+		says += " (" + path + ")"
+	}
+	return helperProgram{path: path, version: version.Number, says: says}
 }

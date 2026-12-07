@@ -389,11 +389,16 @@ select:focus-visible {
 }
 
 .scroll {
+  /* How far a page stays from the foot of the window. It is the padding of
+     the content and not of the scrolling area, so that a row that sticks to
+     the foot of the area (.actions.foot) sticks to the edge of the window:
+     the browsers measure "sticky" from inside an area's padding. */
+  --foot: 36px;
   flex-grow: 1;
   min-height: 0;
   overflow-y: auto;
   box-sizing: border-box;
-  padding: 34px 40px 36px;
+  padding: 34px 40px 0;
   display: flex;
   flex-direction: column;
 }
@@ -402,6 +407,7 @@ select:focus-visible {
   width: 100%;
   max-width: 740px;
   margin: 0 auto;
+  padding-bottom: var(--foot);
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -428,10 +434,6 @@ select:focus-visible {
 }
 .grow {
   flex-grow: 1;
-}
-.spacer {
-  flex-grow: 1;
-  min-height: 12px;
 }
 
 .title {
@@ -745,6 +747,36 @@ select:focus-visible {
 .actions.wrap {
   flex-wrap: wrap;
 }
+/* The action row of a page that can outgrow the window, as the steps of
+   setup do: it stays at the foot of the window however much is above it,
+   and what does not fit goes under it. It lies over the padding at the foot
+   of the content too, so that nothing shows below the buttons, and a little
+   past the sides of the column, over the focus ring of what is under it. */
+.actions.foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: auto -6px calc(0px - var(--foot));
+  padding: 0 6px var(--foot);
+  background: var(--win);
+}
+/* What goes under the row fades out above it. The fade takes no room and
+   lets clicks through: a page that fits ends its own gap above the buttons,
+   and that gap is clear of it. */
+.actions.foot::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: 21px;
+  background: linear-gradient(to top, var(--win) 1px, transparent);
+  pointer-events: none;
+}
+/* What the keyboard or the app brings into view stops above that row, not
+   under it, as far from the buttons as a page keeps its parts from each
+   other: the row is a button of 38px and the foot. */
+.scroll:has(.actions.foot) {
+  scroll-padding-bottom: calc(var(--foot) + 38px + 32px);
+}
 
 /* ---- Setup ---- */
 
@@ -789,8 +821,8 @@ select:focus-visible {
 }
 .models {
   display: grid;
-  /* Eight in a row in a window of the usual size, fewer in a narrow one. */
-  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  /* Nine in a row in a window of the usual size, fewer in a narrow one. */
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
   gap: 10px;
 }
 .model {
@@ -927,6 +959,14 @@ select:focus-visible {
   min-width: 0;
   color: var(--notefg);
 }
+/* A note that is part of what a page says, and not an event: it is set
+   closer. */
+.note.tight {
+  padding: 12px 16px;
+}
+.note strong {
+  font-weight: 600;
+}
 
 /* ---- Operations ---- */
 
@@ -958,6 +998,13 @@ select:focus-visible {
 .file .size {
   flex-shrink: 0;
   color: var(--dim);
+}
+/* Where a file is, in the words of the page and not in the file names' type. */
+.file .where {
+  flex-shrink: 0;
+  color: var(--dim);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  font-size: 14.5px;
 }
 .file svg {
   flex-shrink: 0;
@@ -1208,6 +1255,84 @@ select:focus-visible {
   background: var(--btn2);
   border: 1px solid var(--btn2);
   color: var(--bad);
+}
+.alert-buttons .plain {
+  background: var(--btn2);
+  border: 1px solid var(--btn2);
+  color: var(--ink);
+}
+.alert-buttons button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* The sheet of a newer version of the app: what it brings is text to read,
+   which scrolls in its own box when it is long. */
+.alert.update-sheet {
+  max-width: 440px;
+  max-height: 100%;
+}
+.alert .notes {
+  align-self: stretch;
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: start;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ink2);
+  background: var(--il2);
+  border-radius: 10px;
+}
+.alert .notes ul {
+  margin: 0;
+  padding-inline-start: 18px;
+}
+.alert .notes strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.update-progress {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* The disclaimer of the first start: an alert with more to read, which is
+   set as text is, and whose line to agree to stands out from it. */
+.alert.agreement {
+  max-width: 460px;
+  max-height: 100%;
+  overflow-y: auto;
+}
+.alert.agreement p {
+  align-self: stretch;
+  text-align: start;
+}
+.alert.agreement .ack {
+  align-self: stretch;
+  align-items: flex-start;
+  min-height: 0;
+  margin-top: 6px;
+  padding: 12px 14px;
+  text-align: start;
+  font-size: 14.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  background: var(--note);
+  border: 1px solid var(--notebd);
+  border-radius: 10px;
+  color: var(--notefg);
+}
+.alert.agreement .ack input {
+  margin-top: 1px;
+}
+.alert.agreement .alert-buttons {
+  margin-top: 10px;
 }
 
 /* ---- The simulator's window ---- */

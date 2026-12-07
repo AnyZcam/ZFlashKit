@@ -56,6 +56,9 @@ type Log struct {
 	mu    sync.Mutex
 	seq   int
 	lines []LogLine
+	// report returns what a bug report carries beside the log: what the
+	// program that talks to the camera was asked, and what it answered.
+	report func() string
 }
 
 // say adds a line to the log and tells the pages.
@@ -122,7 +125,13 @@ func (l *Log) Copy() {
 // Report starts a bug report: the log goes to the clipboard, and the issue
 // tracker opens in the browser.
 func (l *Log) Report() {
-	l.Copy()
+	text := strings.TrimRight(l.text(), "\n")
+	if l.report != nil {
+		if more := strings.TrimRight(l.report(), "\n"); more != "" {
+			text += "\n\n--- zfc ---\n" + more
+		}
+	}
+	mygo.Clipboard.WriteText(text)
 	if issuesURL == "" {
 		l.app("bug report: log copied to the clipboard (no issue tracker to open yet)")
 		return

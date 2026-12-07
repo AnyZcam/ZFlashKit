@@ -1,6 +1,7 @@
 {
   "id": "ZR",
   "name": "ZR",
+  "core": "M1",
   "chip": "EXPEED 7",
   "support": "verified",
   "sources": [
