@@ -26,7 +26,7 @@ Go to **[anyz.cam](https://anyz.cam)**. Works on macOS 12 or later and Windows 1
 2. **Put the card back in the camera and switch it on** while holding the buttons the app shows you.
 3. **Connect the camera with a USB cable.** Pick a plugin and click Install. You can remove it later.
 
-[Get plugins here.](https://github.com/AnyZcam/zplugin-examples/releases)
+[Get plugins here.](https://github.com/AnyZcam/zplugin-examples)
 
 ## Which cameras
 
