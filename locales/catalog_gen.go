@@ -337,6 +337,36 @@ func (msgs Messages) RcOk(c string) string {
 	return Catalog.Format(msgs.locale, "rcOk", map[string]any{"c": c})
 }
 
+// UnsureTitle says "Is This Your Memory Card?"
+// in the language the app shows.
+func UnsureTitle() string { return In(i18n.Locale()).UnsureTitle() }
+
+// UnsureTitle says "Is This Your Memory Card?"
+// in the language of msgs.
+func (msgs Messages) UnsureTitle() string {
+	return Catalog.Format(msgs.locale, "unsureTitle", nil)
+}
+
+// UnsureBody says "Some card readers show a CFexpress card the way they show a drive, so ZFlashKit can't tell which this is. Choose it o…"
+// in the language the app shows.
+func UnsureBody() string { return In(i18n.Locale()).UnsureBody() }
+
+// UnsureBody says "Some card readers show a CFexpress card the way they show a drive, so ZFlashKit can't tell which this is. Choose it o…"
+// in the language of msgs.
+func (msgs Messages) UnsureBody() string {
+	return Catalog.Format(msgs.locale, "unsureBody", nil)
+}
+
+// UseCard says "Use This Card"
+// in the language the app shows.
+func UseCard() string { return In(i18n.Locale()).UseCard() }
+
+// UseCard says "Use This Card"
+// in the language of msgs.
+func (msgs Messages) UseCard() string {
+	return Catalog.Format(msgs.locale, "useCard", nil)
+}
+
 // RtWait says "Partition table: waiting for a card"
 // in the language the app shows.
 func RtWait() string { return In(i18n.Locale()).RtWait() }

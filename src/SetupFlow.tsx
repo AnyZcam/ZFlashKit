@@ -146,6 +146,10 @@ export function SetupFlow({ backend, step, found, seen, model, onModel, onStep, 
   // being read, the note of a lamp that does not blink, and what the last
   // step says of the camera on the cable.
   const cardList = useReveal<HTMLDivElement>(card.card === "wait" ? "" : [card.card, card.copy, card.unmount].join(" "), step);
+  // Disks that may be the card or a drive, as some CFexpress readers show
+  // their card: the user says which is the card, while none is found.
+  const unsure = card.card === "wait" ? (card.unsure ?? []) : [];
+  const unsureList = useReveal<HTMLDivElement>(unsure.map((c) => c.id).join(" "), step);
   const lampNote = useReveal<HTMLDivElement>(lampNo ? "no" : "", step);
   const usbLine = useReveal<HTMLDivElement>(found ? "found" : seen ? "seen " + backend.camera.trouble : "", step);
 
@@ -218,6 +222,25 @@ export function SetupFlow({ backend, step, found, seen, model, onModel, onStep, 
               </span>
             )}
           </Heading>
+          {unsure.length > 0 && (
+            <div ref={unsureList} role="group" aria-labelledby="unsure-title" className="group">
+              <div className="row tall" style={{ flexDirection: "column", alignItems: "flex-start", gap: 4 }}>
+                <span id="unsure-title" style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 600 }}>
+                  <Icon name="warn" size={20} stroke="var(--warn)" width={2} />
+                  {t.unsureTitle()}
+                </span>
+                <span className="small dim">{t.unsureBody()}</span>
+              </div>
+              {unsure.map((c) => (
+                <div key={c.id} className="row wrap">
+                  <span style={{ flex: "1 1 200px", minWidth: 0, overflowWrap: "anywhere" }}>{c.name}</span>
+                  <button type="button" className="btn small" onClick={() => Setup.chooseCard(c.id).catch(() => {})}>
+                    {t.useCard()}
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
           <div ref={cardList} className="group">
             <CheckRow kind={card.card === "wait" ? "spin" : "ok"} text={card.card === "wait" ? t.rcWait() : t.rcOk(card.kind)} basis={card.name ? 200 : undefined}>
               {/* Which of the computer's disks this is, as its reader names it. */}

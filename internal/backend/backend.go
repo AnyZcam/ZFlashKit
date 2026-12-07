@@ -496,6 +496,27 @@ type CardReader interface {
 	Unmount(ctx context.Context) error
 }
 
+// UnsureCard is a disk that may be the memory card or may be a drive: a
+// fixed disk outside this computer, which is how some CFexpress readers
+// show their card. The app takes it for the card only when the user
+// chooses it.
+type UnsureCard struct {
+	ID string `json:"id"`
+	// Name is what the disk calls itself, with its size.
+	Name string `json:"name"`
+}
+
+// CardChooser is a CardReader that may find such disks.
+type CardChooser interface {
+	// OnUnsure has fn told of the disks that may be the card, while the
+	// reader is watched: at the first look of a watch, then each time
+	// they change. It is called before Watch.
+	OnUnsure(fn func([]UnsureCard))
+	// Choose takes one of them for the card, as the user said it is:
+	// Watch then tells it as a card that was inserted.
+	Choose(id string) error
+}
+
 // Release is a version of the ZFlashKit app.
 type Release struct {
 	Version string `json:"version"`

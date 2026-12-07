@@ -113,9 +113,17 @@ In the Simulator window, Memory card › Card reader › **This computer**
 hands the memory card step to the real reader. It then acts on the card
 that is in this computer's reader, as setup says it does:
 
-- it takes only removable media for a card (never a drive in an
-  enclosure, never the system's own disk), and of several disks none, and
-  reads which partition table the card has;
+- it takes removable media for a card (never the system's own disk), and
+  of several disks none, and reads which partition table the card has;
+- many CFexpress readers show their card as a fixed disk, as a drive in an
+  enclosure is shown. Such a disk (outside the computer, on USB or
+  Thunderbolt, at most 4.2 TB, with no Mac file system or NTFS) is taken
+  for the card when its reader or the card names itself as CFexpress (the
+  USB product name or NVMe model, which macOS's I/O registry tells) or
+  when it holds a Nikon camera's `DCIM` folders. Otherwise setup lists it
+  under **Is This Your Memory Card?**, and nothing is written to it until
+  the user clicks **Use This Card**; it is asked again once it is taken
+  out. The Simulator's **Shown as a fixed disk** switch shows this;
 - the cameras read **FAT32 and exFAT**. A card with another file system,
   with none, with no partition table, or with partitions the app would
   have to guess among is not touched: an alert asks the user to format it
@@ -176,8 +184,10 @@ Known limits:
 - a USB stick is removable media too: with nothing else in a reader, it is
   taken for the card. The card's row names the disk and its size;
 - cards with sectors of 4096 bytes are not converted yet;
-- CFexpress readers that present their card as a fixed disk are taken for
-  drives, unless (macOS) they call themselves CFexpress or XQD readers;
+- on Windows, a reader on Thunderbolt (an NVMe drive there) is taken only
+  when it names itself as CFexpress: it is not offered otherwise, as an
+  internal NVMe drive looks the same. The fixed-disk rules were tried with
+  unit tests only, without a real CFexpress reader;
 - a Windows app installed for one user that asks for an administrator's
   consent can be replaced by another program of that user's beforehand,
   which a per-machine install avoids.

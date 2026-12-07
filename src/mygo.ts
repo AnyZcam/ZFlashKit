@@ -81,6 +81,11 @@ export interface CardState {
   /** Percent is how far the download or the copy is. */
   percent: number;
   unmount: UnmountStep;
+  /**
+   * Unsure are the disks that may be the card or a drive, which the
+   * user is asked to choose from while no card is found.
+   */
+  unsure: UnsureCard[];
 }
 
 /** CardStep is where the check of the card's partition table is. */
@@ -315,6 +320,7 @@ export interface State {
   table: PartitionTable;
   unreadable: boolean;
   wrongFormat: boolean;
+  fixed: boolean;
   download: string;
   realServer: boolean;
   updateAvailable: boolean;
@@ -328,6 +334,11 @@ export type Trouble = string;
 
 /** UnmountStep is where the safe removal of the card is. */
 export type UnmountStep = "idle" | "run" | "done";
+
+export interface UnsureCard {
+  id: string;
+  name: string;
+}
 
 /** UpdatePhase is where the install of an update is. */
 export type UpdatePhase = "" | "downloading" | "ready" | "failed";
@@ -447,6 +458,11 @@ export const Setup = {
   /** Cancel leaves the memory card step: the app stops looking at cards. */
   cancel: bind<[], void>("Setup.Cancel", () => []),
   /**
+   * ChooseCard takes a disk that may be the card or a drive for the card, as
+   * the user said it is the card.
+   */
+  chooseCard: bind<[string], void>("Setup.ChooseCard", (id: string) => [id]),
+  /**
    * ChooseOS asks the user for their own copy of ZFlashCore, after a
    * download that failed, and copies it to the card. It reports whether they
    * chose a file.
@@ -545,6 +561,11 @@ export const Simulator = {
    * for nothing, "refused", "interrupted" or "lost".
    */
   setFault: bind<[string], void>("Simulator.SetFault", (fault: string) => [fault]),
+  /**
+   * SetFixed makes the reader show the card as a fixed disk, as some
+   * CFexpress readers do, or as a card.
+   */
+  setFixed: bind<[boolean], void>("Simulator.SetFixed", (fixed: boolean) => [fixed]),
   /** SetPlugged plugs the camera in, or pulls its cable. */
   setPlugged: bind<[boolean], void>("Simulator.SetPlugged", (plugged: boolean) => [plugged]),
   /**

@@ -71,6 +71,9 @@ type CardState struct {
 	// Percent is how far the download or the copy is.
 	Percent int         `json:"percent"`
 	Unmount UnmountStep `json:"unmount"`
+	// Unsure are the disks that may be the card or a drive, which the
+	// user is asked to choose from while no card is found.
+	Unsure []backend.UnsureCard `json:"unsure"`
 }
 
 // CardChanged is sent as the memory card step of setup advances.
@@ -104,7 +107,7 @@ type Setup struct {
 func newSetup(reader backend.CardReader, server backend.Server, log *Log, onModel func(string)) *Setup {
 	return &Setup{
 		reader: reader, server: server, log: log, onModel: onModel,
-		state: CardState{Kind: backend.CardCFexpressB, Card: CardWait, Copy: CopyIdle, Unmount: UnmountIdle},
+		state: CardState{Kind: backend.CardCFexpressB, Card: CardWait, Copy: CopyIdle, Unmount: UnmountIdle, Unsure: []backend.UnsureCard{}},
 	}
 }
 
@@ -199,12 +202,56 @@ func (s *Setup) Scan() {
 	watch, reader := s.watch, s.reader
 	s.heard = false
 	s.state.Present = false
+	s.state.Unsure = []backend.UnsureCard{}
 	s.reset()
 	CardChanged.Broadcast(s.state)
 	s.mu.Unlock()
+	if chooser, ok := reader.(backend.CardChooser); ok {
+		chooser.OnUnsure(func(list []backend.UnsureCard) { s.unsureChanged(watch, list) })
+	}
 	// The reader tells the state of the moment first: a card that is in
 	// it already is read at once.
 	reader.Watch(ctx, func(present bool, kind backend.CardKind) { s.cardChanged(watch, present, kind) })
+}
+
+// unsureChanged hears of the disks that may be the card or a drive.
+func (s *Setup) unsureChanged(watch int, list []backend.UnsureCard) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if watch != s.watch || s.stopWatch == nil {
+		return // a watch that ended
+	}
+	if list == nil {
+		list = []backend.UnsureCard{}
+	}
+	if slices.Equal(list, s.state.Unsure) {
+		return
+	}
+	s.state.Unsure = list
+	for _, c := range list {
+		s.log.dim("setup: " + c.Name + " may be the memory card, or a drive: the user is asked")
+	}
+	CardChanged.Broadcast(s.state)
+}
+
+// ChooseCard takes a disk that may be the card or a drive for the card, as
+// the user said it is the card.
+func (s *Setup) ChooseCard(id string) error {
+	s.mu.Lock()
+	chooser, ok := s.reader.(backend.CardChooser)
+	name := ""
+	for _, c := range s.state.Unsure {
+		if c.ID == id {
+			name = c.Name
+		}
+	}
+	watching := s.stopWatch != nil
+	s.mu.Unlock()
+	if !ok || !watching || name == "" {
+		return errors.New("that disk is not one that may be the card")
+	}
+	s.log.app("setup: the user chose " + name + " as the memory card")
+	return chooser.Choose(id)
 }
 
 // Cancel leaves the memory card step: the app stops looking at cards.

@@ -124,6 +124,18 @@ export interface Messages {
    */
   rcOk(c: string): string;
   /**
+   * `Is This Your Memory Card?`
+   */
+  unsureTitle(): string;
+  /**
+   * `Some card readers show a CFexpress card the way they show a drive, so ZFlashKit can't tell which this is. Choose it only if it is your card: ZFlashKit will write to it.`
+   */
+  unsureBody(): string;
+  /**
+   * `Use This Card`
+   */
+  useCard(): string;
+  /**
    * `Partition table: waiting for a card`
    */
   rtWait(): string;
@@ -1221,6 +1233,9 @@ const catalog = createCatalog<Messages>({
     "s2BodyDone": [],
     "rcWait": [],
     "rcOk": ["c"],
+    "unsureTitle": [],
+    "unsureBody": [],
+    "useCard": [],
     "rtWait": [],
     "rtReading": [],
     "rtMbr": [],
@@ -1516,6 +1531,9 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore is on the card. Next, the card goes into the camera.",
       "rcWait": "Looking for a card…",
       "rcOk": "{c} card connected",
+      "unsureTitle": "Is This Your Memory Card?",
+      "unsureBody": "Some card readers show a CFexpress card the way they show a drive, so ZFlashKit can't tell which this is. Choose it only if it is your card: ZFlashKit will write to it.",
+      "useCard": "Use This Card",
       "rtWait": "Partition table: waiting for a card",
       "rtReading": "Reading the partition table…",
       "rtMbr": "MBR detected. The card is ready.",
@@ -1810,6 +1828,9 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "تم نسخ ZFlashCore إلى البطاقة. بعد ذلك توضع البطاقة في الكاميرا.",
       "rcWait": "جارٍ البحث عن بطاقة…",
       "rcOk": "تم توصيل بطاقة {c}",
+      "unsureTitle": "هل هذه بطاقة الذاكرة الخاصة بك؟",
+      "unsureBody": "تعرض بعض قارئات البطاقات بطاقة CFexpress كما تعرض محرك الأقراص، لذلك لا يستطيع ZFlashKit معرفة ما هي. اخترها فقط إذا كانت بطاقتك: سيكتب ZFlashKit عليها.",
+      "useCard": "استخدام هذه البطاقة",
       "rtWait": "جدول الأقسام: بانتظار بطاقة",
       "rtReading": "جارٍ قراءة جدول الأقسام…",
       "rtMbr": "تم اكتشاف MBR. البطاقة جاهزة.",
@@ -2104,6 +2125,9 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore ist auf der Karte. Als Nächstes kommt die Karte in die Kamera.",
       "rcWait": "Suche nach einer Karte …",
       "rcOk": "{c}-Karte verbunden",
+      "unsureTitle": "Ist das deine Speicherkarte?",
+      "unsureBody": "Manche Kartenlesegeräte zeigen eine CFexpress-Karte wie ein Laufwerk an, daher kann ZFlashKit nicht erkennen, was das ist. Wähle sie nur, wenn es deine Karte ist: ZFlashKit schreibt darauf.",
+      "useCard": "Diese Karte verwenden",
       "rtWait": "Partitionstabelle: Warten auf eine Karte",
       "rtReading": "Partitionstabelle wird gelesen …",
       "rtMbr": "MBR erkannt. Die Karte ist bereit.",
@@ -2398,6 +2422,9 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore ya está en la tarjeta. A continuación, la tarjeta va en la cámara.",
       "rcWait": "Buscando una tarjeta…",
       "rcOk": "Tarjeta {c} conectada",
+      "unsureTitle": "¿Es esta tu tarjeta de memoria?",
+      "unsureBody": "Algunos lectores muestran una tarjeta CFexpress como si fuera una unidad, así que ZFlashKit no puede saber qué es. Elígela solo si es tu tarjeta: ZFlashKit escribirá en ella.",
+      "useCard": "Usar esta tarjeta",
       "rtWait": "Tabla de particiones: esperando una tarjeta",
       "rtReading": "Leyendo la tabla de particiones…",
       "rtMbr": "MBR detectado. La tarjeta está lista.",
@@ -2692,6 +2719,9 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore est sur la carte. La carte va ensuite dans l'appareil.",
       "rcWait": "Recherche d'une carte…",
       "rcOk": "Carte {c} connectée",
+      "unsureTitle": "Est-ce votre carte mémoire ?",
+      "unsureBody": "Certains lecteurs affichent une carte CFexpress comme un disque, ZFlashKit ne peut donc pas savoir de quoi il s'agit. Choisissez-la seulement si c'est votre carte : ZFlashKit va écrire dessus.",
+      "useCard": "Utiliser cette carte",
       "rtWait": "Table de partition : en attente d'une carte",
       "rtReading": "Lecture de la table de partition…",
       "rtMbr": "MBR détecté. La carte est prête.",
@@ -2986,6 +3016,9 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore कार्ड पर कॉपी हो गया है। अब कार्ड कैमरे में लगेगा।",
       "rcWait": "कार्ड खोजा जा रहा है…",
       "rcOk": "{c} कार्ड कनेक्ट है",
+      "unsureTitle": "क्या यह आपका मेमोरी कार्ड है?",
+      "unsureBody": "कुछ कार्ड रीडर CFexpress कार्ड को ड्राइव की तरह दिखाते हैं, इसलिए ZFlashKit नहीं बता सकता कि यह क्या है। इसे तभी चुनें जब यह आपका कार्ड हो: ZFlashKit इस पर लिखेगा।",
+      "useCard": "यह कार्ड इस्तेमाल करें",
       "rtWait": "पार्टिशन टेबल: कार्ड की प्रतीक्षा",
       "rtReading": "पार्टिशन टेबल पढ़ी जा रही है…",
       "rtMbr": "MBR मिला। कार्ड तैयार है।",
@@ -3280,6 +3313,9 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore をカードにコピーしました。次に、カードをカメラに入れます。",
       "rcWait": "カードを探しています…",
       "rcOk": "{c} カードが接続されました",
+      "unsureTitle": "これはメモリーカードですか？",
+      "unsureBody": "カードリーダーによっては CFexpress カードをドライブと同じように表示するため、ZFlashKit にはどちらか判断できません。お使いのカードである場合のみ選んでください。ZFlashKit はこのカードに書き込みます。",
+      "useCard": "このカードを使う",
       "rtWait": "パーティションテーブル：カードを待機中",
       "rtReading": "パーティションテーブルを読み取り中…",
       "rtMbr": "MBR を検出しました。カードは使用できます。",
@@ -3574,6 +3610,9 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore가 카드에 복사되었습니다. 다음 단계에서 카드를 카메라에 넣습니다.",
       "rcWait": "카드를 찾는 중…",
       "rcOk": "{c} 카드 연결됨",
+      "unsureTitle": "이 장치가 메모리 카드인가요?",
+      "unsureBody": "일부 카드 리더기는 CFexpress 카드를 드라이브처럼 표시해서 ZFlashKit이 무엇인지 구별할 수 없습니다. 사용할 카드가 맞을 때만 선택하세요. ZFlashKit이 여기에 데이터를 씁니다.",
+      "useCard": "이 카드 사용",
       "rtWait": "파티션 테이블: 카드 대기 중",
       "rtReading": "파티션 테이블 읽는 중…",
       "rtMbr": "MBR이 감지되었습니다. 카드가 준비되었습니다.",
@@ -3868,6 +3907,9 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "O ZFlashCore está no cartão. Em seguida, o cartão vai para a câmera.",
       "rcWait": "Procurando um cartão…",
       "rcOk": "Cartão {c} conectado",
+      "unsureTitle": "Este é o seu cartão de memória?",
+      "unsureBody": "Alguns leitores mostram um cartão CFexpress como se fosse um disco, por isso o ZFlashKit não consegue saber o que é. Escolha-o só se for o seu cartão: o ZFlashKit vai gravar nele.",
+      "useCard": "Usar este cartão",
       "rtWait": "Tabela de partição: aguardando um cartão",
       "rtReading": "Lendo a tabela de partição…",
       "rtMbr": "MBR detectado. O cartão está pronto.",
@@ -4162,6 +4204,9 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore записана на карту. Дальше карта вставляется в камеру.",
       "rcWait": "Поиск карты…",
       "rcOk": "Карта {c} подключена",
+      "unsureTitle": "Это ваша карта памяти?",
+      "unsureBody": "Некоторые кардридеры показывают карту CFexpress как обычный диск, поэтому ZFlashKit не может понять, что это. Выберите её, только если это ваша карта: ZFlashKit запишет на неё данные.",
+      "useCard": "Использовать эту карту",
       "rtWait": "Таблица разделов: ожидание карты",
       "rtReading": "Чтение таблицы разделов…",
       "rtMbr": "Обнаружена MBR. Карта готова.",
@@ -4456,6 +4501,9 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore 已复制到存储卡。接下来把存储卡装进相机。",
       "rcWait": "正在查找存储卡…",
       "rcOk": "已连接 {c} 卡",
+      "unsureTitle": "这是你的存储卡吗？",
+      "unsureBody": "有些读卡器会把 CFexpress 卡显示成普通硬盘，所以 ZFlashKit 无法分辨。只有确定这是你的卡时才选择它：ZFlashKit 会向它写入数据。",
+      "useCard": "使用这张卡",
       "rtWait": "分区表：等待存储卡",
       "rtReading": "正在读取分区表…",
       "rtMbr": "检测到 MBR，存储卡已就绪。",
@@ -4750,6 +4798,9 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore 已拷貝到記憶卡。接下來把記憶卡裝進相機。",
       "rcWait": "正在尋找記憶卡…",
       "rcOk": "已連接 {c} 卡",
+      "unsureTitle": "這是你的記憶卡嗎？",
+      "unsureBody": "有些讀卡機會把 CFexpress 卡顯示成一般硬碟，所以 ZFlashKit 無法分辨。只有確定這是你的卡時才選擇它：ZFlashKit 會寫入資料到這張卡。",
+      "useCard": "使用這張卡",
       "rtWait": "分割表：等待記憶卡",
       "rtReading": "正在讀取分割表…",
       "rtMbr": "偵測到 MBR，記憶卡已就緒。",

@@ -67,6 +67,31 @@ func failure(err error) error {
 	return err
 }
 
+// OnUnsure has fn told of the disks that may be the card or a drive.
+func (r *Reader) OnUnsure(fn func([]backend.UnsureCard)) {
+	r.r.OnUnsure(func(cards []cardreader.Card) {
+		list := make([]backend.UnsureCard, len(cards))
+		for i, c := range cards {
+			list[i] = backend.UnsureCard{ID: c.ID, Name: c.Name + " · " + size(c.Size)}
+		}
+		fn(list)
+	})
+}
+
+// Choose takes a disk that may be the card for the card.
+func (r *Reader) Choose(id string) error { return r.r.Choose(id) }
+
+// size writes a size as cards are sold: 256.0 GB.
+func size(bytes uint64) string {
+	switch {
+	case bytes >= 1e12:
+		return fmt.Sprintf("%.1f TB", float64(bytes)/1e12)
+	case bytes >= 1e9:
+		return fmt.Sprintf("%.1f GB", float64(bytes)/1e9)
+	}
+	return fmt.Sprintf("%.1f MB", float64(bytes)/1e6)
+}
+
 // Watch follows the card reader until ctx is done.
 func (r *Reader) Watch(ctx context.Context, fn func(present bool, kind backend.CardKind)) {
 	r.r.Watch(ctx, func(present bool, k cardreader.Kind) { fn(present, kind(k)) })
@@ -99,4 +124,7 @@ func (r *Reader) CopyOS(ctx context.Context, path string, progress func(percent 
 // Unmount makes the card safe to remove.
 func (r *Reader) Unmount(ctx context.Context) error { return failure(r.r.Unmount(ctx)) }
 
-var _ backend.CardReader = (*Reader)(nil)
+var (
+	_ backend.CardReader  = (*Reader)(nil)
+	_ backend.CardChooser = (*Reader)(nil)
+)

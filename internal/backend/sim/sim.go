@@ -47,6 +47,10 @@ type State struct {
 	// WrongFormat makes the card one that is formatted as NTFS, which
 	// the cameras do not read: its owner has to format it.
 	WrongFormat bool `json:"wrongFormat"`
+	// Fixed makes the reader show the card as a fixed disk, as some
+	// CFexpress readers do: it is taken for the card once the user
+	// chooses it.
+	Fixed bool `json:"fixed"`
 	// Download is how the download of ZFlashCore goes: "" for well,
 	// "offline" for a server that stops answering halfway, "damaged" for a
 	// file that is not the one of the server's list, "none" for a camera
@@ -78,6 +82,10 @@ type World struct {
 	camera   []backend.CameraEvents
 	card     []cardWatcher
 	onChange []func(State)
+	// onUnsure is told of the card shown as a fixed disk, and chosen is
+	// whether the user chose it as the card.
+	onUnsure func([]backend.UnsureCard)
+	chosen   bool
 	version  string
 	// job is the firmware job that runs, or nil.
 	job *job
@@ -281,6 +289,7 @@ func (w *World) SetCardIn(in bool) {
 			return nil
 		}
 		w.state.CardIn = in
+		w.chosen = false
 		return w.cardChanged()
 	})
 }
@@ -288,13 +297,44 @@ func (w *World) SetCardIn(in bool) {
 // cardChanged returns a function that tells the reader's watchers, with
 // the lock held.
 func (w *World) cardChanged() func() {
-	in, kind := w.state.CardIn, w.state.CardKind
+	in, kind := w.present(), w.state.CardKind
 	watchers := w.watchers()
+	tell, unsure := w.onUnsure, w.unsure()
 	return func() {
 		for _, fn := range watchers {
 			fn(in, kind)
 		}
+		if tell != nil && len(watchers) > 0 {
+			tell(unsure)
+		}
 	}
+}
+
+// present is whether the reader tells of a card, with the lock held: one
+// shown as a fixed disk once the user chose it.
+func (w *World) present() bool { return w.state.CardIn && (!w.state.Fixed || w.chosen) }
+
+// unsure lists the card shown as a fixed disk until the user chooses it,
+// with the lock held.
+func (w *World) unsure() []backend.UnsureCard {
+	if w.state.CardIn && w.state.Fixed && !w.chosen {
+		return []backend.UnsureCard{{ID: "disk9", Name: "USB3.2 NVMe · 256.1 GB"}}
+	}
+	return []backend.UnsureCard{}
+}
+
+// SetFixed makes the reader show the card as a fixed disk, or as a card.
+func (w *World) SetFixed(fixed bool) {
+	w.update(func() func() {
+		if w.state.Fixed == fixed {
+			return nil
+		}
+		w.state.Fixed, w.chosen = fixed, false
+		if !w.state.CardIn {
+			return nil
+		}
+		return w.cardChanged()
+	})
 }
 
 // watchers returns the card reader's watchers that still watch, with the
@@ -380,12 +420,14 @@ func (w *World) SetWrongFormat(wrong bool) {
 // swapCard returns a function that tells the watchers the card left and
 // another came, with the lock held.
 func (w *World) swapCard() func() {
-	kind := w.state.CardKind
+	kind, in := w.state.CardKind, w.present()
 	watchers := w.watchers()
 	return func() {
 		for _, fn := range watchers {
 			fn(false, kind)
-			fn(true, kind)
+			if in {
+				fn(true, kind)
+			}
 		}
 	}
 }
@@ -680,9 +722,34 @@ func (r *cardReader) Watch(ctx context.Context, fn func(bool, backend.CardKind))
 	w := (*World)(r)
 	w.mu.Lock()
 	w.card = append(w.card, cardWatcher{ctx, fn})
-	in, kind := w.state.CardIn, w.state.CardKind
+	in, kind := w.present(), w.state.CardKind
+	tell, unsure := w.onUnsure, w.unsure()
 	w.mu.Unlock()
 	fn(in, kind)
+	if tell != nil {
+		tell(unsure)
+	}
+}
+
+func (r *cardReader) OnUnsure(fn func([]backend.UnsureCard)) {
+	w := (*World)(r)
+	w.mu.Lock()
+	w.onUnsure = fn
+	w.mu.Unlock()
+}
+
+func (r *cardReader) Choose(id string) error {
+	w := (*World)(r)
+	var err error
+	w.update(func() func() {
+		if len(w.unsure()) == 0 || id != "disk9" {
+			err = errNoCard
+			return nil
+		}
+		w.chosen = true
+		return w.cardChanged()
+	})
+	return err
 }
 
 func (r *cardReader) PartitionTable(ctx context.Context) (backend.PartitionTable, error) {

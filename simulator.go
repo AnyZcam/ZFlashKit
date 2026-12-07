@@ -114,6 +114,14 @@ func (s *Simulator) SetUnreadable(unreadable bool) {
 	}
 }
 
+// SetFixed makes the reader show the card as a fixed disk, as some
+// CFexpress readers do, or as a card.
+func (s *Simulator) SetFixed(fixed bool) {
+	if s.world != nil {
+		s.world.SetFixed(fixed)
+	}
+}
+
 // SetWrongFormat makes the card one that is not formatted as FAT32 or
 // exFAT, which its owner has to format, or one that is.
 func (s *Simulator) SetWrongFormat(wrong bool) {

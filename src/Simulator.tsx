@@ -201,6 +201,7 @@ export function SimulatorPanel() {
             onChange={(table) => Simulator.setTable(table)}
           />
           <Toggle label="Formatted as NTFS" disabled={real} on={state.wrongFormat} onChange={(on) => Simulator.setWrongFormat(on)} />
+          <Toggle label="Shown as a fixed disk" disabled={real} on={state.fixed} onChange={(on) => Simulator.setFixed(on)} />
           <Toggle label="Unreadable" disabled={real} on={state.unreadable} onChange={(on) => Simulator.setUnreadable(on)} />
         </div>
         {real && (
