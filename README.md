@@ -9,7 +9,7 @@
 > - This software is provided "AS IS", with NO warranty.
 > - Although designed to minimize risk, permanent camera damage ("bricking") is still possible and may void your warranty.
 
-A free app for Mac and Windows that adds new features (plugins) to Nikon Z cameras, and removes them again.
+A free app for Mac and Windows that adds new features (plugins) to Nikon Z cameras. You can remove them at any time.
 
 <picture>
   <source srcset="server/site/img/setup-dark.png" media="(prefers-color-scheme: dark)">
