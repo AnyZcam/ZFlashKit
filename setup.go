@@ -349,7 +349,7 @@ func (s *Setup) AddMBR() {
 	s.state.Card = CardAdding
 	CardChanged.Broadcast(s.state)
 	s.mu.Unlock()
-	s.log.app("adding mbr table to card")
+	s.log.app("converting card to mbr")
 
 	go func() {
 		err := reader.AddMBR(ctx)
@@ -358,13 +358,13 @@ func (s *Setup) AddMBR() {
 		case errors.Is(err, backend.ErrCanceled):
 			// The user did not let it: the card is as it was.
 			if s.set(ctx, func(st *CardState) { st.Card = CardGPT }) {
-				s.log.app("adding the mbr table was canceled")
+				s.log.app("the conversion to mbr was canceled")
 			}
 		case err != nil:
-			s.failed(ctx, "card: could not add the mbr table: ", err)
+			s.failed(ctx, "card: could not convert to mbr: ", err)
 		default:
 			if s.set(ctx, func(st *CardState) { st.Card = CardAdded }) {
-				s.log.ok("mbr table added")
+				s.log.ok("card converted to mbr")
 				s.copyOS(ctx, reader, "")
 			}
 		}

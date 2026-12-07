@@ -377,31 +377,31 @@ func (msgs Messages) RtGpt() string {
 	return Catalog.Format(msgs.locale, "rtGpt", nil)
 }
 
-// RtAdding says "Adding an MBR table…"
+// RtAdding says "Converting to MBR…"
 // in the language the app shows.
 func RtAdding() string { return In(i18n.Locale()).RtAdding() }
 
-// RtAdding says "Adding an MBR table…"
+// RtAdding says "Converting to MBR…"
 // in the language of msgs.
 func (msgs Messages) RtAdding() string {
 	return Catalog.Format(msgs.locale, "rtAdding", nil)
 }
 
-// RtAdded says "MBR added. The card is ready."
+// RtAdded says "Converted to MBR. The card is ready."
 // in the language the app shows.
 func RtAdded() string { return In(i18n.Locale()).RtAdded() }
 
-// RtAdded says "MBR added. The card is ready."
+// RtAdded says "Converted to MBR. The card is ready."
 // in the language of msgs.
 func (msgs Messages) RtAdded() string {
 	return Catalog.Format(msgs.locale, "rtAdded", nil)
 }
 
-// AddMbr says "Add MBR"
+// AddMbr says "Convert to MBR"
 // in the language the app shows.
 func AddMbr() string { return In(i18n.Locale()).AddMbr() }
 
-// AddMbr says "Add MBR"
+// AddMbr says "Convert to MBR"
 // in the language of msgs.
 func (msgs Messages) AddMbr() string {
 	return Catalog.Format(msgs.locale, "addMbr", nil)

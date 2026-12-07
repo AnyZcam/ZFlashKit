@@ -205,7 +205,7 @@ export function SimulatorPanel() {
         </div>
         {real && (
           <p className="sim-note" style={{ marginTop: 6 }}>
-            Setup now acts on the real card: it copies a file to it and unmounts it, and Add MBR replaces its GPT with an MBR.
+            Setup now acts on the real card: it copies a file to it and unmounts it, and Convert to MBR replaces its GPT with an MBR.
           </p>
         )}
       </section>
