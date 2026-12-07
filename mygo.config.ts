@@ -12,9 +12,12 @@ export default defineConfig({
   name: "ZFlashKit",
   // What the app's files are named after: kept once a version is out.
   slug: "zflashkit",
-  // A placeholder: set the real reverse-DNS identifier before the first
-  // release, and keep it (systems key the app's preferences on it).
-  identifier: "com.example.zflashkit",
+  // The app's name to the systems, after its address anyz.cam: kept once a
+  // version is out. macOS keys the app's permissions on it, and Windows the
+  // installed app, which a later installer and install.ps1 find by it.
+  identifier: "cam.anyz.zflashkit",
+  // Who makes the app: what Windows shows beside it in Settings > Apps.
+  publisher: "AnyZcam",
   // The first two numbers are those of the ZFlashCli the app carries and of
   // the ZFlashCore it works with.
   version: "0.2.0",

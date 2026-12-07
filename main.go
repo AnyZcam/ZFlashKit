@@ -43,28 +43,33 @@ func main() {
 		return
 	}
 
-	// The app still runs on the simulator, whose window can hand the
-	// camera, the card reader and the server to the real ones. The real
-	// backends replace these values, and world stays nil.
-	world := sim.New(mygo.App.Version())
-	var reader backend.CardReader = world.CardReader()
+	// A development build runs on the simulator, whose window can hand
+	// the camera, the card reader and the server to the real ones. A
+	// release has the real ones only: no simulator, and world is nil. It
+	// gets one when it is started for the simulated camera
+	// (ZFLASHKIT_CAMERA=sim), as for a demonstration.
+	var world *sim.World
+	if mygo.IsDev() || os.Getenv("ZFLASHKIT_CAMERA") == "sim" {
+		world = sim.New(mygo.App.Version())
+	}
 
 	prefs := loadSettings()
 	mygo.Theme.SetSource(themeSource(prefs.Theme))
 
 	logs := &Log{}
 
-	// The card reader of this computer is real already. While the rest
-	// is simulated, the simulated card stands in for it until the
-	// simulator's window hands the memory card step to the real one.
+	// The card reader is this computer's. With the simulator, the
+	// simulated card stands in for it until the simulator's window hands
+	// the memory card step to the real one.
 	dataDir, err := mygo.App.Path(mygo.PathUserData)
 	if err != nil {
 		dataDir = os.TempDir()
 	}
 	realReader := cardreader.New(dataDir, logs.app)
-	simReader := reader
-	if world == nil {
-		reader = realReader
+	var reader, simReader backend.CardReader = realReader, nil
+	if world != nil {
+		simReader = world.CardReader()
+		reader = simReader
 	}
 	// The camera on USB is reached through zfc, a program the app carries.
 	// Without it the camera can be seen arriving, and no more.
@@ -72,23 +77,29 @@ func main() {
 	usb := zfccam.New(helper.path, helper.version, helper.err)
 	logs.report = usb.Transcript
 
-	// The server is the simulated one until the real one is live, unless
-	// the app was pointed at a server (ZFLASHKIT_SERVER), as a development
-	// app is at one on this computer.
+	// The server is the real one. With the simulator it is the simulated
+	// one, unless the app was pointed at a server (ZFLASHKIT_SERVER), as a
+	// development app is at one on this computer.
 	real, hubErr := newHub(helper.version, logs)
-	server := &servers{simulated: world.Server()}
+	server := &servers{none: hubErr}
+	if world != nil {
+		server.simulated = world.Server()
+	}
 	if hubErr == nil {
 		server.real = real
 	}
-	realServer := hubErr == nil && os.Getenv(hub.EnvServer) != ""
-	if realServer {
+	pointed := hubErr == nil && os.Getenv(hub.EnvServer) != ""
+	if pointed {
 		// An app pointed at another server takes its own updates from
 		// there too. They are still checked against the key it was built
 		// with.
 		mygo.Updater.SetSource(hub.Updates{Client: real})
 	}
+	realServer := world == nil || pointed
 	server.use(realServer)
-	world.SetRealServer(realServer)
+	if world != nil {
+		world.SetRealServer(realServer)
+	}
 
 	// The page of the plugins is reached through the server, so that it
 	// can move without the app.
@@ -149,24 +160,27 @@ func main() {
 		}
 		if hubErr != nil {
 			logs.warn("the server cannot be asked: " + hubErr.Error())
-		} else if realServer {
+		} else if pointed {
 			logs.dim("server: " + real.Base)
 		}
 		usb.Enable(realCamera)
 
-		// Windows counts the borders it does not draw, eight pixels on
-		// each side, in a window's size: the page gets what the design
-		// gives it.
+		// Windows counts the borders it does not draw in a window's
+		// size: eight pixels at the left, the right and the bottom, and
+		// one at the top. With them the page gets what the design gives
+		// it, at the smallest size too.
 		width, height := 1180, 774
+		minWidth, minHeight := 860, 620
 		if runtime.GOOS == "windows" {
-			width, height = width+16, height+16
+			width, height = width+16, height+9
+			minWidth, minHeight = minWidth+16, minHeight+9
 		}
 		win := mygo.NewWindow(mygo.WindowOptions{
 			Title:     "ZFlashKit",
 			Width:     width,
 			Height:    height,
-			MinWidth:  860,
-			MinHeight: 620,
+			MinWidth:  minWidth,
+			MinHeight: minHeight,
 			// The page draws the title bar: the sidebar runs to the
 			// top of the window under the traffic lights (macOS), and
 			// the header keeps clear of the window buttons (Windows).

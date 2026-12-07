@@ -309,6 +309,16 @@ func (a *App) OpenPlugins() {
 	mygo.Shell.OpenExternal(a.plugins)
 }
 
+// site is the app's page on the web.
+const site = "https://anyz.cam/zflashkit"
+
+// OpenSite shows the user the app's page on the web, in their browser: the
+// app's name in the sidebar is the link to it.
+func (a *App) OpenSite() {
+	a.log.app("open " + site)
+	mygo.Shell.OpenExternal(site)
+}
+
 // Update returns what the last check for updates found.
 func (a *App) Update() UpdateState {
 	a.mu.Lock()
@@ -393,7 +403,7 @@ func (a *App) setUpdatePhase(phase UpdatePhase, percent int) {
 // begun: UpdateChanged tells how it goes.
 func (a *App) InstallUpdate() error {
 	a.mu.Lock()
-	state, pending := a.update, a.pending
+	state := a.update
 	switch {
 	case !state.Available || !state.Installs:
 		a.mu.Unlock()
@@ -402,10 +412,30 @@ func (a *App) InstallUpdate() error {
 		a.mu.Unlock()
 		return nil
 	}
+	again := state.Phase == UpdateFailed
 	a.mu.Unlock()
 	a.setUpdatePhase(UpdateDownloading, 0)
 	a.log.app("update: installing " + state.Version)
 	go func() {
+		// A second try starts from what the server says now: what the
+		// first one went by may be what was wrong with it, as when a
+		// newer version came out in between.
+		if again {
+			if _, err := a.CheckForUpdate(context.Background()); err != nil {
+				a.log.warn("update: could not look for " + state.Version + " again: " + err.Error())
+				a.setUpdatePhase(UpdateFailed, 0)
+				return
+			}
+		}
+		a.mu.Lock()
+		state, pending := a.update, a.pending
+		a.mu.Unlock()
+		if !state.Available || !state.Installs {
+			// The version is not offered any more.
+			a.setUpdatePhase(UpdateIdle, 0)
+			return
+		}
+		a.setUpdatePhase(UpdateDownloading, 0)
 		progress := func(downloaded, total int64) {
 			if total > 0 {
 				a.setUpdatePhase(UpdateDownloading, int(min(downloaded, total)*100/total))

@@ -299,6 +299,12 @@ func (c *Client) Run(ctx context.Context, opt Options, command []string) (*Run, 
 		run.Exit = 0
 	case errors.As(err, &exit):
 		run.Exit = exit.ExitCode() // -1 for a zfc ended by a signal
+		if run.Killed {
+			// Windows has no signals: a zfc that was ended there has the
+			// code the ending gave it, 1, which zfc itself gives for a
+			// camera that refused.
+			run.Exit = -1
+		}
 	default:
 		run.Exit = -1
 	}

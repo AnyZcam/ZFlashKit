@@ -384,6 +384,11 @@ export const App = {
    */
   openPlugins: bind<[], void>("App.OpenPlugins", () => []),
   /**
+   * OpenSite shows the user the app's page on the web, in their browser: the
+   * app's name in the sidebar is the link to it.
+   */
+  openSite: bind<[], void>("App.OpenSite", () => []),
+  /**
    * OpenUpdate shows the user where to get the newer version: what an app
    * that cannot install it itself offers.
    */

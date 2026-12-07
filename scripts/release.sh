@@ -11,6 +11,9 @@
 #     names (`mygo keygen` makes both);
 #   - ZFlashCli, where ZFLASHCLI_DIR says (see scripts/build-zfc.sh);
 #   - a section for the version in CHANGELOG.md: the release notes;
+#   - NSIS, which makes the Windows installer (`brew install makensis`),
+#     and MyGo's build tool as scripts/mygo-tool.sh builds it, which makes
+#     an installer of an app that has Hindi;
 #   - for -publish, `gh` signed in to the account of the repository.
 #
 # The Mac app is signed ad hoc, not with an Apple Developer ID: macOS does
@@ -36,6 +39,12 @@ version=$(sed -n 's/^  version: "\(.*\)",$/\1/p' mygo.config.ts)
 grep -q "^## \[\{0,1\}$version\]\{0,1\}" CHANGELOG.md || { echo "release: CHANGELOG.md has no section for $version" >&2; exit 1; }
 [ -n "${ZFLASHKIT_UPDATE_KEY_FILE:-}" ] && [ -f "$ZFLASHKIT_UPDATE_KEY_FILE" ] || { echo "release: ZFLASHKIT_UPDATE_KEY_FILE names no file: the secret half of the update key" >&2; exit 1; }
 [ -n "${ZFLASHKIT_UPDATE_KEY:-}" ] || grep -q '^const updateKey = process.env.ZFLASHKIT_UPDATE_KEY || "[^"]' mygo.config.ts || { echo "release: no update key: set its public half in mygo.config.ts, or in ZFLASHKIT_UPDATE_KEY" >&2; exit 1; }
+# Without NSIS the build goes through and leaves the installer out.
+case ",$platforms," in
+  *,windows/*)
+    command -v makensis >/dev/null 2>&1 || { echo "release: makensis (NSIS) is not installed: the Windows installer cannot be made" >&2; exit 1; }
+    ;;
+esac
 if [ -n "$publish" ] && [ -n "$(git status --porcelain)" ]; then
   echo "release: there are changes that are not committed: a release is built from a commit" >&2
   exit 1
@@ -43,10 +52,11 @@ fi
 
 echo "ZFlashKit $version for $platforms"
 sh scripts/build-zfc.sh
+mygo=$(sh scripts/mygo-tool.sh)
 rm -rf "$out"
 # The key goes to the build in its environment, and nowhere else.
 MYGO_UPDATER_PRIVATE_KEY=$(cat "$ZFLASHKIT_UPDATE_KEY_FILE") PATH="$app/node_modules/.bin:$PATH" \
-  mygo build -platform "$platforms" -o "$out"
+  "$mygo" build -platform "$platforms" -o "$out"
 
 # The Mac's disk image gets the script that lets the app open.
 for dmg in "$out"/darwin-*/*.dmg; do
@@ -71,6 +81,16 @@ for dmg in "$out"/darwin-*/*.dmg; do
     rm -f "$out/SHA256SUMS.new"
   fi
   echo "$name: the script that lets the app open is in it"
+done
+
+# A release has an installer for each system it is built for.
+for dir in "$out"/darwin-*; do
+  [ -d "$dir" ] || continue
+  ls "$dir"/*.dmg >/dev/null 2>&1 || { echo "release: no disk image in $dir" >&2; exit 1; }
+done
+for dir in "$out"/windows-*; do
+  [ -d "$dir" ] || continue
+  ls "$dir"/*-setup-*.exe >/dev/null 2>&1 || { echo "release: no installer in $dir" >&2; exit 1; }
 done
 
 echo "Built in $out:"

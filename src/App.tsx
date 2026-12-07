@@ -284,7 +284,10 @@ export function App({ backend }: { backend: Backend }) {
 
         <div className="grow" style={{ minHeight: 16 }} />
         <div className="brand">
-          <span className="brand-name">ZFlashKit</span>
+          {/* The name is the link to the app's page on the web. */}
+          <button type="button" className="brand-name" onClick={() => AppService.openSite()}>
+            ZFlashKit
+          </button>
           <span className="brand-ver">v{info.version}</span>
         </div>
         {update.available && (

@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"path/filepath"
 	"sync"
 
@@ -12,9 +13,12 @@ import (
 )
 
 // servers is the ZFlashKit server the app asks: the real one, or the
-// simulator's while its window says so.
+// simulator's while its window says so. An app without a simulator has the
+// real one only.
 type servers struct {
 	real, simulated backend.Server
+	// none is why there is no real server to ask, or nil.
+	none error
 
 	mu      sync.Mutex
 	useReal bool
@@ -42,11 +46,27 @@ func (s *servers) pick() backend.Server {
 }
 
 func (s *servers) DownloadOS(ctx context.Context, model string, progress func(percent int)) (string, error) {
-	return s.pick().DownloadOS(ctx, model, progress)
+	server := s.pick()
+	if server == nil {
+		return "", s.missing()
+	}
+	return server.DownloadOS(ctx, model, progress)
 }
 
 func (s *servers) LatestRelease(ctx context.Context) (backend.Release, error) {
-	return s.pick().LatestRelease(ctx)
+	server := s.pick()
+	if server == nil {
+		return backend.Release{}, s.missing()
+	}
+	return server.LatestRelease(ctx)
+}
+
+// missing is the answer of an app that has no server to ask.
+func (s *servers) missing() error {
+	if s.none != nil {
+		return fmt.Errorf("%w: %v", backend.ErrOffline, s.none)
+	}
+	return backend.ErrOffline
 }
 
 // newHub returns the real server as the app reaches it, or why it cannot:

@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -46,7 +47,8 @@ func TestPublish(t *testing.T) {
 	if public == "" {
 		t.Fatalf("keygen did not say the public half: %s", out)
 	}
-	if info, err := os.Stat(keyFile); err != nil || info.Mode().Perm() != 0o600 {
+	// Windows keeps who may read a file with its folder, not in a mode.
+	if info, err := os.Stat(keyFile); err != nil || (runtime.GOOS != "windows" && info.Mode().Perm() != 0o600) {
 		t.Errorf("the key file: %v %v", info, err)
 	}
 	private, _ := os.ReadFile(keyFile)
