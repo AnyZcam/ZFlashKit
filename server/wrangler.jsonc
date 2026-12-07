@@ -1,13 +1,21 @@
-// The ZFlashKit server on Cloudflare: one Worker on dl.anyz.cam. See
-// README.md beside this file.
+// The ZFlashKit server on Cloudflare: one Worker, on dl.anyz.cam for the
+// downloads and on anyz.cam for the website. See README.md beside this
+// file.
 {
   "name": "zflashkit-dl",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
-  // It answers on its own address only, not on a workers.dev one, where
+  // It answers on its own addresses only, not on a workers.dev one, where
   // the cache it keeps its copies in does not work.
   "workers_dev": false,
-  "routes": [{ "pattern": "dl.anyz.cam", "custom_domain": true }],
+  "routes": [
+    { "pattern": "dl.anyz.cam", "custom_domain": true },
+    { "pattern": "anyz.cam", "custom_domain": true }
+  ],
+  // The website: the files of site/. A request for one of them is answered
+  // with the file, without the Worker running, and at no cost of requests;
+  // every other request comes to the Worker.
+  "assets": { "directory": "./site" },
   "vars": {
     // Where the files are: release files of these repositories on GitHub.
     "GITHUB_OWNER": "AnyZcam",
@@ -19,15 +27,19 @@
     // repository.
     "CATALOG_URL": "https://raw.githubusercontent.com/AnyZcam/ZFlashKit/main/server/catalog/catalog.json",
     // The page the app's link to plugins leads to.
-    "PLUGINS_URL": "https://github.com/AnyZcam/zplugin-examples/releases"
+    "PLUGINS_URL": "https://github.com/AnyZcam/zplugin-examples/releases",
+    // The website's home page. The app's name in its sidebar leads to
+    // anyz.cam/zflashkit, which is this page for now: the Worker sends it
+    // there.
+    "SITE_HOME": "https://anyz.cam/"
   },
   // The downloads are counted here: migrations/ has the one table.
   "d1_databases": [
     {
       "binding": "COUNTS",
       "database_name": "zflashkit-counts",
-      // Set when the database is made: wrangler d1 create zflashkit-counts
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // The database's id, from `wrangler d1 create zflashkit-counts`.
+      "database_id": "11208e63-74aa-4f7f-9cbc-2c376e2647a9",
       "migrations_dir": "migrations"
     }
   ]

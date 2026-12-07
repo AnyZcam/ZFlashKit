@@ -3,6 +3,11 @@
 // the one a request means, hands it over or sends the caller to it, and
 // counts the download.
 //
+// On the website's address, anyz.cam, the files of site/ are served
+// without it (wrangler.jsonc, "assets"). What comes to it there is what no
+// file answers: the app's own page, which is the home page for now, and
+// what is not there at all.
+//
 // Everything it needs from outside comes in through `deps`, so that the
 // tests run it with a pretend GitHub, cache, clock and database.
 
@@ -22,6 +27,11 @@ export interface Env {
   CATALOG_URL: string;
   /** The page people get plugins from. */
   PLUGINS_URL: string;
+  /**
+   * The website's home page, as "https://anyz.cam/". The app's name in its
+   * sidebar leads to /zflashkit on that address, which is this page for now.
+   */
+  SITE_HOME?: string;
   /** Where GitHub is: only tests and local runs say. */
   GITHUB_BASE?: string;
   /** The database the downloads are counted in. */
@@ -70,9 +80,19 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   }
   const head = request.method === "HEAD";
   let path: string;
+  let host: string;
   try {
-    path = decodeURIComponent(new URL(request.url).pathname);
+    const url = new URL(request.url);
+    path = decodeURIComponent(url.pathname);
+    host = url.hostname;
   } catch {
+    return notFound();
+  }
+  // The website's address: the app's page there is the home page for now.
+  // The website's files never get here, and nothing else there is the
+  // Worker's to answer: the downloads have their own address.
+  if (env.SITE_HOME && host === siteHost(env.SITE_HOME)) {
+    if (path === "/zflashkit" || path.startsWith("/zflashkit/")) return redirect(env.SITE_HOME);
     return notFound();
   }
   const parts = path.split("/").filter((p, i, all) => !(p === "" && (i === 0 || i === all.length - 1)));
@@ -99,6 +119,15 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
     return response;
   }
   return notFound();
+}
+
+/** The host of the website's home page, or "" for an address that is none. */
+function siteHost(home: string): string {
+  try {
+    return new URL(home).hostname;
+  } catch {
+    return "";
+  }
 }
 
 function github(env: Env): string {

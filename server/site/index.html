@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ZFlashKit: plugins for Nikon Z cameras</title>
+  <meta name="description" content="ZFlashKit is a free desktop app for macOS and Windows. It installs and reverts plugins on Nikon Z cameras over USB, and flashes unpacked firmware.">
+  <link rel="canonical" href="https://anyz.cam/">
+  <link rel="icon" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="img/icon.png" width="30" height="30" alt="">ZFlashKit</a>
+      <nav aria-label="On this page">
+        <a href="#how">How it works</a>
+        <a href="#cameras">Cameras</a>
+        <a href="#source">Source</a>
+        <a class="btn primary" href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="wrap">
+        <h1>Install plugins on your Nikon Z camera, and revert them when you want.</h1>
+        <p class="lead">ZFlashKit is a free desktop app for macOS and Windows. It prepares a memory card, shows you how to start your camera from it, and then installs or reverts plugins over USB.</p>
+        <div class="get">
+          <a class="btn primary big" href="https://dl.anyz.cam/zflashkit/latest/mac"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for macOS</a>
+          <a class="btn primary big" href="https://dl.anyz.cam/zflashkit/latest/win-x64"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+        </div>
+        <p class="small">Version 0.2 · macOS 12 or later · Windows 11, 64&#8209;bit</p>
+        <div class="shot">
+          <picture>
+            <source srcset="img/setup-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="img/setup-light.png" width="2360" height="1548" alt="ZFlashKit on the fourth step of setting up a camera. Drawings of a Nikon ZR from the front, the top and the back mark the three buttons to hold while the camera is switched on.">
+          </picture>
+        </div>
+      </div>
+    </div>
+
+    <section id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <h2 id="how-h">How it works</h2>
+        <p class="intro">A Nikon Z camera can start a small program from a memory card in place of its own firmware. That program is ZFlashCore, and ZFlashKit is how you set it up and talk to it.</p>
+        <ol class="steps">
+          <li>
+            <div class="shot">
+          <picture>
+            <source srcset="img/card-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="img/card-light.png" width="1120" height="747" alt="The memory card step: the card is connected, converted to MBR, ZFlashCore is copied to it, and it is safely unmounted." loading="lazy">
+          </picture>
+            </div>
+            <h3><span class="num">1</span>Prepare the card</h3>
+            <p>Put your camera's memory card in a reader. ZFlashKit checks that the camera will be able to read it, converts its partition table if it has to, and copies ZFlashCore to it.</p>
+          </li>
+          <li>
+            <div class="shot">
+          <picture>
+            <source srcset="img/start-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="img/start-light.png" width="1120" height="747" alt="The step that starts the camera: the buttons to hold are numbered on drawings of the camera." loading="lazy">
+          </picture>
+            </div>
+            <h3><span class="num">2</span>Start the camera from it</h3>
+            <p>The app shows, for your model, which buttons to hold while you switch the camera on, and how the status lamp blinks when it has worked.</p>
+          </li>
+          <li>
+            <div class="shot">
+          <picture>
+            <source srcset="img/camera-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="img/camera-light.png" width="1120" height="747" alt="The camera's page once it is connected: its firmware version, its ZFlashCore, the memory card and the installed plugin, with the buttons Install, Revert and Flash." loading="lazy">
+          </picture>
+            </div>
+            <h3><span class="num">3</span>Connect it by USB</h3>
+            <p>ZFlashKit reads the camera's firmware version and what is installed on it. Nothing is written to the camera until you click Start.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="does-h">
+      <div class="wrap">
+        <h2 id="does-h">What it does once connected</h2>
+        <ul class="group">
+          <li>
+            <svg class="ic" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+            <div>
+              <h3>Install a plugin</h3>
+              <p>Choose a .zplugin file. The app and the camera both check that it is made for this model and this firmware version before anything is written.</p>
+            </div>
+          </li>
+          <li>
+            <svg class="ic" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5"/><path d="M4.6 10A8 8 0 1 1 6 17.6"/></svg>
+            <div>
+              <h3>Revert it</h3>
+              <p>Take the installed plugin out again. The camera puts back what the plugin had replaced.</p>
+            </div>
+          </li>
+          <li>
+            <svg class="ic" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+            <div>
+              <h3>Flash firmware</h3>
+              <p>Write the separate EG and LI files of an unpacked firmware. The firmware file Nikon publishes is packed and encrypted, and can't be written as it is. The boot loader is never written.</p>
+            </div>
+          </li>
+          <li>
+            <svg class="ic" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v8M8.5 12.5l3.5 3.5 3.5-3.5"/></svg>
+            <div>
+              <h3>Where plugins come from</h3>
+              <p>Plugins are published apart from the app, each for one camera and one firmware version.</p>
+            </div>
+            <a class="btn to" href="https://dl.anyz.cam/plugins">Plugin releases</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="band" id="cameras">
+      <div class="wrap">
+        <h2 id="cameras-h">Cameras</h2>
+        <p class="intro">ZFlashCore is built for one camera model at a time. These have a build today, and more are on the way.</p>
+        <p class="models-head">Available now</p>
+        <ul class="models" aria-label="Cameras available now">
+          <li class="model"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><path class="body" d="M30.5 11L33.2 4.3Q33.8 2.8 35.4 2.8H40.1Q41.7 2.8 42.3 4.3L45 11Z"/><rect class="body" x="46.2" y="6.3" width="5.3" height="5" rx="1.2"/><rect class="body" x="10" y="9.5" width="44" height="36.5" rx="5"/><path d="M19.5 9.5V34.5H54"/><circle cx="37.5" cy="22" r="9.2"/><circle cx="37.5" cy="22" r="5.3"/></svg><span>Z9</span></li>
+          <li class="model"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><path class="body" d="M29.4 11V7L32.3 2.8Q32.9 2 34 2H42.8Q43.9 2 44.5 2.8L47.2 7V11Z"/><rect class="body" x="5" y="10" width="54" height="36" rx="4.5"/><path d="M19 10V46"/><circle cx="38.3" cy="28.5" r="11.8"/><circle cx="38.3" cy="28.5" r="6.9"/></svg><span>Z8</span></li>
+          <li class="model"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><path class="body" d="M30 13L32.4 5.6Q32.9 3.8 34.8 3.8H43Q44.9 3.8 45.4 5.6L47.6 13Z"/><rect class="body" x="48.6" y="9.6" width="8.6" height="5" rx="1.2"/><path class="body" d="M4 16.5Q4 10.8 9 10.8H17.5L20 12.7H56Q60 12.7 60 16.7V40.5Q60 44.5 56 44.5H8Q4 44.5 4 40.5Z"/><path d="M19.5 12.7V44.5"/><circle cx="38.8" cy="28.2" r="12.8"/><circle cx="38.8" cy="28.2" r="7.6"/></svg><span>Z6III</span></li>
+          <li class="model"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><rect class="body" x="8" y="5.6" width="10" height="5" rx="1.5"/><rect class="body" x="35.5" y="6.4" width="9" height="4" rx="1"/><rect class="body" x="4" y="8.2" width="56" height="33.6" rx="3.5"/><circle cx="40" cy="24.1" r="13.4"/><circle cx="40" cy="24.1" r="8"/><circle class="solid" cx="54.2" cy="35.6" r="1.7"/></svg><span>ZR</span></li>
+          <li class="model"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><rect class="body" x="7" y="11.5" width="7.5" height="4" rx="1"/><rect class="body" x="16" y="9.5" width="9.5" height="6" rx="1"/><rect class="body" x="44.5" y="9.5" width="9.5" height="6" rx="1"/><path class="body" d="M26.5 14.5L28.2 9.6L32 5H38L41.8 9.6L43.5 14.5Z"/><rect class="body" x="4" y="14.5" width="56" height="29.5" rx="3"/><circle cx="35" cy="29.2" r="11.8"/><circle cx="35" cy="29.2" r="7.5"/></svg><span>Zf</span></li>
+          <li class="model"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><path class="body" d="M24 13L26.6 6.6Q27.1 5 29 5H39Q40.9 5 41.4 6.6L44 13Z"/><rect class="body" x="8.5" y="9" width="9" height="5" rx="1.2"/><rect class="body" x="4" y="13" width="56" height="31" rx="4"/><path d="M19.5 13V44"/><circle cx="36" cy="28.5" r="11.8"/><circle cx="36" cy="28.5" r="6.9"/></svg><span>Z5II</span></li>
+          <li class="model"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><path class="body" d="M31 15L33 6.6Q33.5 4.8 35.4 4.8H43.6Q45.5 4.8 46 6.6L48 15Z"/><rect class="body" x="23.5" y="10.8" width="6.5" height="5" rx="1.2"/><path class="body" d="M7 17Q7 12.6 11.4 12.6H19Q21.8 12.6 21.8 15H53Q57 15 57 19V40.6Q57 44.6 53 44.6H11Q7 44.6 7 40.6Z"/><path d="M21.8 15V44.6"/><circle cx="39.5" cy="30" r="12"/><circle cx="39.5" cy="30" r="7.1"/></svg><span>Z50II</span></li>
+        </ul>
+        <p class="models-head">Coming soon</p>
+        <ul class="models" aria-label="Cameras coming soon">
+          <li class="model planned"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><rect class="body" x="9" y="7.4" width="7" height="4.6" rx="1.2"/><rect class="body" x="21.2" y="7" width="8" height="5" rx="1"/><rect class="body" x="34.8" y="7.8" width="9.4" height="4.2" rx="0.8"/><rect class="body" x="4" y="10.5" width="56" height="31" rx="4"/><path d="M20 10.5V41.5"/><circle cx="39.5" cy="26" r="11.8"/><circle cx="39.5" cy="26" r="6.9"/></svg><span>Z5IIC</span></li>
+          <li class="model planned"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><rect class="body" x="47.6" y="8.7" width="11.2" height="5" rx="1.2"/><path class="body" d="M29.1 12.6L32.9 5Q33.4 3 35.5 3H44.2Q46.3 3 46.8 5L50.6 12.6Z"/><path class="body" d="M4 16.2Q4 10 10 10H18.2L20.6 12H56Q60 12 60 16V41Q60 45 56 45H8Q4 45 4 41Z"/><path d="M20.6 12V45"/><circle cx="39.8" cy="28.1" r="13.2"/><circle cx="39.8" cy="28.1" r="7.8"/><circle class="solid" cx="53.3" cy="40" r="1.5"/></svg><span>Z70</span></li>
+          <li class="model planned"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><path class="body" d="M33.4 13.6L36 4.4Q36.3 3.2 37.5 3.2H45.7Q46.9 3.2 47.2 4.4L49.8 13.6Z"/><rect class="body" x="53.4" y="7.6" width="2.6" height="2.6" rx="0.6"/><rect class="body" x="50.2" y="9.4" width="9" height="5" rx="1.2"/><path class="body" d="M4 16.4Q4 11.8 8.6 11.8H18L21.2 13.2H56Q60 13.2 60 17.2V41Q60 45 56 45H8Q4 45 4 41Z"/><path d="M21.2 13.2V45"/><circle cx="41.6" cy="28.6" r="13"/><circle cx="41.6" cy="28.6" r="7.6"/></svg><span>Z7II</span></li>
+          <li class="model planned"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><path class="body" d="M33.4 13.6L36 4.4Q36.3 3.2 37.5 3.2H45.7Q46.9 3.2 47.2 4.4L49.8 13.6Z"/><rect class="body" x="53.4" y="7.6" width="2.6" height="2.6" rx="0.6"/><rect class="body" x="50.2" y="9.4" width="9" height="5" rx="1.2"/><path class="body" d="M4 16.4Q4 11.8 8.6 11.8H18L21.2 13.2H56Q60 13.2 60 17.2V41Q60 45 56 45H8Q4 45 4 41Z"/><path d="M21.2 13.2V45"/><circle cx="41.6" cy="28.6" r="13"/><circle cx="41.6" cy="28.6" r="7.6"/></svg><span>Z6II</span></li>
+          <li class="model planned"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><path class="body" d="M33.4 13.6L36 4.4Q36.3 3.2 37.5 3.2H45.7Q46.9 3.2 47.2 4.4L49.8 13.6Z"/><rect class="body" x="53.4" y="7.6" width="2.6" height="2.6" rx="0.6"/><rect class="body" x="50.2" y="9.4" width="9" height="5" rx="1.2"/><path class="body" d="M4 16.4Q4 11.8 8.6 11.8H18L21.2 13.2H56Q60 13.2 60 17.2V41Q60 45 56 45H8Q4 45 4 41Z"/><path d="M21.2 13.2V45"/><circle cx="41.6" cy="28.6" r="13"/><circle cx="41.6" cy="28.6" r="7.6"/></svg><span>Z7</span></li>
+          <li class="model planned"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><path class="body" d="M33.4 13.6L36 4.4Q36.3 3.2 37.5 3.2H45.7Q46.9 3.2 47.2 4.4L49.8 13.6Z"/><rect class="body" x="53.4" y="7.6" width="2.6" height="2.6" rx="0.6"/><rect class="body" x="50.2" y="9.4" width="9" height="5" rx="1.2"/><path class="body" d="M4 16.4Q4 11.8 8.6 11.8H18L21.2 13.2H56Q60 13.2 60 17.2V41Q60 45 56 45H8Q4 45 4 41Z"/><path d="M21.2 13.2V45"/><circle cx="41.6" cy="28.6" r="13"/><circle cx="41.6" cy="28.6" r="7.6"/></svg><span>Z6</span></li>
+          <li class="model planned"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><path class="body" d="M28 13L34.3 4.2Q34.7 3.6 35.4 3.6H43.6Q44.3 3.6 44.7 4.2L51 13Z"/><rect class="body" x="10" y="9" width="8.5" height="5" rx="1.2"/><rect class="body" x="4" y="13" width="56" height="32" rx="4"/><path d="M20 13V45"/><circle cx="39.5" cy="29" r="11.8"/><circle cx="39.5" cy="29" r="6.9"/></svg><span>Z5</span></li>
+          <li class="model planned"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><path class="body" d="M29.8 14.6L32 6.2Q32.5 4.2 34.6 4.2H43Q45.1 4.2 45.6 6.2L47.8 14.6Z"/><rect class="body" x="19.6" y="9.2" width="9" height="5.4" rx="1.2"/><path class="body" d="M5 15.4Q5 11.2 9.2 11.2H17.6Q20.5 11.2 20.5 13.6H55Q59 13.6 59 17.6V40Q59 44 55 44H9Q5 44 5 40Z"/><path d="M20.5 13.6V44"/><circle cx="38.8" cy="28.9" r="13"/><circle cx="38.8" cy="28.9" r="7.7"/></svg><span>Z50</span></li>
+          <li class="model planned"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><rect class="body" x="6.2" y="12.6" width="7.6" height="4.6" rx="1"/><rect class="body" x="17.2" y="11" width="10.2" height="6" rx="1"/><rect class="body" x="44.2" y="11" width="11" height="6" rx="1"/><path class="body" d="M24.7 16.3L25.8 11.2L29.2 5.1H39.2L42.6 11.2L43.7 16.3Z"/><rect class="body" x="4" y="16.3" width="56" height="27.7" rx="3"/><circle cx="34.2" cy="30.4" r="12.5"/><circle cx="34.2" cy="30.4" r="7.9"/></svg><span>Zfc</span></li>
+          <li class="model planned"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><rect class="body" x="14.7" y="9.5" width="11.4" height="4.5" rx="1.2"/><rect class="body" x="34.4" y="10.6" width="9" height="3" rx="0.8"/><rect class="body" x="4" y="12.5" width="56" height="29.2" rx="4"/><path d="M19.8 12.5V41.7"/><circle cx="38.9" cy="27.1" r="13.3"/><circle cx="38.9" cy="27.1" r="7.9"/></svg><span>Z30</span></li>
+          <li class="model planned"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><rect class="body" x="45" y="5.6" width="7" height="3.4" rx="1.2"/><rect class="body" x="10.5" y="8" width="43" height="38" rx="5"/><path d="M19.5 8V35.9H53.5"/><path class="body" d="M29.6 8L32.55 3.4Q33.2 2.4 34.4 2.4H40Q41.2 2.4 41.85 3.4L44.8 8L44.15 24.84A7.2 7.2 0 0 0 30.25 24.84Z"/><circle cx="37.2" cy="26.7" r="7.2"/><circle cx="37.2" cy="26.7" r="4.2"/></svg><span>D6</span></li>
+          <li class="model planned"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true"><rect class="body" x="47.8" y="8.3" width="8" height="3.6" rx="1.2"/><rect class="body" x="5.5" y="11" width="52.9" height="35" rx="4"/><path d="M21 11V46"/><path class="body" d="M23.6 11L27.95 4.4Q28.6 3.4 29.8 3.4H40.4Q41.6 3.4 42.25 4.4L46.6 11L43.37 26.7A10.1 10.1 0 0 0 26.83 26.7Z"/><circle cx="35.1" cy="32.5" r="10.1"/><circle cx="35.1" cy="32.5" r="5.9"/></svg><span>D780</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <section aria-labelledby="risk-h">
+      <div class="wrap">
+        <h2 id="risk-h">Before you start</h2>
+        <div class="note">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20L12 3z"/><path d="M12 10v5"/><path d="M12 18v0.5"/></svg>
+          <div>
+            <p><strong>ZFlashKit is an independent project. It is not affiliated with, endorsed by or supported by Nikon.</strong></p>
+            <p>It is provided for experimental and educational use only. Writing firmware can permanently damage a camera, and may void its warranty. The software is provided as is, with no warranty, and you take full responsibility for any damage to your camera caused by using ZFlashKit or ZFlashCore.</p>
+            <p>The app asks you to agree to this the first time it starts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" aria-labelledby="download-h">
+      <div class="wrap">
+        <h2 id="download-h">Get ZFlashKit</h2>
+        <p class="intro">You need the camera, a full battery, its memory card with a card reader, and a USB cable.</p>
+        <div class="systems">
+          <div class="system">
+            <h3>macOS</h3>
+            <p class="small">macOS 12 or later · Apple silicon and Intel</p>
+            <a class="btn primary" href="https://dl.anyz.cam/zflashkit/latest/mac"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for macOS</a>
+            <ol>
+              <li>Open the disk image and drag ZFlashKit into Applications.</li>
+              <li>Double-click “Allow ZFlashKit to Open” in the disk image, once.</li>
+              <li>Open ZFlashKit from Applications.</li>
+            </ol>
+            <p class="why">ZFlashKit is not signed with an Apple Developer ID, so macOS does not open it as downloaded. The script in the disk image takes the download mark off the app, and does nothing else.</p>
+          </div>
+          <div class="system">
+            <h3>Windows</h3>
+            <p class="small">Windows 11 · 64&#8209;bit</p>
+            <a class="btn primary" href="https://dl.anyz.cam/zflashkit/latest/win-x64"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+            <ol>
+              <li>Open the installer.</li>
+              <li>If Windows says it protected your PC, choose “More info”, then “Run anyway”.</li>
+              <li>Finish the installer. It installs for your account only, and asks for no administrator rights.</li>
+            </ol>
+            <p class="why">The installer is not signed with a publisher's certificate, which is why Windows asks.</p>
+          </div>
+        </div>
+        <p class="after">ZFlashKit looks for a new version when it starts and can install it itself. It takes an update only when the update is signed with the app's own key. You can turn the check off in Settings.</p>
+      </div>
+    </section>
+
+    <section id="source" aria-labelledby="source-h">
+      <div class="wrap">
+        <h2 id="source-h">Open source</h2>
+        <p class="intro">Everything is published. ZFlashKit is licensed CC BY-NC-SA 4.0: free to use, share and change, and not for commercial use.</p>
+        <ul class="group">
+          <li>
+            <div>
+              <h3>ZFlashKit</h3>
+              <p>The desktop app, and the server behind the downloads.</p>
+            </div>
+            <a class="btn to" href="https://github.com/AnyZcam/ZFlashKit">Source</a>
+          </li>
+          <li>
+            <div>
+              <h3>ZFlashCore</h3>
+              <p>What the camera starts from the memory card.</p>
+            </div>
+            <a class="btn to" href="https://github.com/AnyZcam/ZFlashCore">Source</a>
+          </li>
+          <li>
+            <div>
+              <h3>ZFlashCli</h3>
+              <p>The command-line tool the app talks to the camera with.</p>
+            </div>
+            <a class="btn to" href="https://github.com/AnyZcam/ZFlashCli">Source</a>
+          </li>
+          <li>
+            <div>
+              <h3>zplugin-examples</h3>
+              <p>Example plugins, and the format of a plugin file.</p>
+            </div>
+            <a class="btn to" href="https://github.com/AnyZcam/zplugin-examples">Source</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Nikon is a trademark of Nikon Corporation. ZFlashKit is not affiliated with it.</p>
+      <p>This page uses no cookies and loads nothing from other sites. The download server counts how often each file is downloaded in a day, and keeps nothing about who downloaded it. The app sends no account, no identifier, no camera serial number and no firmware version.</p>
+    </div>
+  </footer>
+</body>
+</html>

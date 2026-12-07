@@ -46,6 +46,7 @@ function world() {
     CORE_REPO: "ZFlashCore",
     CATALOG_URL: "https://raw.test/AnyZcam/ZFlashKit/main/server/catalog/catalog.json",
     PLUGINS_URL: "https://github.com/AnyZcam/zplugin-examples/releases",
+    SITE_HOME: "https://anyz.cam/",
     GITHUB_BASE: GH,
     COUNTS: {
       prepare: (query) => ({
@@ -66,8 +67,8 @@ function world() {
     fetched,
     counted,
     /** A request, answered, with everything that goes on after the answer done. */
-    async get(path: string, method = "GET") {
-      const response = await handle(new Request("https://dl.anyz.cam" + path, { method }), env, deps);
+    async get(path: string, method = "GET", host = "dl.anyz.cam") {
+      const response = await handle(new Request("https://" + host + path, { method }), env, deps);
       await Promise.all(pending.splice(0));
       return response;
     },
@@ -288,6 +289,41 @@ describe("the images of ZFlashCore", () => {
     expect((await head.arrayBuffer()).byteLength).toBe(0);
     expect((await w.get("/zflashkit/zflashkit-0.2.1.dmg", "HEAD")).status).toBe(302);
     expect(w.counted).toEqual([]);
+  });
+});
+
+describe("the website's address", () => {
+  test("the app's page there is the home page for now", async () => {
+    const w = world();
+    for (const path of ["/zflashkit", "/zflashkit/", "/zflashkit/download"]) {
+      const response = await w.get(path, "GET", "anyz.cam");
+      expect(response.status).toBe(302);
+      expect(response.headers.get("Location")).toBe("https://anyz.cam/");
+      // For now: nobody is to remember it.
+      expect(response.headers.get("Cache-Control")).toBe("no-store");
+    }
+    expect((await w.get("/zflashkit", "HEAD", "anyz.cam")).status).toBe(302);
+    // Nothing else there is the Worker's, the download files least of all.
+    w.files.set(latest("SHA256SUMS"), { status: 200, body: "sums" });
+    for (const path of ["/", "/zflashkitten", "/plugins", "/catalog/v1/catalog.json"]) {
+      expect((await w.get(path, "GET", "anyz.cam")).status).toBe(404);
+    }
+    expect(w.fetched).toEqual([]);
+    expect(w.counted).toEqual([]);
+  });
+
+  test("the download address goes on as it was", async () => {
+    const w = world();
+    w.files.set(latest("SHA256SUMS"), { status: 200, body: "sums" });
+    expect((await w.get("/zflashkit")).status).toBe(404);
+    expect((await w.get("/zflashkit/SHA256SUMS")).status).toBe(200);
+  });
+
+  test("a Worker that is told no website answers as before", async () => {
+    const w = world();
+    delete w.env.SITE_HOME;
+    expect((await w.get("/zflashkit", "GET", "anyz.cam")).status).toBe(404);
+    expect((await w.get("/plugins", "GET", "anyz.cam")).status).toBe(302);
   });
 });
 

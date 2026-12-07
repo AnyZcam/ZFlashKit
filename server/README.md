@@ -20,6 +20,13 @@ Worker's business, and can change without an app update.
 | `/plugins` | A redirect to the page plugins are published on |
 | Anything else | 404; anything but GET and HEAD, 405 |
 
+On the website's address, `anyz.cam`, the files of `site/` are the
+website (below), and the Worker answers for one thing more: the app's own
+page, `anyz.cam/zflashkit`, which the app's name in its sidebar leads to.
+For now that is the home page: a redirect to `anyz.cam/` (`SITE_HOME` in
+`wrangler.jsonc`), not one a browser is to remember, so that a page of its
+own can take its place later. The downloads are not answered there.
+
 Where the files are is in `wrangler.jsonc`: the owner and the repositories
 on GitHub, the address of the list, the page of the plugins.
 
@@ -55,6 +62,32 @@ takes an image only when it is the file the list describes.
 
 `zfpub keygen -id c1 -out FILE` makes the key. Its private half signs the
 list and stays with whoever publishes; its public half goes into the app.
+
+## The website
+
+`site/` is the home page of `anyz.cam`: one page of plain HTML and CSS in
+the look of the app, with no script, and nothing loaded from another site.
+`assets` in `wrangler.jsonc` makes its files part of the Worker: a request
+for one of them is answered with the file without the Worker running, so
+that the website costs none of the requests a day the free plan gives the
+Worker, and a crowd on the website cannot stop a download. The files
+answer on both addresses for that reason (the page names `anyz.cam` as its
+own). `test/site.test.ts` holds the page to what it promises: what it
+refers to is there, nothing comes from another site, no file stands where
+the Worker answers, and no picture carries more than the picture.
+
+- Its pictures are the app itself, light and dark: the simulated camera of
+  a development build, taken through the setup. The pictures of the three
+  steps are cut to the page's own part of the window. They carry no hidden
+  data (no EXIF, no text chunks).
+- Its camera tiles are the app's own drawings (`../cameras/<id>/icon.svg`)
+  in the order of `../cameras/index.json`: under "Available now" the
+  cameras setup offers (`order`), which are the ones ZFlashCore has a
+  build for, and under "Coming soon" the planned ones. They are a copy,
+  and a test of `../cameras` fails when the two differ.
+- To look at it: `python3 -m http.server 8790 --directory site`, or the
+  Worker itself as the website's address:
+  `wrangler dev --local --local-upstream anyz.cam`.
 
 ## Develop
 
@@ -94,12 +127,21 @@ computer.
 
 ## Deploy
 
+The Worker has been on both addresses since 2026-12-07, with the database
+of `wrangler.jsonc`. A change goes out with:
+
 ```sh
-wrangler d1 create zflashkit-counts      # once: its id goes into wrangler.jsonc
-wrangler d1 migrations apply zflashkit-counts --remote
 wrangler deploy
 ```
 
-The Worker answers on `dl.anyz.cam` only, as a custom domain of the zone,
-and not on a `workers.dev` address, where the cache it keeps its copies in
-does not work.
+and a new table or column with a file in `migrations/` and
+`wrangler d1 migrations apply zflashkit-counts --remote` before it. The
+database itself was made once, with `wrangler d1 create zflashkit-counts`,
+which is where the id in `wrangler.jsonc` comes from.
+
+The Worker answers on `dl.anyz.cam`, as a custom domain of the zone, and
+not on a `workers.dev` address, where the cache it keeps its copies in does
+not work.
+
+It answers on `anyz.cam` too, the same way, for the website. The first
+deploy made the DNS records and the certificates of both addresses.

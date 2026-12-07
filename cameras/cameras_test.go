@@ -672,3 +672,55 @@ func TestByModel(t *testing.T) {
 		}
 	}
 }
+
+// The website names the cameras as the app does: under "Available now" the
+// ones setup offers, which are the ones ZFlashCore has a build for, and
+// under "Coming soon" the planned ones, each list in the app's order. A
+// camera that moves here has to move there.
+func TestWebsite(t *testing.T) {
+	page, err := os.ReadFile("../server/site/index.html")
+	if err != nil {
+		t.Skip("the website is not beside the app: ", err)
+	}
+	data, err := files.ReadFile("index.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var idx index
+	if err := json.Unmarshal(data, &idx); err != nil {
+		t.Fatalf("index.json: %v", err)
+	}
+	names := func(dirs []string) []string {
+		var out []string
+		for _, dir := range dirs {
+			data, err := files.ReadFile(path.Join(dir, "camera.json"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			var c Camera
+			if err := json.Unmarshal(data, &c); err != nil {
+				t.Fatalf("%s/camera.json: %v", dir, err)
+			}
+			out = append(out, c.Name)
+		}
+		return out
+	}
+	listed := func(label string) []string {
+		_, rest, ok := strings.Cut(string(page), `aria-label="`+label+`">`)
+		if !ok {
+			t.Fatalf("the page has no list %q", label)
+		}
+		list, _, _ := strings.Cut(rest, "</ul>")
+		var out []string
+		for _, m := range regexp.MustCompile(`<span>([^<]+)</span>`).FindAllStringSubmatch(list, -1) {
+			out = append(out, m[1])
+		}
+		return out
+	}
+	if got, want := listed("Cameras available now"), names(idx.Order); !slices.Equal(got, want) {
+		t.Errorf("available now on the page: %v; setup offers %v", got, want)
+	}
+	if got, want := listed("Cameras coming soon"), names(idx.Planned); !slices.Equal(got, want) {
+		t.Errorf("coming soon on the page: %v; planned are %v", got, want)
+	}
+}
