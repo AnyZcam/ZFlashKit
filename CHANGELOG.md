@@ -3,6 +3,13 @@
 What each version of ZFlashKit brings. The section of a version is what
 the app shows when it offers that version as an update.
 
+## 0.2.1
+
+- Finds CFexpress cards in card readers that show the card as a drive, as
+  many CFexpress readers do. When ZFlashKit can't tell whether such a disk
+  is your card, it asks you before writing anything to it.
+- ZFlashCore 0.2.1 for every camera.
+
 ## 0.2.0
 
 - Works with ZFlashCli 0.2.0 and ZFlashCore 0.2, on the ZR, Z8, Z6III, Zf,

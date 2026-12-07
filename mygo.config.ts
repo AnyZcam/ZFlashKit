@@ -20,7 +20,7 @@ export default defineConfig({
   publisher: "AnyZcam",
   // The first two numbers are those of the ZFlashCli the app carries and of
   // the ZFlashCore it works with.
-  version: "0.2.0",
+  version: "0.2.1",
   license: "CC-BY-NC-SA-4.0",
   // `mygo dev` runs devCommand and loads devUrl; `mygo build` runs
   // buildCommand and embeds frontendDist into the app.
