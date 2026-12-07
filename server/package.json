@@ -1,0 +1,17 @@
+{
+  "name": "zflashkit-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "counts": "wrangler d1 execute zflashkit-counts --remote --command \"SELECT name, SUM(count) AS downloads, MIN(day) AS first, MAX(day) AS last FROM downloads GROUP BY name ORDER BY name\""
+  },
+  "devDependencies": {
+    "bun": "^1.4.5",
+    "typescript": "^7",
+    "wrangler": "^4.168.0"
+  }
+}

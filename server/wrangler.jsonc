@@ -1,0 +1,34 @@
+// The ZFlashKit server on Cloudflare: one Worker on dl.anyz.cam. See
+// README.md beside this file.
+{
+  "name": "zflashkit-dl",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // It answers on its own address only, not on a workers.dev one, where
+  // the cache it keeps its copies in does not work.
+  "workers_dev": false,
+  "routes": [{ "pattern": "dl.anyz.cam", "custom_domain": true }],
+  "vars": {
+    // Where the files are: release files of these repositories on GitHub.
+    "GITHUB_OWNER": "AnyZcam",
+    "APP_REPO": "ZFlashKit",
+    "APP_SLUG": "zflashkit",
+    "APP_TAG_PREFIX": "v",
+    "CORE_REPO": "ZFlashCore",
+    // The signed list of ZFlashCore builds, which zfpub writes into this
+    // repository.
+    "CATALOG_URL": "https://raw.githubusercontent.com/AnyZcam/ZFlashKit/main/server/catalog/catalog.json",
+    // The page the app's link to plugins leads to.
+    "PLUGINS_URL": "https://github.com/AnyZcam/zplugin-examples/releases"
+  },
+  // The downloads are counted here: migrations/ has the one table.
+  "d1_databases": [
+    {
+      "binding": "COUNTS",
+      "database_name": "zflashkit-counts",
+      // Set when the database is made: wrangler d1 create zflashkit-counts
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
