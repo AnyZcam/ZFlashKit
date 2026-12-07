@@ -14,10 +14,7 @@ import (
 // as `zfpub keygen` says its public half. A key is replaced by adding the
 // new one here first, in a version of the app that goes out before lists
 // are signed with it.
-//
-// None is set yet: the first is made when the server goes live. Until then
-// the app takes no list but that of a server on this computer.
-var trusted = []string{}
+var trusted = []string{"c1:cDNRPebqmqhoYRzeUm8SMAsJ5fcfxJNDPhmBunDAJfU="}
 
 // The environment variables that point a development app at another server,
 // and let it take the list of a server on this computer.

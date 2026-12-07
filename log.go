@@ -44,9 +44,9 @@ type LogLine struct {
 // LogAdded is sent with each new line of the log.
 var LogAdded = mygo.NewEvent[LogLine]("log")
 
-// issuesURL is where Report Bug sends the user. There is no public issue
-// tracker yet: until there is, Report Bug copies the log and says so in it.
-const issuesURL = ""
+// issuesURL is where Report Bug sends the user, with the log on the
+// clipboard.
+const issuesURL = "https://github.com/AnyZcam/ZFlashKit/issues"
 
 // maxLogLines is how many lines the session keeps.
 const maxLogLines = 500

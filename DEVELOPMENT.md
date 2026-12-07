@@ -207,9 +207,8 @@ administrator's password), a write-protected card, real readers.
 A card whose reader does not say what it is counts as the camera's
 first-slot card.
 
-Also open: the
-button names of setup's firmware-mode step are (`[BUTTON A]`…), and Report
-Bug has no issue tracker to open (`issuesURL` in `log.go`).
+Also open: the button names of setup's firmware-mode step are
+(`[BUTTON A]`…).
 
 ## Updates and releases
 

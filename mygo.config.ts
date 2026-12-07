@@ -5,7 +5,7 @@ import { defineConfig } from "mygo-cli";
 // set, builds have no update of their own, and the app sends its user to
 // the download page instead. A build that tries an update out takes a key
 // and a feed of its own from the environment.
-const updateKey = process.env.ZFLASHKIT_UPDATE_KEY || "";
+const updateKey = process.env.ZFLASHKIT_UPDATE_KEY || "G+VqWJgw1pFNDL641JF/QwgOWhVoYCMB6WlEm0U37XU=";
 const updateFeed = process.env.ZFLASHKIT_UPDATE_URL || "https://dl.anyz.cam/zflashkit";
 
 export default defineConfig({
