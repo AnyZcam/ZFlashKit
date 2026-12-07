@@ -9,6 +9,13 @@
 > - This software is provided "AS IS", with NO warranty.
 > - Although designed to minimize risk, permanent camera damage ("bricking") is still possible and may void your warranty.
 
+> [!CAUTION]
+> **Z9, Z8, Z6III and ZR owners: check your memory card first!**
+>
+> - ❌ **CFexpress 4.0 (PCIe 4.0) cards do NOT work.**
+> - ❌ **4 TB cards do NOT work.**
+> - ✅ **Use a cheap CFexpress 2.0 (PCIe 3.0) card instead.**
+
 A free app for Mac and Windows that adds new features (plugins) to Nikon Z cameras. You can remove them at any time.
 
 <picture>
