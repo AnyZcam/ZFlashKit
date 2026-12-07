@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "serial": 1,
+  "published": "2026-12-07T16:29:09Z",
+  "cores": [
+    {
+      "camera": "Z5II",
+      "version": "0.2.0",
+      "date": "2026-12-07",
+      "file": "SAPPLED.BIN",
+      "size": 286556,
+      "sha256": "40ddc8f138190fe9e202c4be215a749f9f7e4df9d721c7f8b76bd8e68ef34147",
+      "path": "cores/v0.2.0/SAPP-Z5II-0.2.0.bin"
+    },
+    {
+      "camera": "Z6III",
+      "version": "0.2.0",
+      "date": "2026-12-07",
+      "file": "SAPPLED.BIN",
+      "size": 286540,
+      "sha256": "74dc37f82470a77244e01f42a796598e710a6586b1baa5aaaebd4d1d1c8a1f8d",
+      "path": "cores/v0.2.0/SAPP-Z6III-0.2.0.bin"
+    },
+    {
+      "camera": "Z8",
+      "version": "0.2.0",
+      "date": "2026-12-07",
+      "file": "SAPPLED.BIN",
+      "size": 286556,
+      "sha256": "b5dc75a997d63dbe449bc66594d0314d843013c6e4b735570c81b17fe5fffcec",
+      "path": "cores/v0.2.0/SAPP-Z8-0.2.0.bin"
+    },
+    {
+      "camera": "Z9",
+      "version": "0.2.0",
+      "date": "2026-12-07",
+      "file": "SAPPLED.BIN",
+      "size": 286720,
+      "sha256": "ab1c356be0586eeecef32bffdd73db60f5286d57e47a44991230f0fc2bbee6cd",
+      "path": "cores/v0.2.0/SAPP-Z9-0.2.0.bin"
+    },
+    {
+      "camera": "ZF",
+      "version": "0.2.0",
+      "date": "2026-12-07",
+      "file": "SAPPLED.BIN",
+      "size": 286556,
+      "sha256": "5a88243095d462a9d957e300fc1da5411d2e0c7e0702bfd12d1883b49f570d7b",
+      "path": "cores/v0.2.0/SAPP-ZF-0.2.0.bin"
+    },
+    {
+      "camera": "ZR",
+      "version": "0.2.0",
+      "date": "2026-12-07",
+      "file": "SAPPLED.BIN",
+      "size": 286540,
+      "sha256": "14efc5ed77969a1d3e81ceaed649c24164e8c4a66284c930d722d91c96615eb8",
+      "path": "cores/v0.2.0/SAPP-ZR-0.2.0.bin"
+    }
+  ]
+}
