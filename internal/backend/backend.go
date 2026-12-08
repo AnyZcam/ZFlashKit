@@ -467,6 +467,21 @@ type FormatError struct {
 func (e *FormatError) Error() string { return e.Err.Error() }
 func (e *FormatError) Unwrap() error { return e.Err }
 
+// UnfitError is a card the camera cannot start ZFlashCore from, whatever
+// the app does to its partition table.
+type UnfitError struct {
+	// Why is "large" for a card larger than 2 TiB, "sector" for one with
+	// sectors larger than 2048 bytes, and "format" for a FAT32 file
+	// system laid out as the camera does not read it, which formatting
+	// the card in the camera mends.
+	Why string
+	// Err says what the reader found.
+	Err error
+}
+
+func (e *UnfitError) Error() string { return e.Err.Error() }
+func (e *UnfitError) Unwrap() error { return e.Err }
+
 // ErrCanceled is what a CardReader's methods return when the user
 // declined what the system asked them: its password, or its consent.
 var ErrCanceled = errors.New("canceled by the user")
@@ -504,6 +519,16 @@ type UnsureCard struct {
 	ID string `json:"id"`
 	// Name is what the disk calls itself, with its size.
 	Name string `json:"name"`
+}
+
+// CardLink is a CardReader that may tell what the card's own PCI Express
+// link can do, as a reader on Thunderbolt or USB4 shows it.
+type CardLink interface {
+	// CFexpress4 reports whether the card in the reader says it runs at
+	// PCI Express 4.0 or faster, as CFexpress 4.0 cards do: the camera
+	// may not start from it. It is false where the reader does not show
+	// it.
+	CFexpress4() bool
 }
 
 // CardChooser is a CardReader that may find such disks.

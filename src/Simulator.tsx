@@ -202,6 +202,8 @@ export function SimulatorPanel() {
           />
           <Toggle label="Formatted as NTFS" disabled={real} on={state.wrongFormat} onChange={(on) => Simulator.setWrongFormat(on)} />
           <Toggle label="Shown as a fixed disk" disabled={real} on={state.fixed} onChange={(on) => Simulator.setFixed(on)} />
+          <Toggle label="Larger than 2 TB" disabled={real} on={state.tooLarge} onChange={(on) => Simulator.setTooLarge(on)} />
+          <Toggle label="CFexpress 4.0 (PCIe 4.0)" disabled={real} on={state.cfexpress4} onChange={(on) => Simulator.setCFexpress4(on)} />
           <Toggle label="Unreadable" disabled={real} on={state.unreadable} onChange={(on) => Simulator.setUnreadable(on)} />
         </div>
         {real && (

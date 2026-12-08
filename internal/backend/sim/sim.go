@@ -47,6 +47,12 @@ type State struct {
 	// WrongFormat makes the card one that is formatted as NTFS, which
 	// the cameras do not read: its owner has to format it.
 	WrongFormat bool `json:"wrongFormat"`
+	// TooLarge makes the card one larger than 2 TB, which the camera
+	// cannot start from.
+	TooLarge bool `json:"tooLarge"`
+	// CFexpress4 makes the card one that says it is a CFexpress 4.0
+	// card, as one in a reader on Thunderbolt or USB4 does.
+	CFexpress4 bool `json:"cfexpress4"`
 	// Fixed makes the reader show the card as a fixed disk, as some
 	// CFexpress readers do: it is taken for the card once the user
 	// chooses it.
@@ -321,6 +327,35 @@ func (w *World) unsure() []backend.UnsureCard {
 		return []backend.UnsureCard{{ID: "disk9", Name: "USB3.2 NVMe · 256.1 GB"}}
 	}
 	return []backend.UnsureCard{}
+}
+
+// SetTooLarge makes the card one larger than 2 TB, or one that is not.
+func (w *World) SetTooLarge(large bool) {
+	w.update(func() func() {
+		if w.state.TooLarge == large {
+			return nil
+		}
+		w.state.TooLarge = large
+		if !w.state.CardIn {
+			return nil
+		}
+		return w.swapCard()
+	})
+}
+
+// SetCFexpress4 makes the card one that says it is a CFexpress 4.0 card, or
+// one that does not.
+func (w *World) SetCFexpress4(on bool) {
+	w.update(func() func() {
+		if w.state.CFexpress4 == on {
+			return nil
+		}
+		w.state.CFexpress4 = on
+		if !w.state.CardIn {
+			return nil
+		}
+		return w.swapCard()
+	})
 }
 
 // SetFixed makes the reader show the card as a fixed disk, or as a card.
@@ -752,6 +787,13 @@ func (r *cardReader) Choose(id string) error {
 	return err
 }
 
+func (r *cardReader) CFexpress4() bool {
+	w := (*World)(r)
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return w.present() && w.state.CFexpress4
+}
+
 func (r *cardReader) PartitionTable(ctx context.Context) (backend.PartitionTable, error) {
 	w := (*World)(r)
 	if err := sleep(ctx, 1500*time.Millisecond); err != nil {
@@ -764,6 +806,8 @@ func (r *cardReader) PartitionTable(ctx context.Context) (backend.PartitionTable
 		return "", errNoCard
 	case w.state.Unreadable:
 		return "", errors.New("could not read the file system")
+	case w.state.TooLarge:
+		return "", &backend.UnfitError{Why: "large", Err: errors.New("the card holds 4.1 TB: the camera starts from cards of 2 TiB (2.2 TB) at most")}
 	case w.state.WrongFormat:
 		return "", &backend.FormatError{Found: "NTFS", Err: errors.New("the card has no FAT32 or exFAT partition for the camera (it has NTFS)")}
 	}

@@ -337,6 +337,16 @@ func (msgs Messages) RcOk(c string) string {
 	return Catalog.Format(msgs.locale, "rcOk", map[string]any{"c": c})
 }
 
+// RcCfe4 says "This is a CFexpress 4.0 card, which the camera may not start from. If it doesn't start, use a CFexpress 2.0 card."
+// in the language the app shows.
+func RcCfe4() string { return In(i18n.Locale()).RcCfe4() }
+
+// RcCfe4 says "This is a CFexpress 4.0 card, which the camera may not start from. If it doesn't start, use a CFexpress 2.0 card."
+// in the language of msgs.
+func (msgs Messages) RcCfe4() string {
+	return Catalog.Format(msgs.locale, "rcCfe4", nil)
+}
+
 // UnsureTitle says "Is This Your Memory Card?"
 // in the language the app shows.
 func UnsureTitle() string { return In(i18n.Locale()).UnsureTitle() }
@@ -445,6 +455,36 @@ func RtFormat() string { return In(i18n.Locale()).RtFormat() }
 // in the language of msgs.
 func (msgs Messages) RtFormat() string {
 	return Catalog.Format(msgs.locale, "rtFormat", nil)
+}
+
+// RtLarge says "This card is larger than 2 TB. The camera can't start from it: use a card of 2 TB or less."
+// in the language the app shows.
+func RtLarge() string { return In(i18n.Locale()).RtLarge() }
+
+// RtLarge says "This card is larger than 2 TB. The camera can't start from it: use a card of 2 TB or less."
+// in the language of msgs.
+func (msgs Messages) RtLarge() string {
+	return Catalog.Format(msgs.locale, "rtLarge", nil)
+}
+
+// RtSector says "This card uses 4K sectors, which the camera can't start from. Use another card."
+// in the language the app shows.
+func RtSector() string { return In(i18n.Locale()).RtSector() }
+
+// RtSector says "This card uses 4K sectors, which the camera can't start from. Use another card."
+// in the language of msgs.
+func (msgs Messages) RtSector() string {
+	return Catalog.Format(msgs.locale, "rtSector", nil)
+}
+
+// RtUnfitFormat says "The camera can't start from this card as it is formatted. Format it in the camera, then check again."
+// in the language the app shows.
+func RtUnfitFormat() string { return In(i18n.Locale()).RtUnfitFormat() }
+
+// RtUnfitFormat says "The camera can't start from this card as it is formatted. Format it in the camera, then check again."
+// in the language of msgs.
+func (msgs Messages) RtUnfitFormat() string {
+	return Catalog.Format(msgs.locale, "rtUnfitFormat", nil)
 }
 
 // CheckAgain says "Check Again"
@@ -937,6 +977,16 @@ func LampNoNote() string { return In(i18n.Locale()).LampNoNote() }
 // in the language of msgs.
 func (msgs Messages) LampNoNote() string {
 	return Catalog.Format(msgs.locale, "lampNoNote", nil)
+}
+
+// LampCfe4 says "If the lamp starts flashing about 5 seconds after you switch the camera on, the card may be a CFexpress 4.0 card, whi…"
+// in the language the app shows.
+func LampCfe4() string { return In(i18n.Locale()).LampCfe4() }
+
+// LampCfe4 says "If the lamp starts flashing about 5 seconds after you switch the camera on, the card may be a CFexpress 4.0 card, whi…"
+// in the language of msgs.
+func (msgs Messages) LampCfe4() string {
+	return Catalog.Format(msgs.locale, "lampCfe4", nil)
 }
 
 // No says "No"

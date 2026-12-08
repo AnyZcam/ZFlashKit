@@ -124,6 +124,10 @@ export interface Messages {
    */
   rcOk(c: string): string;
   /**
+   * `This is a CFexpress 4.0 card, which the camera may not start from. If it doesn't start, use a CFexpress 2.0 card.`
+   */
+  rcCfe4(): string;
+  /**
    * `Is This Your Memory Card?`
    */
   unsureTitle(): string;
@@ -167,6 +171,18 @@ export interface Messages {
    * `This card has to be formatted as FAT32 or exFAT.`
    */
   rtFormat(): string;
+  /**
+   * `This card is larger than 2 TB. The camera can't start from it: use a card of 2 TB or less.`
+   */
+  rtLarge(): string;
+  /**
+   * `This card uses 4K sectors, which the camera can't start from. Use another card.`
+   */
+  rtSector(): string;
+  /**
+   * `The camera can't start from this card as it is formatted. Format it in the camera, then check again.`
+   */
+  rtUnfitFormat(): string;
   /**
    * `Check Again`
    */
@@ -363,6 +379,10 @@ export interface Messages {
    * `Switch the camera off, check that the card and battery are in, and try the button combination again.`
    */
   lampNoNote(): string;
+  /**
+   * `If the lamp starts flashing about 5 seconds after you switch the camera on, the card may be a CFexpress 4.0 card, which the camera can't start from. Try a CFexpress 2.0 card.`
+   */
+  lampCfe4(): string;
   /**
    * `No`
    */
@@ -1233,6 +1253,7 @@ const catalog = createCatalog<Messages>({
     "s2BodyDone": [],
     "rcWait": [],
     "rcOk": ["c"],
+    "rcCfe4": [],
     "unsureTitle": [],
     "unsureBody": [],
     "useCard": [],
@@ -1244,6 +1265,9 @@ const catalog = createCatalog<Messages>({
     "rtAdded": [],
     "addMbr": [],
     "rtFormat": [],
+    "rtLarge": [],
+    "rtSector": [],
+    "rtUnfitFormat": [],
     "checkAgain": [],
     "fmtTitle": [],
     "fmtFound": ["fs"],
@@ -1293,6 +1317,7 @@ const catalog = createCatalog<Messages>({
     "s5Title": [],
     "s5Body": [],
     "lampNoNote": [],
+    "lampCfe4": [],
     "no": [],
     "yes": [],
     "usbAlt": [],
@@ -1531,6 +1556,7 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore is on the card. Next, the card goes into the camera.",
       "rcWait": "Looking for a card…",
       "rcOk": "{c} card connected",
+      "rcCfe4": "This is a CFexpress 4.0 card, which the camera may not start from. If it doesn't start, use a CFexpress 2.0 card.",
       "unsureTitle": "Is This Your Memory Card?",
       "unsureBody": "Some card readers show a CFexpress card the way they show a drive, so ZFlashKit can't tell which this is. Choose it only if it is your card: ZFlashKit will write to it.",
       "useCard": "Use This Card",
@@ -1542,6 +1568,9 @@ const catalog = createCatalog<Messages>({
       "rtAdded": "Converted to MBR. The card is ready.",
       "addMbr": "Convert to MBR",
       "rtFormat": "This card has to be formatted as FAT32 or exFAT.",
+      "rtLarge": "This card is larger than 2 TB. The camera can't start from it: use a card of 2 TB or less.",
+      "rtSector": "This card uses 4K sectors, which the camera can't start from. Use another card.",
+      "rtUnfitFormat": "The camera can't start from this card as it is formatted. Format it in the camera, then check again.",
       "checkAgain": "Check Again",
       "fmtTitle": "Format the Card as FAT32 or exFAT",
       "fmtFound": "This card is formatted as {fs}.",
@@ -1591,6 +1620,7 @@ const catalog = createCatalog<Messages>({
       "s5Title": "Is the Lamp Blinking Like This?",
       "s5Body": "The status lamp marked in the picture should blink green three times, pause, and then keep repeating that pattern.",
       "lampNoNote": "Switch the camera off, check that the card and battery are in, and try the button combination again.",
+      "lampCfe4": "If the lamp starts flashing about 5 seconds after you switch the camera on, the card may be a CFexpress 4.0 card, which the camera can't start from. Try a CFexpress 2.0 card.",
       "no": "No",
       "yes": "Yes, It's Blinking",
       "usbAlt": "The camera connected to a computer with a USB cable",
@@ -1828,6 +1858,7 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "تم نسخ ZFlashCore إلى البطاقة. بعد ذلك توضع البطاقة في الكاميرا.",
       "rcWait": "جارٍ البحث عن بطاقة…",
       "rcOk": "تم توصيل بطاقة {c}",
+      "rcCfe4": "هذه بطاقة CFexpress 4.0، وقد لا تستطيع الكاميرا الإقلاع منها. إن لم تُقلع، فاستخدم بطاقة CFexpress 2.0.",
       "unsureTitle": "هل هذه بطاقة الذاكرة الخاصة بك؟",
       "unsureBody": "تعرض بعض قارئات البطاقات بطاقة CFexpress كما تعرض محرك الأقراص، لذلك لا يستطيع ZFlashKit معرفة ما هي. اخترها فقط إذا كانت بطاقتك: سيكتب ZFlashKit عليها.",
       "useCard": "استخدام هذه البطاقة",
@@ -1839,6 +1870,9 @@ const catalog = createCatalog<Messages>({
       "rtAdded": "تم التحويل إلى MBR. البطاقة جاهزة.",
       "addMbr": "التحويل إلى MBR",
       "rtFormat": "يجب تهيئة هذه البطاقة بنظام FAT32 أو exFAT.",
+      "rtLarge": "هذه البطاقة أكبر من 2 تيرابايت. لا تستطيع الكاميرا الإقلاع منها: استخدم بطاقة سعتها 2 تيرابايت أو أقل.",
+      "rtSector": "تستخدم هذه البطاقة قطاعات بحجم 4K، ولا تستطيع الكاميرا الإقلاع منها. استخدم بطاقة أخرى.",
+      "rtUnfitFormat": "لا تستطيع الكاميرا الإقلاع من هذه البطاقة بتهيئتها الحالية. هيّئها في الكاميرا، ثم تحقّق مرة أخرى.",
       "checkAgain": "تحقق مرة أخرى",
       "fmtTitle": "هيّئ البطاقة بنظام FAT32 أو exFAT",
       "fmtFound": "هذه البطاقة مهيأة بنظام {fs}.",
@@ -1888,6 +1922,7 @@ const catalog = createCatalog<Messages>({
       "s5Title": "هل يومض المصباح هكذا؟",
       "s5Body": "يجب أن يومض مصباح الحالة المميَّز في الصورة بالأخضر ثلاث مرات، ثم يتوقف قليلًا، ثم يكرر هذا النمط باستمرار.",
       "lampNoNote": "أطفئ الكاميرا، وتأكد من وجود البطاقة والبطارية، ثم جرّب تركيبة الأزرار مرة أخرى.",
+      "lampCfe4": "إذا بدأ المصباح يومض بعد نحو 5 ثوانٍ من تشغيل الكاميرا، فقد تكون البطاقة من نوع CFexpress 4.0، ولا تستطيع الكاميرا الإقلاع منها. جرّب بطاقة CFexpress 2.0.",
       "no": "لا",
       "yes": "نعم، إنه يومض",
       "usbAlt": "الكاميرا موصولة بكمبيوتر عبر كابل USB",
@@ -2125,6 +2160,7 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore ist auf der Karte. Als Nächstes kommt die Karte in die Kamera.",
       "rcWait": "Suche nach einer Karte …",
       "rcOk": "{c}-Karte verbunden",
+      "rcCfe4": "Das ist eine CFexpress-4.0-Karte, von der die Kamera vielleicht nicht starten kann. Startet sie nicht, nimm eine CFexpress-2.0-Karte.",
       "unsureTitle": "Ist das deine Speicherkarte?",
       "unsureBody": "Manche Kartenlesegeräte zeigen eine CFexpress-Karte wie ein Laufwerk an, daher kann ZFlashKit nicht erkennen, was das ist. Wähle sie nur, wenn es deine Karte ist: ZFlashKit schreibt darauf.",
       "useCard": "Diese Karte verwenden",
@@ -2136,6 +2172,9 @@ const catalog = createCatalog<Messages>({
       "rtAdded": "In MBR konvertiert. Die Karte ist bereit.",
       "addMbr": "In MBR konvertieren",
       "rtFormat": "Diese Karte muss als FAT32 oder exFAT formatiert werden.",
+      "rtLarge": "Diese Karte ist größer als 2 TB. Die Kamera kann davon nicht starten: Nutze eine Karte mit höchstens 2 TB.",
+      "rtSector": "Diese Karte nutzt 4K-Sektoren, von denen die Kamera nicht starten kann. Nutze eine andere Karte.",
+      "rtUnfitFormat": "Die Kamera kann von dieser Karte, so wie sie formatiert ist, nicht starten. Formatiere sie in der Kamera und prüfe dann erneut.",
       "checkAgain": "Erneut prüfen",
       "fmtTitle": "Karte als FAT32 oder exFAT formatieren",
       "fmtFound": "Diese Karte ist als {fs} formatiert.",
@@ -2185,6 +2224,7 @@ const catalog = createCatalog<Messages>({
       "s5Title": "Blinkt die Leuchte so?",
       "s5Body": "Die im Bild markierte Statusleuchte sollte dreimal grün blinken, kurz pausieren und dieses Muster dann ständig wiederholen.",
       "lampNoNote": "Schalte die Kamera aus, prüfe, ob Karte und Akku eingesetzt sind, und versuche die Tastenkombination erneut.",
+      "lampCfe4": "Wenn die Lampe etwa 5 Sekunden nach dem Einschalten zu blinken beginnt, ist die Karte vielleicht eine CFexpress-4.0-Karte, von der die Kamera nicht starten kann. Versuche es mit einer CFexpress-2.0-Karte.",
       "no": "Nein",
       "yes": "Ja, sie blinkt",
       "usbAlt": "Die Kamera ist per USB-Kabel mit einem Computer verbunden",
@@ -2422,6 +2462,7 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore ya está en la tarjeta. A continuación, la tarjeta va en la cámara.",
       "rcWait": "Buscando una tarjeta…",
       "rcOk": "Tarjeta {c} conectada",
+      "rcCfe4": "Es una tarjeta CFexpress 4.0, desde la que puede que la cámara no arranque. Si no arranca, usa una tarjeta CFexpress 2.0.",
       "unsureTitle": "¿Es esta tu tarjeta de memoria?",
       "unsureBody": "Algunos lectores muestran una tarjeta CFexpress como si fuera una unidad, así que ZFlashKit no puede saber qué es. Elígela solo si es tu tarjeta: ZFlashKit escribirá en ella.",
       "useCard": "Usar esta tarjeta",
@@ -2433,6 +2474,9 @@ const catalog = createCatalog<Messages>({
       "rtAdded": "Convertida a MBR. La tarjeta está lista.",
       "addMbr": "Convertir a MBR",
       "rtFormat": "Esta tarjeta debe formatearse como FAT32 o exFAT.",
+      "rtLarge": "Esta tarjeta tiene más de 2 TB. La cámara no puede arrancar desde ella: usa una tarjeta de 2 TB o menos.",
+      "rtSector": "Esta tarjeta usa sectores de 4K, desde los que la cámara no puede arrancar. Usa otra tarjeta.",
+      "rtUnfitFormat": "La cámara no puede arrancar desde esta tarjeta tal como está formateada. Formatéala en la cámara y vuelve a comprobarla.",
       "checkAgain": "Comprobar de nuevo",
       "fmtTitle": "Formatea la tarjeta como FAT32 o exFAT",
       "fmtFound": "Esta tarjeta está formateada como {fs}.",
@@ -2482,6 +2526,7 @@ const catalog = createCatalog<Messages>({
       "s5Title": "¿La luz parpadea así?",
       "s5Body": "La luz de estado marcada en la imagen debe parpadear en verde tres veces, hacer una pausa y repetir ese patrón continuamente.",
       "lampNoNote": "Apaga la cámara, comprueba que la tarjeta y la batería están puestas y vuelve a probar la combinación de botones.",
+      "lampCfe4": "Si la luz empieza a parpadear unos 5 segundos después de encender la cámara, puede que la tarjeta sea CFexpress 4.0, desde la que la cámara no puede arrancar. Prueba con una tarjeta CFexpress 2.0.",
       "no": "No",
       "yes": "Sí, parpadea",
       "usbAlt": "La cámara conectada a un ordenador con un cable USB",
@@ -2719,6 +2764,7 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore est sur la carte. La carte va ensuite dans l'appareil.",
       "rcWait": "Recherche d'une carte…",
       "rcOk": "Carte {c} connectée",
+      "rcCfe4": "C'est une carte CFexpress 4.0, depuis laquelle l'appareil risque de ne pas démarrer. S'il ne démarre pas, utilisez une carte CFexpress 2.0.",
       "unsureTitle": "Est-ce votre carte mémoire ?",
       "unsureBody": "Certains lecteurs affichent une carte CFexpress comme un disque, ZFlashKit ne peut donc pas savoir de quoi il s'agit. Choisissez-la seulement si c'est votre carte : ZFlashKit va écrire dessus.",
       "useCard": "Utiliser cette carte",
@@ -2730,6 +2776,9 @@ const catalog = createCatalog<Messages>({
       "rtAdded": "Convertie en MBR. La carte est prête.",
       "addMbr": "Convertir en MBR",
       "rtFormat": "Cette carte doit être formatée en FAT32 ou exFAT.",
+      "rtLarge": "Cette carte dépasse 2 To. L'appareil ne peut pas démarrer depuis elle : utilisez une carte de 2 To au plus.",
+      "rtSector": "Cette carte utilise des secteurs de 4K, depuis lesquels l'appareil ne peut pas démarrer. Utilisez une autre carte.",
+      "rtUnfitFormat": "L'appareil ne peut pas démarrer depuis cette carte telle qu'elle est formatée. Formatez-la dans l'appareil, puis vérifiez à nouveau.",
       "checkAgain": "Vérifier à nouveau",
       "fmtTitle": "Formatez la carte en FAT32 ou exFAT",
       "fmtFound": "Cette carte est formatée en {fs}.",
@@ -2779,6 +2828,7 @@ const catalog = createCatalog<Messages>({
       "s5Title": "Le voyant clignote-t-il ainsi ?",
       "s5Body": "Le voyant d'état repéré sur l'image doit clignoter trois fois en vert, marquer une pause, puis répéter ce motif en boucle.",
       "lampNoNote": "Éteignez l'appareil, vérifiez que la carte et la batterie sont en place, puis réessayez la combinaison de boutons.",
+      "lampCfe4": "Si le voyant se met à clignoter environ 5 secondes après la mise sous tension, la carte est peut-être une carte CFexpress 4.0, depuis laquelle l'appareil ne peut pas démarrer. Essayez une carte CFexpress 2.0.",
       "no": "Non",
       "yes": "Oui, il clignote",
       "usbAlt": "L'appareil relié à un ordinateur par un câble USB",
@@ -3016,6 +3066,7 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore कार्ड पर कॉपी हो गया है। अब कार्ड कैमरे में लगेगा।",
       "rcWait": "कार्ड खोजा जा रहा है…",
       "rcOk": "{c} कार्ड कनेक्ट है",
+      "rcCfe4": "यह CFexpress 4.0 कार्ड है, जिससे कैमरा शायद शुरू न हो। अगर शुरू न हो, तो CFexpress 2.0 कार्ड इस्तेमाल करें।",
       "unsureTitle": "क्या यह आपका मेमोरी कार्ड है?",
       "unsureBody": "कुछ कार्ड रीडर CFexpress कार्ड को ड्राइव की तरह दिखाते हैं, इसलिए ZFlashKit नहीं बता सकता कि यह क्या है। इसे तभी चुनें जब यह आपका कार्ड हो: ZFlashKit इस पर लिखेगा।",
       "useCard": "यह कार्ड इस्तेमाल करें",
@@ -3027,6 +3078,9 @@ const catalog = createCatalog<Messages>({
       "rtAdded": "MBR में बदल दिया गया। कार्ड तैयार है।",
       "addMbr": "MBR में बदलें",
       "rtFormat": "इस कार्ड को FAT32 या exFAT में फ़ॉर्मैट करना होगा।",
+      "rtLarge": "यह कार्ड 2 TB से बड़ा है। कैमरा इससे शुरू नहीं हो सकता: 2 TB या उससे छोटा कार्ड इस्तेमाल करें।",
+      "rtSector": "यह कार्ड 4K सेक्टर इस्तेमाल करता है, जिनसे कैमरा शुरू नहीं हो सकता। कोई दूसरा कार्ड इस्तेमाल करें।",
+      "rtUnfitFormat": "इस कार्ड के मौजूदा फ़ॉर्मैट से कैमरा शुरू नहीं हो सकता। इसे कैमरा में फ़ॉर्मैट करें, फिर दोबारा जाँचें।",
       "checkAgain": "फिर से जाँचें",
       "fmtTitle": "कार्ड को FAT32 या exFAT में फ़ॉर्मैट करें",
       "fmtFound": "यह कार्ड {fs} में फ़ॉर्मैट है।",
@@ -3076,6 +3130,7 @@ const catalog = createCatalog<Messages>({
       "s5Title": "क्या लैंप इसी तरह झपक रहा है?",
       "s5Body": "चित्र में चिह्नित स्टेटस लैंप तीन बार हरा झपकना चाहिए, थोड़ा रुकना चाहिए, और फिर यही क्रम दोहराते रहना चाहिए।",
       "lampNoNote": "कैमरा बंद करें, जाँचें कि कार्ड और बैटरी लगे हैं, और बटन संयोजन फिर से आज़माएँ।",
+      "lampCfe4": "अगर कैमरा चालू करने के लगभग 5 सेकंड बाद लैंप टिमटिमाने लगे, तो हो सकता है कि कार्ड CFexpress 4.0 हो, जिससे कैमरा शुरू नहीं हो सकता। CFexpress 2.0 कार्ड आज़माएँ।",
       "no": "नहीं",
       "yes": "हाँ, झपक रहा है",
       "usbAlt": "USB केबल से कंप्यूटर से जुड़ा कैमरा",
@@ -3313,6 +3368,7 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore をカードにコピーしました。次に、カードをカメラに入れます。",
       "rcWait": "カードを探しています…",
       "rcOk": "{c} カードが接続されました",
+      "rcCfe4": "これは CFexpress 4.0 のカードで、カメラが起動できない可能性があります。起動しない場合は、CFexpress 2.0 のカードを使ってください。",
       "unsureTitle": "これはメモリーカードですか？",
       "unsureBody": "カードリーダーによっては CFexpress カードをドライブと同じように表示するため、ZFlashKit にはどちらか判断できません。お使いのカードである場合のみ選んでください。ZFlashKit はこのカードに書き込みます。",
       "useCard": "このカードを使う",
@@ -3324,6 +3380,9 @@ const catalog = createCatalog<Messages>({
       "rtAdded": "MBR に変換しました。カードは使用できます。",
       "addMbr": "MBR に変換",
       "rtFormat": "このカードは FAT32 または exFAT でフォーマットする必要があります。",
+      "rtLarge": "このカードは 2 TB を超えています。カメラはこのカードから起動できません。2 TB 以下のカードをお使いください。",
+      "rtSector": "このカードは 4K セクターを使っているため、カメラは起動できません。別のカードをお使いください。",
+      "rtUnfitFormat": "このカードの現在のフォーマットではカメラが起動できません。カメラでフォーマットしてから、もう一度確認してください。",
       "checkAgain": "再確認",
       "fmtTitle": "カードを FAT32 または exFAT でフォーマットしてください",
       "fmtFound": "このカードは {fs} でフォーマットされています。",
@@ -3373,6 +3432,7 @@ const catalog = createCatalog<Messages>({
       "s5Title": "ランプはこのように点滅していますか？",
       "s5Body": "図に示したステータスランプが緑色に 3 回点滅し、少し間を置いて、同じパターンを繰り返します。",
       "lampNoNote": "カメラの電源を切り、カードとバッテリーが入っていることを確認してから、もう一度ボタンの組み合わせをお試しください。",
+      "lampCfe4": "カメラの電源を入れてから約 5 秒後にランプが点滅し始める場合、カードが CFexpress 4.0 で、カメラが起動できない可能性があります。CFexpress 2.0 のカードをお試しください。",
       "no": "いいえ",
       "yes": "はい、点滅しています",
       "usbAlt": "USB ケーブルでコンピュータに接続されたカメラ",
@@ -3610,6 +3670,7 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore가 카드에 복사되었습니다. 다음 단계에서 카드를 카메라에 넣습니다.",
       "rcWait": "카드를 찾는 중…",
       "rcOk": "{c} 카드 연결됨",
+      "rcCfe4": "CFexpress 4.0 카드입니다. 카메라가 이 카드로 부팅하지 못할 수 있습니다. 부팅되지 않으면 CFexpress 2.0 카드를 사용하세요.",
       "unsureTitle": "이 장치가 메모리 카드인가요?",
       "unsureBody": "일부 카드 리더기는 CFexpress 카드를 드라이브처럼 표시해서 ZFlashKit이 무엇인지 구별할 수 없습니다. 사용할 카드가 맞을 때만 선택하세요. ZFlashKit이 여기에 데이터를 씁니다.",
       "useCard": "이 카드 사용",
@@ -3621,6 +3682,9 @@ const catalog = createCatalog<Messages>({
       "rtAdded": "MBR로 변환되었습니다. 카드가 준비되었습니다.",
       "addMbr": "MBR로 변환",
       "rtFormat": "이 카드는 FAT32 또는 exFAT로 포맷해야 합니다.",
+      "rtLarge": "이 카드는 2TB보다 큽니다. 카메라가 이 카드로 부팅할 수 없으니 2TB 이하의 카드를 사용하세요.",
+      "rtSector": "이 카드는 4K 섹터를 사용해서 카메라가 부팅할 수 없습니다. 다른 카드를 사용하세요.",
+      "rtUnfitFormat": "지금 포맷된 상태로는 카메라가 이 카드로 부팅할 수 없습니다. 카메라에서 포맷한 다음 다시 확인하세요.",
       "checkAgain": "다시 확인",
       "fmtTitle": "카드를 FAT32 또는 exFAT로 포맷하세요",
       "fmtFound": "이 카드는 현재 {fs} 형식입니다.",
@@ -3670,6 +3734,7 @@ const catalog = createCatalog<Messages>({
       "s5Title": "표시등이 이렇게 깜박이나요?",
       "s5Body": "그림에 표시된 상태 표시등이 녹색으로 세 번 깜박이고 잠시 멈춘 뒤, 같은 패턴을 계속 반복해야 합니다.",
       "lampNoNote": "카메라를 끄고 카드와 배터리가 들어 있는지 확인한 다음 버튼 조합을 다시 시도하세요.",
+      "lampCfe4": "카메라를 켠 뒤 약 5초 후에 램프가 깜박이기 시작하면 카드가 CFexpress 4.0일 수 있으며, 카메라가 이 카드로 부팅할 수 없습니다. CFexpress 2.0 카드를 사용해 보세요.",
       "no": "아니요",
       "yes": "네, 깜박입니다",
       "usbAlt": "USB 케이블로 컴퓨터에 연결된 카메라",
@@ -3907,6 +3972,7 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "O ZFlashCore está no cartão. Em seguida, o cartão vai para a câmera.",
       "rcWait": "Procurando um cartão…",
       "rcOk": "Cartão {c} conectado",
+      "rcCfe4": "Este é um cartão CFexpress 4.0, do qual a câmera pode não conseguir iniciar. Se não iniciar, use um cartão CFexpress 2.0.",
       "unsureTitle": "Este é o seu cartão de memória?",
       "unsureBody": "Alguns leitores mostram um cartão CFexpress como se fosse um disco, por isso o ZFlashKit não consegue saber o que é. Escolha-o só se for o seu cartão: o ZFlashKit vai gravar nele.",
       "useCard": "Usar este cartão",
@@ -3918,6 +3984,9 @@ const catalog = createCatalog<Messages>({
       "rtAdded": "Convertido para MBR. O cartão está pronto.",
       "addMbr": "Converter para MBR",
       "rtFormat": "Este cartão precisa ser formatado como FAT32 ou exFAT.",
+      "rtLarge": "Este cartão tem mais de 2 TB. A câmera não consegue iniciar a partir dele: use um cartão de até 2 TB.",
+      "rtSector": "Este cartão usa setores de 4K, dos quais a câmera não consegue iniciar. Use outro cartão.",
+      "rtUnfitFormat": "A câmera não consegue iniciar a partir deste cartão do jeito que está formatado. Formate-o na câmera e verifique de novo.",
       "checkAgain": "Verificar novamente",
       "fmtTitle": "Formate o cartão como FAT32 ou exFAT",
       "fmtFound": "Este cartão está formatado como {fs}.",
@@ -3967,6 +4036,7 @@ const catalog = createCatalog<Messages>({
       "s5Title": "A luz está piscando assim?",
       "s5Body": "A luz de status marcada na imagem deve piscar em verde três vezes, fazer uma pausa e continuar repetindo esse padrão.",
       "lampNoNote": "Desligue a câmera, verifique se o cartão e a bateria estão no lugar e tente a combinação de botões de novo.",
+      "lampCfe4": "Se a luz começar a piscar uns 5 segundos depois de ligar a câmera, o cartão pode ser CFexpress 4.0, do qual a câmera não consegue iniciar. Tente um cartão CFexpress 2.0.",
       "no": "Não",
       "yes": "Sim, está piscando",
       "usbAlt": "A câmera conectada a um computador por um cabo USB",
@@ -4204,6 +4274,7 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore записана на карту. Дальше карта вставляется в камеру.",
       "rcWait": "Поиск карты…",
       "rcOk": "Карта {c} подключена",
+      "rcCfe4": "Это карта CFexpress 4.0, с которой камера может не загрузиться. Если не загрузится, используйте карту CFexpress 2.0.",
       "unsureTitle": "Это ваша карта памяти?",
       "unsureBody": "Некоторые кардридеры показывают карту CFexpress как обычный диск, поэтому ZFlashKit не может понять, что это. Выберите её, только если это ваша карта: ZFlashKit запишет на неё данные.",
       "useCard": "Использовать эту карту",
@@ -4215,6 +4286,9 @@ const catalog = createCatalog<Messages>({
       "rtAdded": "Преобразовано в MBR. Карта готова.",
       "addMbr": "Преобразовать в MBR",
       "rtFormat": "Эту карту нужно отформатировать в FAT32 или exFAT.",
+      "rtLarge": "Эта карта больше 2 ТБ. Камера не может загрузиться с неё: используйте карту объёмом не больше 2 ТБ.",
+      "rtSector": "На этой карте секторы 4K, с которых камера не может загрузиться. Используйте другую карту.",
+      "rtUnfitFormat": "Камера не может загрузиться с этой карты в её текущем формате. Отформатируйте её в камере и проверьте снова.",
       "checkAgain": "Проверить снова",
       "fmtTitle": "Отформатируйте карту в FAT32 или exFAT",
       "fmtFound": "Эта карта отформатирована в {fs}.",
@@ -4264,6 +4338,7 @@ const catalog = createCatalog<Messages>({
       "s5Title": "Индикатор мигает так же?",
       "s5Body": "Отмеченный на рисунке индикатор состояния должен трижды мигнуть зелёным, сделать паузу и затем повторять этот цикл.",
       "lampNoNote": "Выключите камеру, проверьте, что карта и аккумулятор установлены, и повторите комбинацию кнопок.",
+      "lampCfe4": "Если индикатор начинает мигать примерно через 5 секунд после включения камеры, возможно, это карта CFexpress 4.0, с которой камера не может загрузиться. Попробуйте карту CFexpress 2.0.",
       "no": "Нет",
       "yes": "Да, мигает",
       "usbAlt": "Камера подключена к компьютеру кабелем USB",
@@ -4501,6 +4576,7 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore 已复制到存储卡。接下来把存储卡装进相机。",
       "rcWait": "正在查找存储卡…",
       "rcOk": "已连接 {c} 卡",
+      "rcCfe4": "这是一张 CFexpress 4.0 卡，相机可能无法从它启动。如果无法启动，请换用 CFexpress 2.0 卡。",
       "unsureTitle": "这是你的存储卡吗？",
       "unsureBody": "有些读卡器会把 CFexpress 卡显示成普通硬盘，所以 ZFlashKit 无法分辨。只有确定这是你的卡时才选择它：ZFlashKit 会向它写入数据。",
       "useCard": "使用这张卡",
@@ -4512,6 +4588,9 @@ const catalog = createCatalog<Messages>({
       "rtAdded": "已转换为 MBR，存储卡已就绪。",
       "addMbr": "转换为 MBR",
       "rtFormat": "这张卡需要格式化为 FAT32 或 exFAT。",
+      "rtLarge": "这张卡大于 2 TB，相机无法从它启动。请使用 2 TB 或更小的卡。",
+      "rtSector": "这张卡使用 4K 扇区，相机无法从它启动。请换一张卡。",
+      "rtUnfitFormat": "按这张卡目前的格式，相机无法从它启动。请在相机中格式化后再检查一次。",
       "checkAgain": "重新检查",
       "fmtTitle": "请将存储卡格式化为 FAT32 或 exFAT",
       "fmtFound": "这张卡当前的格式是 {fs}。",
@@ -4561,6 +4640,7 @@ const catalog = createCatalog<Messages>({
       "s5Title": "指示灯是这样闪烁的吗？",
       "s5Body": "图中标出的状态指示灯应当闪烁三次绿光，暂停一下，然后不断重复这个节奏。",
       "lampNoNote": "请关闭相机，确认存储卡和电池都已装好，然后再试一次按键组合。",
+      "lampCfe4": "如果打开相机约 5 秒后指示灯开始闪烁，这张卡可能是 CFexpress 4.0 卡，相机无法从它启动。请换一张 CFexpress 2.0 卡试试。",
       "no": "不是",
       "yes": "是的，在闪烁",
       "usbAlt": "相机通过 USB 线连接到电脑",
@@ -4798,6 +4878,7 @@ const catalog = createCatalog<Messages>({
       "s2BodyDone": "ZFlashCore 已拷貝到記憶卡。接下來把記憶卡裝進相機。",
       "rcWait": "正在尋找記憶卡…",
       "rcOk": "已連接 {c} 卡",
+      "rcCfe4": "這是一張 CFexpress 4.0 卡，相機可能無法從它啟動。如果無法啟動，請換用 CFexpress 2.0 卡。",
       "unsureTitle": "這是你的記憶卡嗎？",
       "unsureBody": "有些讀卡機會把 CFexpress 卡顯示成一般硬碟，所以 ZFlashKit 無法分辨。只有確定這是你的卡時才選擇它：ZFlashKit 會寫入資料到這張卡。",
       "useCard": "使用這張卡",
@@ -4809,6 +4890,9 @@ const catalog = createCatalog<Messages>({
       "rtAdded": "已轉換為 MBR，記憶卡已就緒。",
       "addMbr": "轉換為 MBR",
       "rtFormat": "這張卡需要格式化為 FAT32 或 exFAT。",
+      "rtLarge": "這張卡大於 2 TB，相機無法從它啟動。請使用 2 TB 或更小的卡。",
+      "rtSector": "這張卡使用 4K 磁區，相機無法從它啟動。請換一張卡。",
+      "rtUnfitFormat": "依這張卡目前的格式，相機無法從它啟動。請在相機中格式化後再檢查一次。",
       "checkAgain": "重新檢查",
       "fmtTitle": "請將記憶卡格式化為 FAT32 或 exFAT",
       "fmtFound": "這張卡目前的格式是 {fs}。",
@@ -4858,6 +4942,7 @@ const catalog = createCatalog<Messages>({
       "s5Title": "指示燈是這樣閃爍的嗎？",
       "s5Body": "圖中標出的狀態指示燈應該閃爍三次綠光，暫停一下，然後不斷重複這個節奏。",
       "lampNoNote": "請關閉相機，確認記憶卡和電池都已裝好，然後再試一次按鍵組合。",
+      "lampCfe4": "如果開啟相機約 5 秒後指示燈開始閃爍，這張卡可能是 CFexpress 4.0 卡，相機無法從它啟動。請換一張 CFexpress 2.0 卡試試。",
       "no": "不是",
       "yes": "是的，正在閃爍",
       "usbAlt": "相機以 USB 線連接到電腦",

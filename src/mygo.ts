@@ -71,6 +71,18 @@ export interface CardState {
    * is CardFormat), as "NTFS", or "" where the reader cannot tell.
    */
   found: string;
+  /**
+   * Unfit is why the camera cannot start from the card (Card is
+   * CardUnfit): "large", "sector" or "format", as backend.UnfitError
+   * says.
+   */
+  unfit: string;
+  /**
+   * CFexpress4 is a card that says it is a CFexpress 4.0 one, which
+   * the camera may not start from: the page warns of it, and the steps
+   * go on.
+   */
+  cfexpress4: boolean;
   copy: CopyStep;
   /**
    * Reason is why the download of ZFlashCore failed (Copy is
@@ -89,7 +101,7 @@ export interface CardState {
 }
 
 /** CardStep is where the check of the card's partition table is. */
-export type CardStep = "wait" | "reading" | "mbr" | "gpt" | "adding" | "added" | "format" | "error";
+export type CardStep = "wait" | "reading" | "mbr" | "gpt" | "adding" | "added" | "format" | "unfit" | "error";
 
 /** CopyStep is where the copy of ZFlashCore to the card is. */
 export type CopyStep = "idle" | "dl" | "dlfail" | "run" | "done";
@@ -320,6 +332,8 @@ export interface State {
   table: PartitionTable;
   unreadable: boolean;
   wrongFormat: boolean;
+  tooLarge: boolean;
+  cfexpress4: boolean;
   fixed: boolean;
   download: string;
   realServer: boolean;
@@ -542,6 +556,11 @@ export const Simulator = {
    * whether it knows where one is.
    */
   realServerSupported: bind<[], boolean>("Simulator.RealServerSupported", () => []),
+  /**
+   * SetCFexpress4 makes the card one that says it is a CFexpress 4.0 card, or
+   * one that does not.
+   */
+  setCFexpress4: bind<[boolean], void>("Simulator.SetCFexpress4", (on: boolean) => [on]),
   /** SetCardIn inserts the card into the reader, or removes it. */
   setCardIn: bind<[boolean], void>("Simulator.SetCardIn", (in_: boolean) => [in_]),
   /** SetCardKind chooses the card that is inserted. */
@@ -591,6 +610,11 @@ export const Simulator = {
   setRealServer: bind<[boolean], void>("Simulator.SetRealServer", (real: boolean) => [real]),
   /** SetTable chooses the partition table of the card. */
   setTable: bind<[PartitionTable], void>("Simulator.SetTable", (table: PartitionTable) => [table]),
+  /**
+   * SetTooLarge makes the card one larger than 2 TB, which the camera cannot
+   * start from, or one that is not.
+   */
+  setTooLarge: bind<[boolean], void>("Simulator.SetTooLarge", (large: boolean) => [large]),
   /** SetUnreadable makes the card's file system unreadable, or readable. */
   setUnreadable: bind<[boolean], void>("Simulator.SetUnreadable", (unreadable: boolean) => [unreadable]),
   /**

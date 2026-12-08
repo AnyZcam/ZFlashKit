@@ -56,9 +56,12 @@ func kind(k cardreader.Kind) backend.CardKind {
 // backend.ErrCanceled.
 func failure(err error) error {
 	var format *cardreader.FormatError
+	var unfit *cardreader.UnfitError
 	switch {
 	case err == nil:
 		return nil
+	case errors.As(err, &unfit):
+		return &backend.UnfitError{Why: string(unfit.Why), Err: err}
 	case errors.As(err, &format):
 		return &backend.FormatError{Found: format.Found, Err: err}
 	case errors.Is(err, cardreader.ErrCanceled):
@@ -80,6 +83,13 @@ func (r *Reader) OnUnsure(fn func([]backend.UnsureCard)) {
 
 // Choose takes a disk that may be the card for the card.
 func (r *Reader) Choose(id string) error { return r.r.Choose(id) }
+
+// CFexpress4 reports whether the card in the reader says it is a CFexpress
+// 4.0 card.
+func (r *Reader) CFexpress4() bool {
+	c, ok := r.r.Card()
+	return ok && c.CFexpress4()
+}
 
 // size writes a size as cards are sold: 256.0 GB.
 func size(bytes uint64) string {
@@ -127,4 +137,5 @@ func (r *Reader) Unmount(ctx context.Context) error { return failure(r.r.Unmount
 var (
 	_ backend.CardReader  = (*Reader)(nil)
 	_ backend.CardChooser = (*Reader)(nil)
+	_ backend.CardLink    = (*Reader)(nil)
 )

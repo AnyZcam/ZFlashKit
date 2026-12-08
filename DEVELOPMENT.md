@@ -124,6 +124,23 @@ that is in this computer's reader, as setup says it does:
   under **Is This Your Memory Card?**, and nothing is written to it until
   the user clicks **Use This Card**; it is asked again once it is taken
   out. The Simulator's **Shown as a fixed disk** switch shows this;
+- the camera's boot loader also refuses cards larger than 2 TiB (it
+  numbers sectors with 32 bits), sectors larger than 2048 bytes (4Kn
+  cards), and FAT32 with clusters over 1 MiB or fewer than 65,525
+  clusters. Such a card is not written to: the card step says why, in
+  plain words ("larger than 2 TB", "4K sectors", "format it in the
+  camera"). The cluster layout comes from diskutil
+  (`VolumeAllocationBlockSize`) and Windows' `GetDiskFreeSpaceW`;
+- a **CFexpress 4.0** card may not start the camera either. A card in a
+  reader on Thunderbolt or USB4 is on PCI Express itself, and its own Link
+  Capabilities say the fastest generation it runs at: 4 (16 GT/s) for a
+  CFexpress 4.0 card, 3 at most for a 2.0 one. cardtool reads it from the
+  I/O registry on macOS (`IOPCIExpressLinkCapabilities` of the NVMe
+  controller above the disk) and from `DEVPKEY_PciDevice_MaxLinkSpeed` on
+  Windows. The card step then warns of it, and goes on (the Simulator's
+  **CFexpress 4.0** switch). A USB reader hides the link: then only the
+  lamp step's note says what such a card looks like (the lamp flashing
+  about 5 seconds after the camera is switched on);
 - the cameras read **FAT32 and exFAT**. A card with another file system,
   with none, with no partition table, or with partitions the app would
   have to guess among is not touched: an alert asks the user to format it

@@ -114,6 +114,22 @@ func (s *Simulator) SetUnreadable(unreadable bool) {
 	}
 }
 
+// SetTooLarge makes the card one larger than 2 TB, which the camera cannot
+// start from, or one that is not.
+func (s *Simulator) SetTooLarge(large bool) {
+	if s.world != nil {
+		s.world.SetTooLarge(large)
+	}
+}
+
+// SetCFexpress4 makes the card one that says it is a CFexpress 4.0 card, or
+// one that does not.
+func (s *Simulator) SetCFexpress4(on bool) {
+	if s.world != nil {
+		s.world.SetCFexpress4(on)
+	}
+}
+
 // SetFixed makes the reader show the card as a fixed disk, as some
 // CFexpress readers do, or as a card.
 func (s *Simulator) SetFixed(fixed bool) {

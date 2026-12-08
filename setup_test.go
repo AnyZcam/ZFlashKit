@@ -61,3 +61,51 @@ func TestChooseCard(t *testing.T) {
 		t.Error("a card chosen before it was taken out is taken again unasked")
 	}
 }
+
+// A card the camera cannot start from says why, and gets nothing copied
+// to it.
+func TestUnfitCard(t *testing.T) {
+	world := sim.New("0.2.0")
+	s := newSetup(world.CardReader(), world.Server(), &Log{}, nil)
+	s.SelectModel("ZR")
+	world.SetTooLarge(true)
+	world.SetTable(backend.TableMBR)
+	s.Scan()
+	defer s.Cancel()
+	world.SetCardIn(true)
+	state := waitCard(t, s, "a card larger than 2 TB", func(c CardState) bool { return c.Card == CardUnfit })
+	if state.Unfit != "large" || state.Copy != CopyIdle {
+		t.Fatalf("%+v", state)
+	}
+	// Another card: the step starts over, and says nothing of the first.
+	world.SetTooLarge(false)
+	state = waitCard(t, s, "a card of 2 TB or less", func(c CardState) bool { return c.Card == CardMBR })
+	if state.Unfit != "" {
+		t.Errorf("the first card's trouble is still said: %+v", state)
+	}
+}
+
+// A card that says it is a CFexpress 4.0 one is warned of, and the steps go
+// on with it; the next card is not.
+func TestCFexpress4Card(t *testing.T) {
+	world := sim.New("0.2.0")
+	s := newSetup(world.CardReader(), world.Server(), &Log{}, nil)
+	s.SelectModel("Z6III")
+	world.SetCFexpress4(true)
+	world.SetTable(backend.TableMBR)
+	s.Scan()
+	defer s.Cancel()
+	world.SetCardIn(true)
+	state := waitCard(t, s, "a CFexpress 4.0 card", func(c CardState) bool { return c.Card == CardMBR })
+	if !state.CFexpress4 {
+		t.Fatalf("the card is not warned of: %+v", state)
+	}
+	world.SetCardIn(false)
+	waitCard(t, s, "the card taken out", func(c CardState) bool { return !c.Present })
+	world.SetCFexpress4(false)
+	world.SetCardIn(true)
+	state = waitCard(t, s, "a CFexpress 2.0 card", func(c CardState) bool { return c.Card == CardMBR })
+	if state.CFexpress4 {
+		t.Errorf("the first card's warning is still said: %+v", state)
+	}
+}

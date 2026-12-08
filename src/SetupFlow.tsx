@@ -122,6 +122,8 @@ export function SetupFlow({ backend, step, found, seen, model, onModel, onStep, 
     adding: ["spin", t.rtAdding()],
     added: ["ok", t.rtAdded()],
     format: ["warn", t.rtFormat()],
+    // A card the camera cannot start from, and why.
+    unfit: ["warn", card.unfit === "large" ? t.rtLarge() : card.unfit === "sector" ? t.rtSector() : t.rtUnfitFormat()],
   };
   const [tableKind, tableText] = table[card.card] ?? table.wait!;
   // Why ZFlashCore could not be downloaded, where the app can tell.
@@ -242,7 +244,13 @@ export function SetupFlow({ backend, step, found, seen, model, onModel, onStep, 
             </div>
           )}
           <div ref={cardList} className="group">
-            <CheckRow kind={card.card === "wait" ? "spin" : "ok"} text={card.card === "wait" ? t.rcWait() : t.rcOk(card.kind)} basis={card.name ? 200 : undefined}>
+            {/* A card that says it is a CFexpress 4.0 one is warned of; the
+                steps go on, as the camera may yet start from it. */}
+            <CheckRow
+              kind={card.card === "wait" ? "spin" : card.cfexpress4 ? "warn" : "ok"}
+              text={card.card === "wait" ? t.rcWait() : card.cfexpress4 ? t.rcCfe4() : t.rcOk(card.kind)}
+              basis={card.name ? 200 : undefined}
+            >
               {/* Which of the computer's disks this is, as its reader names it. */}
               {card.card !== "wait" && card.name && (
                 <span className="small dim" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
@@ -256,7 +264,7 @@ export function SetupFlow({ backend, step, found, seen, model, onModel, onStep, 
                   {t.addMbr()}
                 </button>
               )}
-              {card.card === "format" && (
+              {(card.card === "format" || card.card === "unfit") && (
                 <button type="button" className="btn small" onClick={onRescan}>
                   {t.checkAgain()}
                 </button>
@@ -380,7 +388,9 @@ export function SetupFlow({ backend, step, found, seen, model, onModel, onStep, 
           <Heading title={t.s5Title()} body={t.s5Body()} />
           {lampNo && (
             <div ref={lampNote} className="note">
-              <span>{t.lampNoNote()}</span>
+              {/* What a card that starts nothing shows, as CFexpress 4.0
+                  cards do: the app cannot tell those through a reader. */}
+              <span>{sd ? t.lampNoNote() : t.lampNoNote() + " " + t.lampCfe4()}</span>
               <button type="button" className="btn small" style={{ boxShadow: "none" }} onClick={() => go(3)}>
                 {t.tryAgain()}
               </button>

@@ -26,6 +26,7 @@ const (
 	CardAdding  CardStep = "adding"  // adding the MBR
 	CardAdded   CardStep = "added"   // MBR added: ready
 	CardFormat  CardStep = "format"  // not FAT32 or exFAT: the user has to format it
+	CardUnfit   CardStep = "unfit"   // the camera cannot start from it: Unfit says why
 	CardError   CardStep = "error"   // the card cannot be read
 )
 
@@ -62,8 +63,16 @@ type CardState struct {
 	Card CardStep `json:"card"`
 	// Found is the file system of a card that has to be formatted (Card
 	// is CardFormat), as "NTFS", or "" where the reader cannot tell.
-	Found string   `json:"found"`
-	Copy  CopyStep `json:"copy"`
+	Found string `json:"found"`
+	// Unfit is why the camera cannot start from the card (Card is
+	// CardUnfit): "large", "sector" or "format", as backend.UnfitError
+	// says.
+	Unfit string `json:"unfit"`
+	// CFexpress4 is a card that says it is a CFexpress 4.0 one, which
+	// the camera may not start from: the page warns of it, and the steps
+	// go on.
+	CFexpress4 bool     `json:"cfexpress4"`
+	Copy       CopyStep `json:"copy"`
 	// Reason is why the download of ZFlashCore failed (Copy is
 	// CopyDownloadFailed): "offline", "none", "app", "damaged", "list",
 	// or "" where the app cannot tell.
@@ -180,7 +189,7 @@ func (s *Setup) begin() context.Context {
 // reset puts the steps back to where they are without a card, with the
 // lock held.
 func (s *Setup) reset() {
-	s.state.Name, s.state.Found = "", ""
+	s.state.Name, s.state.Found, s.state.Unfit, s.state.CFexpress4 = "", "", "", false
 	s.state.Card, s.state.Copy, s.state.Percent, s.state.Unmount = CardWait, CopyIdle, 0, UnmountIdle
 }
 
@@ -336,9 +345,14 @@ func (s *Setup) readCard(ctx context.Context, reader backend.CardReader) {
 	if named, ok := reader.(interface{ Describe() string }); ok {
 		name = named.Describe()
 	}
+	// What the card says of itself, where its reader shows it.
+	cfexpress4 := false
+	if link, ok := reader.(backend.CardLink); ok {
+		cfexpress4 = link.CFexpress4()
+	}
 	var kind backend.CardKind
 	if !s.set(ctx, func(st *CardState) {
-		st.Name, st.Found = name, ""
+		st.Name, st.Found, st.Unfit, st.CFexpress4 = name, "", "", cfexpress4
 		st.Card, st.Copy, st.Percent, st.Unmount = CardReading, CopyIdle, 0, UnmountIdle
 		kind = st.Kind
 	}) {
@@ -349,6 +363,9 @@ func (s *Setup) readCard(ctx context.Context, reader backend.CardReader) {
 		detected += " (" + name + ")"
 	}
 	s.log.ok(detected)
+	if cfexpress4 {
+		s.log.warn("card: it says it runs at PCI Express 4.0, as CFexpress 4.0 cards do: the camera may not start from it")
+	}
 
 	table, err := reader.PartitionTable(ctx)
 	switch {
@@ -373,6 +390,13 @@ func (s *Setup) readCard(ctx context.Context, reader backend.CardReader) {
 // them to; any other trouble is the card that could not be read.
 func (s *Setup) failed(ctx context.Context, what string, err error) {
 	var format *backend.FormatError
+	var unfit *backend.UnfitError
+	if errors.As(err, &unfit) {
+		if s.set(ctx, func(st *CardState) { st.Card, st.Unfit = CardUnfit, unfit.Why }) {
+			s.log.warn(what + err.Error() + ": the camera cannot start from this card")
+		}
+		return
+	}
 	if errors.As(err, &format) {
 		if s.set(ctx, func(st *CardState) { st.Card, st.Found = CardFormat, format.Found }) {
 			s.log.warn(what + err.Error() + ": it has to be formatted as FAT32 or exFAT")
