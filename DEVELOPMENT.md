@@ -303,13 +303,14 @@ Windows 11 includes.
 ## Layout
 
 ```
-main.go            wiring: the backends, the services, the windows, the menu
-app.go             service App: version, appearance, language, updates
-camera.go          service Camera: the link, the camera's state, firmware jobs
-awake_*.go         keeps the computer awake while a job runs
-setup.go           service Setup: the camera model and the memory card step
-log.go             service Log: the session's log
-simulator.go       service Simulator and its window
+cmd/zflashkit/     the app's Go package:
+  main.go          wiring: the backends, the services, the windows, the menu
+  app.go           service App: version, appearance, language, updates
+  camera.go        service Camera: the link, the camera's state, firmware jobs
+  awake_*.go       keeps the computer awake while a job runs
+  setup.go         service Setup: the camera model and the memory card step
+  log.go           service Log: the session's log
+  simulator.go     service Simulator and its window
 cameras/           the camera models: a folder each (facts and drawings), see its README
 internal/backend/  the interfaces; sim/, their simulator; zfccam/, the camera on USB
 internal/zfcli/    runs ZFlashCli, decodes what it prints, finds the camera's port

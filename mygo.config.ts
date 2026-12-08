@@ -22,6 +22,9 @@ export default defineConfig({
   // the ZFlashCore it works with.
   version: "0.2.2",
   license: "CC-BY-NC-SA-4.0",
+  // The app's Go package, out of the root so the repository's front page
+  // stays short.
+  main: "./cmd/zflashkit",
   // `mygo dev` runs devCommand and loads devUrl; `mygo build` runs
   // buildCommand and embeds frontendDist into the app.
   devUrl: "http://localhost:5173",
