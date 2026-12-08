@@ -3,6 +3,15 @@
 What each version of ZFlashKit brings. The section of a version is what
 the app shows when it offers that version as an update.
 
+## 0.2.2
+
+- Says when the camera can't start from a card: one larger than 2 TB, one
+  with 4K sectors, or one formatted as the camera doesn't read it. Nothing
+  is written to such a card.
+- Warns of CFexpress 4.0 cards, which the camera may not start from. It can
+  tell them when the card reader is on Thunderbolt or USB4; otherwise the
+  last step says what such a card looks like.
+
 ## 0.2.1
 
 - Finds CFexpress cards in card readers that show the card as a drive, as
