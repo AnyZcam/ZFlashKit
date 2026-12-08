@@ -1,0 +1,106 @@
+name: Bug report
+description: Something went wrong in ZFlashKit or on the camera.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Report Bug** on the app's Log page copies the log to the clipboard: paste it under "Log" below.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: ZFlashKit version
+      description: Shown in Settings, under Version.
+      placeholder: "0.2.2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Computer system
+      options:
+        - macOS
+        - Windows
+    validations:
+      required: true
+
+  - type: input
+    id: os-version
+    attributes:
+      label: System version
+      placeholder: "macOS 26.4, Windows 11 24H2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: cpu
+    attributes:
+      label: Computer processor
+      options:
+        - Apple silicon (M1, M2, …)
+        - Intel or AMD (x64)
+        - ARM (Windows on ARM)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: camera
+    attributes:
+      label: Camera model
+      options:
+        - Z9
+        - Z8
+        - Z6III
+        - ZR
+        - Zf
+        - Z5II
+        - Z50II
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: camera-firmware
+    attributes:
+      label: Camera firmware version
+      description: On the camera, in the Setup menu under Firmware version.
+      placeholder: "C 5.30"
+    validations:
+      required: true
+
+  - type: input
+    id: card
+    attributes:
+      label: Memory card
+      description: Brand, model and size, as printed on the card.
+      placeholder: "ProGrade Digital CFexpress Type B Gold 512 GB"
+
+  - type: input
+    id: reader
+    attributes:
+      label: Card reader
+      description: Brand and model, and how it connects (USB, USB4, Thunderbolt).
+      placeholder: "ProGrade Digital PG09, USB 3.2"
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Paste what Report Bug copied. It is formatted as code, so no need for backticks.
+      render: text
+
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Screenshots, photos of the camera's screen, or other details.
