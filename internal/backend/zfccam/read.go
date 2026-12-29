@@ -209,6 +209,11 @@ func stageOf(op backend.Op, activity string) backend.Stage {
 	case zfcli.ActivityTarget:
 		return backend.StageWrite
 	case zfcli.ActivityVerify:
+		if op == backend.OpFlash {
+			// A flash reads each unit back as it writes it; the camera
+			// calls that verify, and it is part of the writing.
+			return backend.StageWrite
+		}
 		return backend.StageVerify
 	case zfcli.ActivityCleanup:
 		// A revert discards what it kept, and a flash does, once it has

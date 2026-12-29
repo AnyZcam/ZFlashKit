@@ -36,7 +36,7 @@ func TestPercent(t *testing.T) {
 		{backend.OpInstall, fromCard, backend.Progress{Stage: backend.StageUpload}, 0}, // not a stage of this job
 		{backend.OpRevert, revert, backend.Progress{Stage: backend.StageCheck}, 0},
 		{backend.OpRevert, revert, backend.Progress{Stage: backend.StageCleanup}, 96},
-		{backend.OpFlash, flash, backend.Progress{Stage: backend.StageWrite, Legs: []backend.Leg{{Region: backend.RegionMain, Done: 1, Total: 2}, {Region: backend.RegionNAND, Done: 10, Total: 10}}}, 20 + 52},
+		{backend.OpFlash, flash, backend.Progress{Stage: backend.StageWrite, Legs: []backend.Leg{{Region: backend.RegionMain, Done: 1, Total: 2}, {Region: backend.RegionNAND, Done: 10, Total: 10}}}, 78},
 		{backend.OpFlash, flash, backend.Progress{Stage: backend.StageCleanup}, 98},
 		{backend.OpFlash, flash, backend.Progress{Stage: backend.StageWrite, Legs: []backend.Leg{{Region: backend.RegionMain, Total: 0}, {Region: backend.RegionNAND, Total: 0}}}, 20},
 	}
@@ -56,6 +56,21 @@ func TestPercent(t *testing.T) {
 		}
 		if sum != 100 || len(shares) != len(backend.Stages(op)) {
 			t.Errorf("%s: its stages make %d%%", op, sum)
+		}
+	}
+}
+
+// A file flash writes and verifies each unit in turn. A verify sample must
+// not hide the write progress that follows it.
+func TestFlashProgressDoesNotStickOnVerify(t *testing.T) {
+	cam := newCamera(&Log{}, func() string { return "ZR" })
+	stages := backend.Stages(backend.OpFlash)
+	cam.job = JobState{Op: backend.OpFlash, Phase: JobRun, Stages: stages, Stage: stages[0], CanStop: true, StartedAt: time.Now().UnixMilli()}
+	for unit := int64(1); unit <= 10; unit++ {
+		cam.progress("flash", backend.Progress{Stage: backend.StageWrite, Done: unit, Total: 10})
+		cam.progress("flash", backend.Progress{Stage: backend.StageVerify, Done: unit, Total: 10})
+		if job := cam.Job(); job.Stage != backend.StageWrite || job.Done != unit || job.Total != 10 {
+			t.Fatalf("after unit %d: stage %s, %d of %d", unit, job.Stage, job.Done, job.Total)
 		}
 	}
 }

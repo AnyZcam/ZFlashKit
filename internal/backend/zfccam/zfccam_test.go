@@ -222,6 +222,10 @@ func TestTranslate(t *testing.T) {
 	if j.committed != true || j.last.Stage != backend.StageWrite {
 		t.Errorf("the job did not keep its state: %+v", j)
 	}
+	// An install writes everything before it reads back: verify is a stage of its own.
+	if p, _ := j.translate(zfcli.Progress{Activity: "verify", Done: u(33), Total: u(33)}); p.Stage != backend.StageVerify {
+		t.Errorf("install, verify: %+v", p)
+	}
 	if _, ok := j.translate(zfcli.Progress{Op: "install", Src: "host", HostBytes: 96}); ok {
 		t.Error("a record with zfc's own count alone was told")
 	}
@@ -240,6 +244,14 @@ func TestTranslate(t *testing.T) {
 	p, _ = f.translate(zfcli.Progress{Activity: "plan_check"})
 	if p.Committed {
 		t.Errorf("flash, reading its files: %+v", p)
+	}
+	// A file flash reads each unit back inside its write loop, so its worker
+	// alternates target_io and verify: both belong to the write stage.
+	for _, activity := range []string{"target_io", "verify"} {
+		p, _ = f.translate(zfcli.Progress{Activity: activity, Done: u(5), Total: u(1208)})
+		if p.Stage != backend.StageWrite || p.Done != 5 || p.Total != 1208 || !p.Committed {
+			t.Errorf("flash, %s: %+v", activity, p)
+		}
 	}
 	p, _ = f.translate(zfcli.Progress{Activity: "target_io", Done: u(100), Total: u(14041),
 		EG: &zfcli.Leg{State: "running", UnitsDone: 90, UnitsTotal: 673}, LI: &zfcli.Leg{State: "done", UnitsDone: 13368, UnitsTotal: 13368}})

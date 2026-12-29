@@ -416,7 +416,7 @@ func (c *Camera) ChooseImage(ctx context.Context) (*ImageFile, error) {
 var stageShares = map[backend.Op]map[backend.Stage]int{
 	backend.OpInstall: {backend.StageUpload: 19, backend.StageCheck: 20, backend.StageBackup: 16, backend.StageWrite: 41, backend.StageVerify: 4},
 	backend.OpRevert:  {backend.StageCheck: 18, backend.StageWrite: 72, backend.StageVerify: 6, backend.StageCleanup: 4},
-	backend.OpFlash:   {backend.StageUpload: 18, backend.StageCheck: 2, backend.StageWrite: 70, backend.StageVerify: 8, backend.StageCleanup: 2},
+	backend.OpFlash:   {backend.StageUpload: 18, backend.StageCheck: 2, backend.StageWrite: 78, backend.StageCleanup: 2},
 }
 
 // percent is how far a job is, from the stages it has, the one it is in,

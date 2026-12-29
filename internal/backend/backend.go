@@ -186,7 +186,9 @@ const (
 	StageCleanup Stage = "cleanup"
 )
 
-// Stages lists the stages of an operation, in the order they run.
+// Stages lists the stages of an operation, in the order they run. A flash
+// has no verify stage of its own: it reads each unit back while it writes,
+// and the camera calls that part of writing (the worker's verify).
 func Stages(op Op) []Stage {
 	switch op {
 	case OpInstall:
@@ -194,7 +196,7 @@ func Stages(op Op) []Stage {
 	case OpRevert:
 		return []Stage{StageCheck, StageWrite, StageVerify, StageCleanup}
 	case OpFlash:
-		return []Stage{StageUpload, StageCheck, StageWrite, StageVerify, StageCleanup}
+		return []Stage{StageUpload, StageCheck, StageWrite, StageCleanup}
 	}
 	return nil
 }

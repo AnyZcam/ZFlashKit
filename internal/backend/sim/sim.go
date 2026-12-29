@@ -603,8 +603,9 @@ func (c *camera) Flash(ctx context.Context, images backend.FlashImages, progress
 	return c.run(ctx, backend.OpFlash, []step{
 		{stage: backend.StageUpload, time: 2500 * time.Millisecond, bytes: 88157351},
 		{stage: backend.StageCheck, time: 800 * time.Millisecond},
-		{stage: backend.StageWrite, time: 6000 * time.Millisecond, units: true},
-		{stage: backend.StageVerify, time: 1500 * time.Millisecond, units: true},
+		// A flash writes and verifies one unit after the other: its
+		// verify is part of the writing, not a stage of its own.
+		{stage: backend.StageWrite, time: 7500 * time.Millisecond, units: true},
 		{stage: backend.StageCleanup, time: 500 * time.Millisecond},
 	}, progress)
 }
